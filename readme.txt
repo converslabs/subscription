@@ -3,7 +3,7 @@ Contributors: converswp, shamsbd71, aushamim, parvezvai, jakariaistauk
 Tags: woocommerce subscriptions, subscriptions, recurring payments, stripe, payments
 Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 2.5.3
+Stable tag: 2.6.0
 Requires PHP: 7.4
 WC requires at least: 6.0
 WC tested up to: 10.3
@@ -364,6 +364,22 @@ Learn more: [WPSubscription Pro](https://wpsubscription.co/?utm_source=wporg&utm
 13. Subscription Health (Pro)
 
 == Changelog ==
+
+= 2.6.0 - Nov 26, 2026 =
+-   new: Change a subscription's next payment date from the subscription details page, and later renewals follow the new date.
+-   new: Subscriptions paid with WooCommerce PayPal Payments now renew automatically with the payment method PayPal saved at checkout.
+-   new: Paystack is now listed on the Integrations page as a Pro payment gateway with automatic recurring payments.
+-   improved: Payment gateways added by other plugins can now count as renewal gateways on the dashboard and show the auto-renew toggle in My Account.
+-   fix: Turning off auto renewal now stays off, and the next renewal no longer switches it back on.
+-   fix: Early renewals paid with Stripe are now charged automatically instead of sending the customer to the pay page.
+-   fix: A renewal that has already been paid no longer shows a 'Please pay now' notice.
+-   fix: A subscription restored from the trash comes back with its previous status instead of as a draft.
+-   fix: PayPal now bills the regular products in an order that also has a subscription, charging them once at signup.
+-   fix: PayPal subscriptions with a free trial can be billed again.
+-   fix: PayPal webhooks sent with lowercase headers are now accepted instead of rejected.
+-   fix: PayPal now charges the plan the customer picked, with its own interval, trial, price and payment count.
+-   fix: A PayPal subscription is no longer expired at its due date while PayPal is still billing it, and its renewal orders carry PayPal as the payment method.
+-   fix: Fixed-length and split-payment PayPal plans no longer bill forever, and plan signup fees are charged.
 
 = 2.5.3 - Nov 23, 2026 =
 -   new: Change a subscription's next payment date from the subscription page.
