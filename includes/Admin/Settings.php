@@ -221,6 +221,7 @@ class Settings {
 		$settings_fields = apply_filters( 'subscrpt_settings_fields', $settings_fields );
 
 		// Process settings fields (group & sort).
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook name kept for backward compatibility; renaming it would break existing listeners.
 		$settings_fields = apply_filters( 'process_subscrpt_settings_fields', $settings_fields );
 
 		// Set the settings fields.

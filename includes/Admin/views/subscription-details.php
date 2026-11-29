@@ -21,6 +21,7 @@
  * @var string    $next_date_value   Current next payment date, Y-m-d.
  * @var string    $next_date_min     Earliest date the editor accepts, Y-m-d.
  */
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside a function or method; these variables are local to it.
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

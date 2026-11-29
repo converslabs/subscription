@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Subscriptions for WooCommerce with Stripe Recurring Payments 2.5.3\n"
+"Project-Id-Version: Subscriptions for WooCommerce with Stripe Recurring Payments 2.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/subscription\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T08:43:28+00:00\n"
+"POT-Creation-Date: 2026-11-26T12:12:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: subscription\n"
@@ -508,21 +508,21 @@ msgstr ""
 #: includes/Admin/Integrations.php:66
 #: includes/Admin/Integrations.php:67
 #: includes/Admin/Integrations.php:83
-#: includes/Admin/Integrations.php:806
+#: includes/Admin/Integrations.php:832
 #: includes/Admin/views/integrations.php:160
 msgid "Integrations"
 msgstr ""
 
 #: includes/Admin/Integrations.php:241
-#: includes/Admin/Integrations.php:470
-#: includes/Admin/Integrations.php:499
-#: includes/Admin/Integrations.php:528
-#: includes/Admin/Integrations.php:558
-#: includes/Admin/Integrations.php:588
-#: includes/Admin/Integrations.php:617
-#: includes/Admin/Integrations.php:647
-#: includes/Admin/Integrations.php:677
-#: includes/Admin/Integrations.php:706
+#: includes/Admin/Integrations.php:496
+#: includes/Admin/Integrations.php:525
+#: includes/Admin/Integrations.php:554
+#: includes/Admin/Integrations.php:584
+#: includes/Admin/Integrations.php:614
+#: includes/Admin/Integrations.php:643
+#: includes/Admin/Integrations.php:673
+#: includes/Admin/Integrations.php:703
+#: includes/Admin/Integrations.php:732
 #: includes/Admin/Settings.php:244
 msgid "Activate"
 msgstr ""
@@ -537,6 +537,7 @@ msgstr ""
 #: includes/Admin/Integrations.php:371
 #: includes/Admin/Integrations.php:401
 #: includes/Admin/Integrations.php:431
+#: includes/Admin/Integrations.php:461
 #: includes/Admin/Settings.php:51
 #: includes/Admin/Settings.php:52
 #: includes/Admin/Settings.php:373
@@ -552,12 +553,13 @@ msgstr ""
 #: includes/Admin/Integrations.php:365
 #: includes/Admin/Integrations.php:395
 #: includes/Admin/Integrations.php:425
-#: includes/Admin/Integrations.php:464
-#: includes/Admin/Integrations.php:493
-#: includes/Admin/Integrations.php:552
-#: includes/Admin/Integrations.php:582
-#: includes/Admin/Integrations.php:641
-#: includes/Admin/Integrations.php:700
+#: includes/Admin/Integrations.php:455
+#: includes/Admin/Integrations.php:490
+#: includes/Admin/Integrations.php:519
+#: includes/Admin/Integrations.php:578
+#: includes/Admin/Integrations.php:608
+#: includes/Admin/Integrations.php:667
+#: includes/Admin/Integrations.php:726
 msgid "Install Now"
 msgstr ""
 
@@ -592,59 +594,63 @@ msgstr ""
 msgid "Pay for subscriptions securely with Xendit for WooCommerce."
 msgstr ""
 
-#: includes/Admin/Integrations.php:454
+#: includes/Admin/Integrations.php:444
+msgid "Pay for subscriptions securely with Paystack for WooCommerce."
+msgstr ""
+
+#: includes/Admin/Integrations.php:480
 msgid "Restrict course access based on subscription status. Enroll and unenroll students automatically."
 msgstr ""
 
-#: includes/Admin/Integrations.php:475
-#: includes/Admin/Integrations.php:504
-#: includes/Admin/Integrations.php:533
-#: includes/Admin/Integrations.php:563
-#: includes/Admin/Integrations.php:652
+#: includes/Admin/Integrations.php:501
+#: includes/Admin/Integrations.php:530
+#: includes/Admin/Integrations.php:559
+#: includes/Admin/Integrations.php:589
+#: includes/Admin/Integrations.php:678
 msgid "Learn More"
 msgstr ""
 
-#: includes/Admin/Integrations.php:483
+#: includes/Admin/Integrations.php:509
 msgid "Connect subscriptions with LearnPress courses. Enroll users automatically when subscriptions are active."
 msgstr ""
 
-#: includes/Admin/Integrations.php:512
+#: includes/Admin/Integrations.php:538
 msgid "Sync subscription status with LearnDash group enrollment and course access."
 msgstr ""
 
-#: includes/Admin/Integrations.php:522
+#: includes/Admin/Integrations.php:548
 msgid "Get LearnDash"
 msgstr ""
 
-#: includes/Admin/Integrations.php:542
+#: includes/Admin/Integrations.php:568
 msgid "Trigger email sequences and manage contacts based on subscription events and status changes."
 msgstr ""
 
-#: includes/Admin/Integrations.php:572
+#: includes/Admin/Integrations.php:598
 msgid "Build powerful automations triggered by subscription events without writing any code."
 msgstr ""
 
-#: includes/Admin/Integrations.php:601
+#: includes/Admin/Integrations.php:627
 msgid "Sync subscription data with your CRM and marketing platforms through WP Fusion."
 msgstr ""
 
-#: includes/Admin/Integrations.php:611
+#: includes/Admin/Integrations.php:637
 msgid "Get WP Fusion"
 msgstr ""
 
-#: includes/Admin/Integrations.php:631
+#: includes/Admin/Integrations.php:657
 msgid "Add subscribers to MailPoet lists and trigger email automations based on subscription lifecycle events."
 msgstr ""
 
-#: includes/Admin/Integrations.php:661
+#: includes/Admin/Integrations.php:687
 msgid "Issue and validate software licenses for subscription-based digital products."
 msgstr ""
 
-#: includes/Admin/Integrations.php:671
+#: includes/Admin/Integrations.php:697
 msgid "Get Plugin"
 msgstr ""
 
-#: includes/Admin/Integrations.php:690
+#: includes/Admin/Integrations.php:716
 msgid "Generate and manage software license keys that are automatically tied to active subscriptions."
 msgstr ""
 
@@ -700,9 +706,9 @@ msgstr ""
 #: includes/Admin/views/health-preview.php:147
 #: includes/Admin/views/subscription-list.php:41
 #: includes/Frontend/MyAccount.php:314
-#: includes/Illuminate/Post.php:63
-#: includes/Illuminate/Post.php:69
-#: includes/Illuminate/Post.php:83
+#: includes/Illuminate/Post.php:81
+#: includes/Illuminate/Post.php:87
+#: includes/Illuminate/Post.php:101
 msgid "Subscriptions"
 msgstr ""
 
@@ -1294,7 +1300,7 @@ msgstr ""
 #: includes/Admin/views/delivery-preview.php:224
 #: includes/Admin/views/health-preview.php:278
 #: includes/Admin/views/subscription-list.php:232
-#: includes/Illuminate/Post.php:64
+#: includes/Illuminate/Post.php:82
 #: templates/myaccount/subscriptions.php:25
 #: templates/myaccount/subscriptions.php:89
 msgid "Subscription"
@@ -5782,6 +5788,36 @@ msgstr ""
 msgid "PayPal refund initiated. Refund ID: %s"
 msgstr ""
 
+#. translators: %s: error message.
+#: includes/Illuminate/Gateways/PaypalPayments/PaypalPayments.php:185
+#, php-format
+msgid "PayPal renewal payment failed: %s"
+msgstr ""
+
+#: includes/Illuminate/Gateways/PaypalPayments/PaypalPayments.php:206
+msgid "PayPal did not authorize the renewal payment."
+msgstr ""
+
+#: includes/Illuminate/Gateways/PaypalPayments/PaypalPayments.php:211
+msgid "PayPal authorized the renewal payment. Capture it from the order to complete the renewal."
+msgstr ""
+
+#. translators: %s: PayPal capture id.
+#: includes/Illuminate/Gateways/PaypalPayments/PaypalPayments.php:222
+#, php-format
+msgid "Renewal paid with the payment method saved in PayPal (capture %s)."
+msgstr ""
+
+#: includes/Illuminate/Gateways/PaypalPayments/PaypalPayments.php:228
+msgid "PayPal is holding the renewal payment for review."
+msgstr ""
+
+#. translators: %s: PayPal capture status.
+#: includes/Illuminate/Gateways/PaypalPayments/PaypalPayments.php:233
+#, php-format
+msgid "PayPal returned capture status \"%s\"."
+msgstr ""
+
 #: includes/Illuminate/Gateways/Stripe/Stripe.php:130
 msgid "SEPA Direct Debit"
 msgstr ""
@@ -5794,12 +5830,12 @@ msgstr ""
 msgid "The subscription renewal payment could not be completed automatically. Customer authentication may be required."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Stripe/Stripe.php:702
+#: includes/Illuminate/Gateways/Stripe/Stripe.php:705
 msgid "Stripe did not attach a customer to this payment, so no reusable payment method was stored. Automatic renewal will fail until the customer saves a payment method."
 msgstr ""
 
 #. translators: %1$s first name, %2$s last name, %3$s username.
-#: includes/Illuminate/Gateways/Stripe/Stripe.php:771
+#: includes/Illuminate/Gateways/Stripe/Stripe.php:774
 #, php-format
 msgid "Name: %1$s %2$s, Username: %3$s"
 msgstr ""
@@ -5926,7 +5962,7 @@ msgid "Subscription successfully created. Order is %s"
 msgstr ""
 
 #: includes/Illuminate/Helper.php:559
-#: includes/Illuminate/Post.php:72
+#: includes/Illuminate/Post.php:90
 msgid "New Subscription"
 msgstr ""
 
@@ -5967,54 +6003,54 @@ msgid "Renewal order #%1$d was created but could not be completed: %2$s"
 msgstr ""
 
 #. translators: %d: renewal order ID.
-#: includes/Illuminate/Helper.php:1177
+#: includes/Illuminate/Helper.php:1181
 #, php-format
 msgid "Renewal order #%d created."
 msgstr ""
 
 #. translators: %s: URL of the order payment page.
-#: includes/Illuminate/Helper.php:1180
+#: includes/Illuminate/Helper.php:1184
 #, php-format
 msgid "Please <a href=\"%s\">pay now</a>."
 msgstr ""
 
 #. translators: %s: why the renewal order was not created.
-#: includes/Illuminate/Helper.php:1487
+#: includes/Illuminate/Helper.php:1490
 #, php-format
 msgid "Renewal failed. %s"
 msgstr ""
 
-#: includes/Illuminate/Helper.php:1697
+#: includes/Illuminate/Helper.php:1701
 msgid "The renewal price could not be set. The product's default renewal variation may have been deleted."
 msgstr ""
 
-#: includes/Illuminate/Helper.php:1698
+#: includes/Illuminate/Helper.php:1702
 msgid "The subscribed product no longer exists."
 msgstr ""
 
 #. translators: 1: order item ID, 2: order ID.
-#: includes/Illuminate/Helper.php:1705
+#: includes/Illuminate/Helper.php:1709
 #, php-format
 msgid "Item #%1$d on order #%2$d has no billing interval saved."
 msgstr ""
 
 #. translators: %s: WooCommerce error message.
-#: includes/Illuminate/Helper.php:1719
+#: includes/Illuminate/Helper.php:1723
 #, php-format
 msgid "WooCommerce could not create the order: %s"
 msgstr ""
 
-#: includes/Illuminate/Helper.php:1724
+#: includes/Illuminate/Helper.php:1728
 msgid "WooCommerce could not save the new order. The WooCommerce log has the error."
 msgstr ""
 
 #. translators: %s: error message.
-#: includes/Illuminate/Helper.php:1747
+#: includes/Illuminate/Helper.php:1751
 #, php-format
 msgid "An error stopped the order being created: %s"
 msgstr ""
 
-#: includes/Illuminate/Helper.php:1771
+#: includes/Illuminate/Helper.php:1775
 msgid "Subscription renewal isn't possible due to previous order not completed or deletion."
 msgstr ""
 
@@ -6048,150 +6084,150 @@ msgstr ""
 msgid "Subscription order with trial."
 msgstr ""
 
-#: includes/Illuminate/Post.php:32
-#: includes/Illuminate/Post.php:33
-#: includes/Illuminate/Post.php:36
-#: includes/Illuminate/Post.php:79
+#: includes/Illuminate/Post.php:50
+#: includes/Illuminate/Post.php:51
+#: includes/Illuminate/Post.php:54
+#: includes/Illuminate/Post.php:97
 msgid "Subscription updated."
 msgstr ""
 
-#: includes/Illuminate/Post.php:38
+#: includes/Illuminate/Post.php:56
 msgid "Subscription published."
 msgstr ""
 
-#: includes/Illuminate/Post.php:39
+#: includes/Illuminate/Post.php:57
 msgid "Subscription saved."
 msgstr ""
 
-#: includes/Illuminate/Post.php:40
+#: includes/Illuminate/Post.php:58
 msgid "Subscription submitted."
 msgstr ""
 
-#: includes/Illuminate/Post.php:42
+#: includes/Illuminate/Post.php:60
 msgid "Subscription draft updated."
 msgstr ""
 
-#: includes/Illuminate/Post.php:65
+#: includes/Illuminate/Post.php:83
 msgid "Subscription's"
 msgstr ""
 
-#: includes/Illuminate/Post.php:66
+#: includes/Illuminate/Post.php:84
 msgid "Item Archives"
 msgstr ""
 
-#: includes/Illuminate/Post.php:67
+#: includes/Illuminate/Post.php:85
 msgid "Item Attributes"
 msgstr ""
 
-#: includes/Illuminate/Post.php:68
+#: includes/Illuminate/Post.php:86
 msgid "Parent :"
 msgstr ""
 
-#: includes/Illuminate/Post.php:70
+#: includes/Illuminate/Post.php:88
 msgid "Add New Subscription"
 msgstr ""
 
-#: includes/Illuminate/Post.php:71
+#: includes/Illuminate/Post.php:89
 msgid "Add Subscription"
 msgstr ""
 
-#: includes/Illuminate/Post.php:73
+#: includes/Illuminate/Post.php:91
 msgid "Edit Subscription"
 msgstr ""
 
-#: includes/Illuminate/Post.php:74
+#: includes/Illuminate/Post.php:92
 msgid "Update Subscription"
 msgstr ""
 
-#: includes/Illuminate/Post.php:75
-#: includes/Illuminate/Post.php:76
+#: includes/Illuminate/Post.php:93
+#: includes/Illuminate/Post.php:94
 msgid "View Subscription"
 msgstr ""
 
-#: includes/Illuminate/Post.php:77
+#: includes/Illuminate/Post.php:95
 msgid "Search Subscription"
 msgstr ""
 
-#: includes/Illuminate/Post.php:78
+#: includes/Illuminate/Post.php:96
 msgid "No subscriptions found."
 msgstr ""
 
-#: includes/Illuminate/Post.php:121
+#: includes/Illuminate/Post.php:139
 msgid "Subscription Items"
 msgstr ""
 
-#: includes/Illuminate/Post.php:166
+#: includes/Illuminate/Post.php:184
 msgctxt "post status label"
 msgid "Active"
 msgstr ""
 
 #. translators: active posts count.
-#: includes/Illuminate/Post.php:169
+#: includes/Illuminate/Post.php:187
 #, php-format
 msgid "Active <span class=\"count\">(%s)</span>"
 msgid_plural "Active <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Illuminate/Post.php:182
+#: includes/Illuminate/Post.php:200
 msgctxt "post status label"
 msgid "On Hold"
 msgstr ""
 
 #. translators: on-hold posts count.
-#: includes/Illuminate/Post.php:185
+#: includes/Illuminate/Post.php:203
 #, php-format
 msgid "On Hold <span class=\"count\">(%s)</span>"
 msgid_plural "On Hold <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Illuminate/Post.php:198
+#: includes/Illuminate/Post.php:216
 msgctxt "post status label"
 msgid "Cancelled"
 msgstr ""
 
 #. translators: cancelled posts count.
-#: includes/Illuminate/Post.php:201
+#: includes/Illuminate/Post.php:219
 #, php-format
 msgid "Cancelled <span class=\"count\">(%s)</span>"
 msgid_plural "Cancelled <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Illuminate/Post.php:214
+#: includes/Illuminate/Post.php:232
 msgctxt "post status label"
 msgid "Expired"
 msgstr ""
 
 #. translators: expired posts count.
-#: includes/Illuminate/Post.php:217
+#: includes/Illuminate/Post.php:235
 #, php-format
 msgid "Expired <span class=\"count\">(%s)</span>"
 msgid_plural "Expired <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Illuminate/Post.php:230
+#: includes/Illuminate/Post.php:248
 msgctxt "post status label"
 msgid "Completed"
 msgstr ""
 
 #. translators: completed posts count.
-#: includes/Illuminate/Post.php:233
+#: includes/Illuminate/Post.php:251
 #, php-format
 msgid "Completed <span class=\"count\">(%s)</span>"
 msgid_plural "Completed <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Illuminate/Post.php:246
+#: includes/Illuminate/Post.php:264
 msgctxt "post status label"
 msgid "Pending Cancellation"
 msgstr ""
 
 #. translators: pending cancellation posts count.
-#: includes/Illuminate/Post.php:249
+#: includes/Illuminate/Post.php:267
 #, php-format
 msgid "Pending Cancellation <span class=\"count\">(%s)</span>"
 msgid_plural "Pending Cancellation <span class=\"count\">(%s)</span>"

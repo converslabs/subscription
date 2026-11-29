@@ -21,6 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook, not ours to rename.
 do_action( 'woocommerce_email_header', $email_heading, $email );
 ?>
 
@@ -61,4 +62,5 @@ do_action( 'woocommerce_email_header', $email_heading, $email );
 </p>
 
 <?php
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook, not ours to rename.
 do_action( 'woocommerce_email_footer', $email );

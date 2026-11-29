@@ -238,6 +238,7 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 				$stripe_order_helper->unlock_order_payment( $renewal_order );
 			}
 
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce Stripe Gateway's own hook, not ours to rename.
 			do_action( 'wc_gateway_stripe_process_payment_error', $e, $renewal_order );
 
 			// Trigger failed actions.
@@ -355,6 +356,7 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 
 		$request = \WC_Stripe_Helper::add_payment_method_to_request_array( $prepared_source->source, $request );
 
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce Stripe Gateway's own hook, not ours to rename.
 		$force_save_source = apply_filters( 'wc_stripe_force_save_payment_method', false, $order->get_id() );
 
 		// Only ask Stripe to set up future usage when we actually have a Stripe customer
@@ -396,6 +398,7 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 		 * @param WC_Order $order
 		 * @param object $source
 		 */
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce Stripe Gateway's own hook, not ours to rename.
 		return apply_filters( 'wc_stripe_generate_create_intent_request', $request, $order, $prepared_source );
 	}
 
@@ -500,6 +503,9 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 	/**
 	 * Detect if given order id is a renewal order created by this plugin.
 	 *
+	 * An early renewal counts: it is charged off-session with the saved payment
+	 * method, which Stripe refuses when the intent also asks for setup_future_usage.
+	 *
 	 * @param int $order_id Order ID.
 	 * @return bool
 	 */
@@ -508,7 +514,7 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 		$table_name = $wpdb->prefix . 'subscrpt_order_relation';
 		// @phpcs:ignore
 		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT type FROM %i WHERE order_id=%d ORDER BY id DESC', array( $table_name, $order_id ) ) );
-		return ( $row && isset( $row->type ) && 'renew' === $row->type );
+		return ( $row && isset( $row->type ) && in_array( $row->type, array( 'renew', 'early-renew' ), true ) );
 	}
 
 	/**
