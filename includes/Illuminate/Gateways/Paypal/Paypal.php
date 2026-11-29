@@ -76,6 +76,7 @@ class Paypal extends \WC_Payment_Gateway {
 		$this->method_description = __( 'Accept wp subscription recurring payments through PayPal. Only WPSubscription is supported.', 'subscription' );
 		// `subscrpt_single_subscription_with_products`: one subscription plus regular products in one order.
 		$this->supports           = [ 'products', 'subscriptions', 'refunds', 'subscrpt_single_subscription_with_products' ];
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook name kept for backward compatibility; renaming it would break existing listeners.
 		$this->icon               = apply_filters( 'wp_subscription_paypal_icon', SUBSCRPT_URL . '/assets/images/integrations/paypal.svg' );
 
 		// Load the settings.
@@ -317,6 +318,7 @@ class Paypal extends \WC_Payment_Gateway {
 		return in_array(
 			get_woocommerce_currency(),
 			apply_filters(
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook name kept for backward compatibility; renaming it would break existing listeners.
 				'wp_subs_paypal_supported_currencies',
 				[ 'AUD', 'BRL', 'CAD', 'MXN', 'NZD', 'HKD', 'SGD', 'USD', 'EUR', 'JPY', 'NOK', 'CZK', 'DKK', 'HUF', 'ILS', 'MYR', 'PHP', 'PLN', 'SEK', 'CHF', 'TWD', 'THB', 'GBP', 'RUB', 'INR' ]
 			),

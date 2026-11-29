@@ -30,6 +30,7 @@
  *
  * @package SpringDevs\Subscription
  */
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside a function or method; these variables are local to it.
 
 use SpringDevs\Subscription\Frontend\PlanSelectorView;
 

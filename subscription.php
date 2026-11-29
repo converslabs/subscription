@@ -333,7 +333,7 @@ if ( ! function_exists( 'subscrpt_register_paypal_block' ) ) {
  *
  * @return Sdevs_Subscription|bool
  */
-function sdevs_subscription() {
+function sdevs_subscription() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public function kept for backward compatibility.
 	return Sdevs_Subscription::init();
 }
 

@@ -7,6 +7,7 @@
  *
  * @package SpringDevs\Subscription\Illuminate\Email
  */
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside a function or method; these variables are local to it.
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
