@@ -321,8 +321,7 @@ if ( ! function_exists( 'subscrpt_register_paypal_block' ) ) {
 	// Register PayPal integration only if WordPress functions are available
 	if ( function_exists( 'get_option' ) ) {
 		// Is PayPal integration enabled?
-		$is_paypal_integration_enabled = 'on' === get_option( 'wp_subs_paypal_integration_enabled', 'off' );
-		if ( $is_paypal_integration_enabled ) {
+		if ( 'on' === get_option( 'wp_subs_paypal_integration_enabled', 'off' ) ) {
 			add_action( 'woocommerce_blocks_loaded', 'subscrpt_register_paypal_block' );
 		}
 	}
