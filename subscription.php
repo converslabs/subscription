@@ -14,7 +14,7 @@
  *
  * Requires PHP: 7.4
  *
- * Requires at least: 6.2
+ * Requires at least: 6.6
  *
  * WC requires at least: 6.0
  * WC tested up to: 10.3

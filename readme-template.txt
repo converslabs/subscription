@@ -1,7 +1,7 @@
 === Subscriptions for WooCommerce with Stripe Recurring Payments ===
 Contributors: converswp, shamsbd71, aushamim, parvezvai, jakariaistauk
 Tags: woocommerce subscriptions, subscriptions, recurring payments, stripe, payments
-Requires at least: 6.2
+Requires at least: 6.6
 Tested up to: 7.1
 Stable tag: 2.5.3
 Requires PHP: 7.4
