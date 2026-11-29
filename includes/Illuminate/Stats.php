@@ -248,10 +248,10 @@ class Stats {
 		$placeholders = implode( ',', array_fill( 0, count( $failed ), '%d' ) );
 
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from the prefix; ids are placeheld below.
-		$sql = "SELECT COUNT( DISTINCT order_id ) FROM {$table} WHERE type = 'renew' AND order_id IN ( {$placeholders} )";
+		$sql = "SELECT COUNT( DISTINCT order_id ) FROM %i WHERE type = 'renew' AND order_id IN ( {$placeholders} )";
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- prepared immediately above.
-		return (int) $wpdb->get_var( $wpdb->prepare( $sql, $failed ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $sql holds only %i/%d placeholders, filled by prepare().
+		return (int) $wpdb->get_var( $wpdb->prepare( $sql, array_merge( array( $table ), $failed ) ) );
 	}
 
 	/**
@@ -358,7 +358,7 @@ class Stats {
 		$table = $wpdb->prefix . 'subscrpt_order_relation';
 
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from the prefix.
-		$order_ids = $wpdb->get_col( "SELECT DISTINCT order_id FROM {$table}" );
+		$order_ids = $wpdb->get_col( $wpdb->prepare( 'SELECT DISTINCT order_id FROM %i', $table ) );
 		$order_ids = array_filter( array_map( 'intval', (array) $order_ids ) );
 
 		if ( ! empty( $order_ids ) ) {
@@ -465,14 +465,10 @@ class Stats {
 			$args[] = $to;
 		}
 
-		$sql = "SELECT * FROM {$table} WHERE {$where} ORDER BY snapshot_date ASC";
+		$sql = "SELECT * FROM %i WHERE {$where} ORDER BY snapshot_date ASC";
+		array_unshift( $args, $table );
 
-		if ( $args ) {
-			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-			$sql = $wpdb->prepare( $sql, $args );
-		}
-
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		return $wpdb->get_results( $sql );
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $where holds only literal %s placeholders, filled by prepare().
+		return $wpdb->get_results( $wpdb->prepare( $sql, $args ) );
 	}
 }

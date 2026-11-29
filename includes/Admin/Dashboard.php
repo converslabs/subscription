@@ -609,7 +609,7 @@ class Dashboard {
 		$table = PlanRepository::group_table();
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
-		$id = $wpdb->get_var( "SELECT id FROM {$table} ORDER BY id DESC LIMIT 1" );
+		$id = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i ORDER BY id DESC LIMIT 1', $table ) );
 		// phpcs:enable
 
 		return (int) $id;
@@ -630,7 +630,7 @@ class Dashboard {
 		$table = PlanRepository::plan_table();
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
-		$id = $wpdb->get_var( $wpdb->prepare( "SELECT plan_group_id FROM {$table} WHERE status = %s ORDER BY id DESC LIMIT 1", 'active' ) );
+		$id = $wpdb->get_var( $wpdb->prepare( 'SELECT plan_group_id FROM %i WHERE status = %s ORDER BY id DESC LIMIT 1', $table, 'active' ) );
 		// phpcs:enable
 
 		return (int) $id;
@@ -676,10 +676,12 @@ class Dashboard {
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
 		$found = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT 1 FROM {$relations} r
-				INNER JOIN {$plans} p ON p.id = r.plan_id
+				'SELECT 1 FROM %i r
+				INNER JOIN %i p ON p.id = r.plan_id
 				WHERE r.status = %s AND r.exclude = 0 AND p.status = %s
-				LIMIT 1",
+				LIMIT 1',
+				$relations,
+				$plans,
 				'active',
 				'active'
 			)

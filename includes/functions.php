@@ -402,7 +402,8 @@ function subscrpt_count_payments_made( $subscription_id ) {
 	// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$relations = $wpdb->get_results(
 		$wpdb->prepare(
-			"SELECT * FROM $table_name WHERE subscription_id = %d ORDER BY id ASC",
+			'SELECT * FROM %i WHERE subscription_id = %d ORDER BY id ASC',
+			$table_name,
 			$subscription_id
 		)
 	);
@@ -664,7 +665,8 @@ function subscrpt_count_all_payment_attempts( $subscription_id ) {
 	// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$relations = $wpdb->get_results(
 		$wpdb->prepare(
-			"SELECT * FROM $table_name WHERE subscription_id = %d ORDER BY id ASC",
+			'SELECT * FROM %i WHERE subscription_id = %d ORDER BY id ASC',
+			$table_name,
 			$subscription_id
 		)
 	);

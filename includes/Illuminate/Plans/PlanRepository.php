@@ -232,9 +232,9 @@ class PlanRepository {
 						p.signup_fee, p.free_trial, p.prepaid, p.offer, p.price_mode,
 						p.data AS plan_data,
 						g.title AS group_title, g.type AS group_type, g.product_type, g.data AS group_data
-				FROM {$relation_table} r
-				INNER JOIN {$plan_table} p ON p.id = r.plan_id
-				INNER JOIN {$group_table} g ON g.id = p.plan_group_id
+				FROM %i r
+				INNER JOIN %i p ON p.id = r.plan_id
+				INNER JOIN %i g ON g.id = p.plan_group_id
 				WHERE r.type = %d
 					AND r.exclude = 0
 					AND r.status = 'active'
@@ -242,7 +242,7 @@ class PlanRepository {
 					AND g.status = 'active'
 					AND r.oid IN ({$placeholders})
 				ORDER BY g.id ASC, p.id ASC",
-				array_merge( array( self::REL_PRODUCT ), $product_ids )
+				array_merge( array( $relation_table, $plan_table, $group_table, self::REL_PRODUCT ), $product_ids )
 			),
 			ARRAY_A
 		);
@@ -360,18 +360,19 @@ class PlanRepository {
 			$params        = array_merge( $params, $variation_ids );
 		}
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+		// $where holds only %d placeholders from array_fill(); prepare() fills them.
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT r.id AS relation_id, r.plan_id, r.oid, r.vid, r.data AS relation_data, r.exclude, r.status AS relation_status,
 						p.plan_group_id, p.title AS plan_title, p.type AS plan_type, p.billing_frequency, p.billing_interval, p.status AS plan_status,
 						g.title AS group_title, g.type AS group_type, g.product_type, g.data AS group_data, g.status AS group_status
-				FROM {$relation_table} r
-				INNER JOIN {$plan_table} p ON p.id = r.plan_id
-				INNER JOIN {$group_table} g ON g.id = p.plan_group_id
+				FROM %i r
+				INNER JOIN %i p ON p.id = r.plan_id
+				INNER JOIN %i g ON g.id = p.plan_group_id
 				WHERE {$where}
 				ORDER BY g.id ASC, p.id ASC",
-				$params
+				array_merge( array( $relation_table, $plan_table, $group_table ), $params )
 			),
 			ARRAY_A
 		);
@@ -401,7 +402,7 @@ class PlanRepository {
 		$table = self::group_table();
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
-		$rows = $wpdb->get_results( "SELECT * FROM {$table} ORDER BY id DESC", ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY id DESC', $table ), ARRAY_A );
 		// phpcs:enable
 
 		return array_map( array( __CLASS__, 'decode_group_row' ), is_array( $rows ) ? $rows : array() );
@@ -420,7 +421,7 @@ class PlanRepository {
 		$table = self::group_table();
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", absint( $group_id ) ), ARRAY_A );
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $table, absint( $group_id ) ), ARRAY_A );
 		// phpcs:enable
 
 		return $row ? self::decode_group_row( $row ) : null;
@@ -439,7 +440,7 @@ class PlanRepository {
 		$table = self::plan_table();
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE plan_group_id = %d ORDER BY id ASC", absint( $group_id ) ), ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE plan_group_id = %d ORDER BY id ASC', $table, absint( $group_id ) ), ARRAY_A );
 		// phpcs:enable
 
 		return array_map( array( __CLASS__, 'decode_plan_row' ), is_array( $rows ) ? $rows : array() );
@@ -458,7 +459,7 @@ class PlanRepository {
 		$table = self::plan_table();
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", absint( $plan_id ) ), ARRAY_A );
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $table, absint( $plan_id ) ), ARRAY_A );
 		// phpcs:enable
 
 		return $row ? self::decode_plan_row( $row ) : null;
@@ -476,8 +477,8 @@ class PlanRepository {
 		$plan_table  = self::plan_table();
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
-		$groups = $wpdb->get_results( "SELECT id, title FROM {$group_table} WHERE title <> '' ORDER BY id ASC", ARRAY_A );
-		$plans  = $wpdb->get_results( "SELECT id, title FROM {$plan_table} WHERE title <> '' ORDER BY id ASC", ARRAY_A );
+		$groups = $wpdb->get_results( $wpdb->prepare( "SELECT id, title FROM %i WHERE title <> '' ORDER BY id ASC", $group_table ), ARRAY_A );
+		$plans  = $wpdb->get_results( $wpdb->prepare( "SELECT id, title FROM %i WHERE title <> '' ORDER BY id ASC", $plan_table ), ARRAY_A );
 		// phpcs:enable
 
 		return array(
@@ -499,7 +500,7 @@ class PlanRepository {
 		$table = self::relation_table();
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE plan_id = %d ORDER BY id ASC", absint( $plan_id ) ), ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE plan_id = %d ORDER BY id ASC', $table, absint( $plan_id ) ), ARRAY_A );
 		// phpcs:enable
 
 		return array_map( array( __CLASS__, 'decode_relation_row' ), is_array( $rows ) ? $rows : array() );
@@ -518,7 +519,7 @@ class PlanRepository {
 		$table = self::relation_table();
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", absint( $relation_id ) ), ARRAY_A );
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $table, absint( $relation_id ) ), ARRAY_A );
 		// phpcs:enable
 
 		return $row ? self::decode_relation_row( $row ) : null;
@@ -705,7 +706,8 @@ class PlanRepository {
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
 		$id = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT id FROM {$table} WHERE plan_id = %d AND oid = %d AND vid = %d AND type = %d LIMIT 1",
+				'SELECT id FROM %i WHERE plan_id = %d AND oid = %d AND vid = %d AND type = %d LIMIT 1',
+				$table,
 				absint( $plan_id ),
 				absint( $oid ),
 				absint( $vid ),
