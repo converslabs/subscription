@@ -33,6 +33,7 @@ $subscrpt_legacy_constants = array(
 
 foreach ( $subscrpt_legacy_constants as $subscrpt_old_name => $subscrpt_new_value ) {
 	if ( ! defined( $subscrpt_old_name ) ) {
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.VariableConstantNameFound -- Defines the legacy constant names listed above, for backward compatibility.
 		define( $subscrpt_old_name, $subscrpt_new_value );
 	}
 }

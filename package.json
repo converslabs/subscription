@@ -24,7 +24,7 @@
     "listen-webhook": "NODE_TLS_REJECT_UNAUTHORIZED=0 node ./scripts/smee.js"
   },
   "devDependencies": {
-    "@woocommerce/dependency-extraction-webpack-plugin": "^3.0.1",
+    "@woocommerce/dependency-extraction-webpack-plugin": "^5.1.0",
     "@woocommerce/eslint-plugin": "^2.3.0",
     "@wordpress/scripts": "^30.16.0",
     "cz-customizable": "^7.4.0",

@@ -14,8 +14,7 @@
  *
  * Requires PHP: 7.4
  *
- * Requires at least: 6.2
- * Tested up to: 7.1
+ * Requires at least: 6.6
  *
  * WC requires at least: 6.0
  * WC tested up to: 10.3
@@ -322,8 +321,7 @@ if ( ! function_exists( 'subscrpt_register_paypal_block' ) ) {
 	// Register PayPal integration only if WordPress functions are available
 	if ( function_exists( 'get_option' ) ) {
 		// Is PayPal integration enabled?
-		$is_paypal_integration_enabled = 'on' === get_option( 'wp_subs_paypal_integration_enabled', 'off' );
-		if ( $is_paypal_integration_enabled ) {
+		if ( 'on' === get_option( 'wp_subs_paypal_integration_enabled', 'off' ) ) {
 			add_action( 'woocommerce_blocks_loaded', 'subscrpt_register_paypal_block' );
 		}
 	}
@@ -334,7 +332,7 @@ if ( ! function_exists( 'subscrpt_register_paypal_block' ) ) {
  *
  * @return Sdevs_Subscription|bool
  */
-function sdevs_subscription() {
+function sdevs_subscription() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public function kept for backward compatibility.
 	return Sdevs_Subscription::init();
 }
 
