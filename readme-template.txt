@@ -70,12 +70,6 @@ Each plan can add a tag ribbon such as "Most popular", a list of benefits, and a
 
 The **Boxes** screen in the free plugin previews subscription boxes. The boxes themselves come with WPSubscription Pro: build-a-box and curated box products, a box price that follows its contents, a one-time box, "Add to a box" and "Frequently bought together" on item pages, a box contents list in the cart, customers editing their next box until it locks, editions planned ahead, and a pick list and shipments for packing.
 
-### Start Earning with Subscriptions for WooCommerce - Recurring Payment Plugin
-
-**[Download the Plugin Now!](https://downloads.wordpress.org/plugin/subscription.zip)**
-
-Explore all features and get started at [**WooCommerce Subscriptions & Recurring Payment Plugin**](https://wpsubscription.co/?utm_source=wporg&utm_medium=readme&utm_campaign=upgrade_pro).
-
 ### WITH SUBSCRIPTIONS FOR WOOCOMMERCE, YOU CAN:
 
 - Add recurring billing to any WooCommerce product, with Stripe payments taken automatically
@@ -91,12 +85,6 @@ Explore all features and get started at [**WooCommerce Subscriptions & Recurring
 - Apply recurring coupons that discount on first payment or on every renewal
 - Win back cancelled subscribers with automated recovery campaigns and smart discount incentives
 - Sell subscription boxes customers build and edit themselves (Pro)
-
-The **Subscription for WooCommerce plugin** gives both you and your customers full control over subscription management. From your dashboard, you can view all subscriptions and manage them with ease.
-
-Customers have the flexibility to cancel or update their plans at any time. This level of control, combined with automated recurring billing for WooCommerce, ensures that your subscription-based business runs smoothly and customers have a seamless experience managing their subscriptions.
-
-That's why it ranks as an excellent WooCommerce recurring payment plugin on the market today.
 
 [youtube https://www.youtube.com/watch?v=o8usgcZp1nY]
 
@@ -209,57 +197,28 @@ That's why it ranks as an excellent WooCommerce recurring payment plugin on the 
 - [**Xendit**](https://docs.wpsubscription.co/en/wpsubscription-payment-with-xendit?utm_source=wporg&utm_medium=readme&utm_campaign=docs)
 - WooEpay
 
-### Why Choose this Subscription for WooCommerce Plugin?
-
-Subscriptions for WooCommerce is more than just a plugin — it's your key to unlocking predictable monthly revenue through fully managed recurring billing for WooCommerce. Whether you're running a membership site, offering physical product deliveries, or building a course-based business, this plugin handles:
-
-- WooCommerce auto-renewal billing via Stripe, PayPal, Paddle, Mollie, Razorpay, or Xendit
-- Flexible billing cycles with free trials or one-time sign-up fees
-- Customer-managed dashboards for full transparency and self-service
-- Subscription health monitoring with MRR tracking and churn analytics
-- Subscription recovery campaigns to win back cancelled subscribers automatically
-- Compatibility with top tools like LearnDash, LearnPress, Tutor LMS, FluentCRM, MailPoet, and WP Fusion
-
-It's the solid, affordable choice for any online store searching for a WooCommerce subscriptions plugin built for performance, reliability, and growth.
-
 ### SUBSCRIPTIONS FOR WOOCOMMERCE PLUGIN COMPATIBILITIES
 
-- [**Works Perfectly with Membership for WooCommerce**](https://wordpress.org/plugins/membership-for-woocommerce/): The **Subscription for WooCommerce plugin** is fully compatible with the Membership for WooCommerce plugin. Sell membership plans with recurring payments, giving users access to exclusive content or services, with automatic billing and easy plan management.
+- [**Works Perfectly with Membership for WooCommerce**](https://wordpress.org/plugins/membership-for-woocommerce/): The **Subscription for WooCommerce plugin** is fully compatible with the Membership for WooCommerce plugin.
 
-- [**Compatible With PayPal Standard**](https://wordpress.org/plugins/woocommerce-gateway-paypal-express-checkout/): Use PayPal Standard to accept recurring payments. It works smoothly to process payments on time, ensuring that your subscription billing is handled reliably and securely.
+- [**Compatible With PayPal Standard**](https://wordpress.org/plugins/woocommerce-gateway-paypal-express-checkout/): Use PayPal Standard to accept recurring payments.
 
-- [**Integrates with LearnPress**](https://wordpress.org/plugins/learnpress/): Sell online courses using LearnPress with a subscription. Create subscription plans for your courses, set recurring payments, and manage students with ease. Ideal for anyone offering online lessons, training, or digital learning programs.
+- [**Integrates with LearnPress**](https://wordpress.org/plugins/learnpress/): Sell online courses using LearnPress with a subscription.
 
-- [**Integrates with LearnDash**](https://wordpress.org/plugins/sfwd-lms/): Gate LearnDash course access behind an active WooCommerce subscription. Trusted by Fortune 500 companies and universities, LearnDash + WPSubscription makes it simple to monetize online courses with recurring revenue.
+- [**Integrates with LearnDash**](https://wordpress.org/plugins/sfwd-lms/): Gate LearnDash course access behind an active WooCommerce subscription.
 
-- [**Stripe Payment Gateway Support**](https://wordpress.org/plugins/woocommerce-gateway-stripe/): Seamlessly integrates with the official Stripe payment gateway for WooCommerce, enabling secure automatic recurring billing on custom intervals. Stripe also supports Apple Pay, Google Pay, iDEAL, SEPA, and Bancontact for broader customer reach.
+- [**Stripe Payment Gateway Support**](https://wordpress.org/plugins/woocommerce-gateway-stripe/): Seamlessly integrates with the official Stripe payment gateway for WooCommerce, enabling secure automatic recurring billing on custom intervals.
 
-- [**Razorpay Payment Gateway Support**](https://wordpress.org/plugins/woo-razorpay/): Full Razorpay support for recurring payments — great for businesses targeting India and Southeast Asia. Supports 100+ payment options including credit cards, debit cards, UPI, and netbanking.
+- [**Razorpay Payment Gateway Support**](https://wordpress.org/plugins/woo-razorpay/): Full Razorpay support for recurring payments — great for businesses targeting India and Southeast Asia.
 
-- [**WPML Compatibility**](https://wpml.org/): Running a multilingual store? This plugin works great with WPML and Polylang, letting you offer subscription products in multiple languages and reach more customers worldwide.
+- [**WPML Compatibility**](https://wpml.org/): Works with WPML and Polylang, so you can sell subscription products in several languages.
 
 - [**Xendit Payment Gateway Support**](https://wordpress.org/plugins/xendit-woocommerce-payment-gateway/): Accept recurring payments via Xendit — the leading Southeast Asian payment gateway supporting cards, e-wallets, virtual accounts, and recurring billing across Indonesia, the Philippines, and beyond.
 
-- **Built for WooCommerce Payment Gateway Compatibility**: Designed to work with various WooCommerce-supported payment gateways. Whether using PayPal, Stripe, Mollie, Razorpay, Paddle, or Xendit, your subscription payments will be processed correctly and on time.
-
-### Make Your Store Subscription-Ready
-
-This plugin is also perfect for digital products. Selling online courses, downloads, or memberships? Just set the item as a WooCommerce product, choose your subscription settings, and you're ready to go.
-
-The **Subscription for WooCommerce plugin** works well with most themes that follow WordPress and WooCommerce standards. If any issue arises after a theme or version update, the plugin team quickly restores compatibility.
-
-Whether you're selling digital downloads, physical products, or services, WPSubscription helps you grow with recurring revenue. It makes your online store subscription-ready with minimal setup, and every plan you create is managed from the same place. If you're looking for an affordable, powerful WooCommerce subscriptions and recurring payment solution, this plugin delivers.
 
 ### Need Help?
 
 If you need any help with the plugin or have questions, feel free to use our [**support portal**](https://wpsubscription.co/contact/?utm_source=wporg&utm_medium=readme&utm_campaign=support).
-Our team is here to assist you and help you get the most out of your subscription setup.
-
-You can also explore our full range of WooCommerce plugins designed to grow your eCommerce store.
-
-If the documentation does not solve your issue, you can generate a support ticket for quick assistance.
-
-Build or improve your eCommerce store confidently with the Subscriptions for WooCommerce plugin.
 
 == External services ==
 
