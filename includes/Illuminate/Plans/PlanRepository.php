@@ -223,7 +223,8 @@ class PlanRepository {
 
 		$placeholders = implode( ',', array_fill( 0, count( $product_ids ), '%d' ) );
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+		// The IN list holds one %d per product id, so the sniff cannot count it.
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT r.id AS relation_id, r.plan_id, r.oid, r.vid, r.data AS relation_data, r.exclude,
@@ -242,7 +243,11 @@ class PlanRepository {
 					AND g.status = 'active'
 					AND r.oid IN ({$placeholders})
 				ORDER BY g.id ASC, p.id ASC",
-				array_merge( array( $relation_table, $plan_table, $group_table, self::REL_PRODUCT ), $product_ids )
+				$relation_table,
+				$plan_table,
+				$group_table,
+				self::REL_PRODUCT,
+				...$product_ids
 			),
 			ARRAY_A
 		);
@@ -361,7 +366,7 @@ class PlanRepository {
 		}
 
 		// $where holds only %d placeholders from array_fill(); prepare() fills them.
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT r.id AS relation_id, r.plan_id, r.oid, r.vid, r.data AS relation_data, r.exclude, r.status AS relation_status,
@@ -372,7 +377,10 @@ class PlanRepository {
 				INNER JOIN %i g ON g.id = p.plan_group_id
 				WHERE {$where}
 				ORDER BY g.id ASC, p.id ASC",
-				array_merge( array( $relation_table, $plan_table, $group_table ), $params )
+				$relation_table,
+				$plan_table,
+				$group_table,
+				...$params
 			),
 			ARRAY_A
 		);
