@@ -400,6 +400,7 @@ function subscrpt_count_payments_made( $subscription_id ) {
 	// Query the relation table only. Joining wp_posts would drop every row under
 	// HPOS (orders are not stored there); wc_get_order() below is HPOS-safe.
 	// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Intentional direct query; no core API covers it and the result must be current.
 	$relations = $wpdb->get_results(
 		$wpdb->prepare(
 			'SELECT * FROM %i WHERE subscription_id = %d ORDER BY id ASC',
@@ -663,6 +664,7 @@ function subscrpt_count_all_payment_attempts( $subscription_id ) {
 	// Query the relation table only. Joining wp_posts would drop every row under
 	// HPOS (orders are not stored there); wc_get_order() below is HPOS-safe.
 	// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Intentional direct query; no core API covers it and the result must be current.
 	$relations = $wpdb->get_results(
 		$wpdb->prepare(
 			'SELECT * FROM %i WHERE subscription_id = %d ORDER BY id ASC',

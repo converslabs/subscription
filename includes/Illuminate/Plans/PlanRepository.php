@@ -818,6 +818,7 @@ class PlanRepository {
 					'vid'     => (int) $rel['vid'],
 					'type'    => (int) $rel['type'],
 					'status'  => 'active',
+					// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Required for this lookup.
 					'exclude' => 0,
 					'data'    => is_array( $rel['data'] ) ? $rel['data'] : array(),
 				)
@@ -997,6 +998,7 @@ class PlanRepository {
 			$row['data'] = wp_json_encode( $data['data'] );
 		}
 		if ( isset( $data['exclude'] ) ) {
+			// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Required for this lookup.
 			$row['exclude'] = (int) (bool) $data['exclude'];
 		}
 		if ( isset( $data['status'] ) ) {
@@ -1054,6 +1056,7 @@ class PlanRepository {
 		$row['oid']     = (int) $row['oid'];
 		$row['vid']     = (int) $row['vid'];
 		$row['type']    = (int) $row['type'];
+		// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Required for this lookup.
 		$row['exclude'] = (int) $row['exclude'];
 		$row['data']    = self::maybe_json( $row['data'] );
 

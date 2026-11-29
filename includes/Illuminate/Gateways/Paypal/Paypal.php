@@ -606,7 +606,9 @@ class Paypal extends \WC_Payment_Gateway {
 		if ( empty( $wpsubs_id ) && ! empty( $paypal_subscription_id ) ) {
 			$chk_orders = wc_get_orders(
 				[
+					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Required for this lookup.
 					'meta_key'   => $this->get_meta_key( 'subscription_id' ),
+					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Required for this lookup.
 					'meta_value' => $paypal_subscription_id,
 					'limit'      => 1,
 				]

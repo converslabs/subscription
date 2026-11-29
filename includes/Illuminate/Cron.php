@@ -78,6 +78,7 @@ class Cron {
 			'post_type'   => 'subscrpt_order',
 			'post_status' => [ 'active' ],
 			'fields'      => 'ids',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required for this lookup.
 			'meta_query'  => [
 				'relation' => 'OR',
 				[
