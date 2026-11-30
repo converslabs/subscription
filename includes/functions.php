@@ -350,12 +350,20 @@ function subscrpt_split_amounts( $total, $count ) {
 /**
  * Get maximum payments for a subscription, checking variation, product, and subscription meta.
  *
+ * Only a split-payment subscription has one; any other payment type has no limit.
+ *
  * @param int $subscription_id Subscription ID.
  * @return string|int Maximum payments or empty string if not set.
  */
 function subscrpt_get_max_payments( $subscription_id ) {
 	$product_id = get_post_meta( $subscription_id, '_subscrpt_product_id', true );
 	if ( ! $product_id ) {
+		return '';
+	}
+
+	// The payment count belongs to split payments. A recurring subscription renews
+	// until cancelled, even when an old split-payment count is still saved on its product.
+	if ( 'split_payment' !== subscrpt_get_payment_type( $subscription_id ) ) {
 		return '';
 	}
 
