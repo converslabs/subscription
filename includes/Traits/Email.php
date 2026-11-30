@@ -149,6 +149,7 @@ trait Email {
 					'amount'                 => $this->amount,
 					'view_subscription_url'  => $view_subscription_url,
 					'admin_subscription_url' => $admin_subscription_url,
+					'email'                  => $this,
 				),
 				$this->extra
 			),
