@@ -54,6 +54,13 @@ class Cart {
 	private $quantity_merged = false;
 
 	/**
+	 * Object ids of cart product objects priced from a plan during this calculation.
+	 *
+	 * @var array<int,bool>
+	 */
+	private $plan_priced_products = array();
+
+	/**
 	 * Add to cart validation.
 	 *
 	 * @param bool  $passed         Passed ?.
@@ -419,9 +426,22 @@ class Cart {
 	/**
 	 * Add filter before cart calculation.
 	 *
+	 * @param \WC_Cart|null $cart Cart being calculated.
+	 *
 	 * @return void
 	 */
-	public function add_calculation_price_filter() {
+	public function add_calculation_price_filter( $cart = null ) {
+		// A line bought through a plan is priced by that plan, never by the
+		// product's classic trial meta.
+		$this->plan_priced_products = array();
+		if ( $cart instanceof \WC_Cart ) {
+			foreach ( $cart->get_cart() as $cart_item ) {
+				if ( ! empty( $cart_item['subscrpt_plan_id'] ) && isset( $cart_item['data'] ) && is_object( $cart_item['data'] ) ) {
+					$this->plan_priced_products[ spl_object_id( $cart_item['data'] ) ] = true;
+				}
+			}
+		}
+
 		add_filter( 'woocommerce_product_get_price', array( $this, 'set_prices_for_calculation' ), 100, 2 );
 	}
 
@@ -434,6 +454,10 @@ class Cart {
 	 * @return float
 	 */
 	public function set_prices_for_calculation( $price, $product ) {
+		if ( is_object( $product ) && isset( $this->plan_priced_products[ spl_object_id( $product ) ] ) ) {
+			return $price;
+		}
+
 		$product = Subscription::get_subs_product( $product );
 		if ( $product->is_enabled() && $product->is_type( 'simple' ) ) {
 			$trial_time_per = $product->get_meta( '_subscrpt_trial_timing_per' );
