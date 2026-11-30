@@ -987,6 +987,15 @@ class Paypal extends \WC_Payment_Gateway {
 			];
 		}
 
+		// A PayPal plan bills one unit per cycle (its quantity_supported is off).
+		if ( Helper::get_subscription_from_order_item_id( $order_item->get_id() ) && $order_item->get_quantity() > 1 ) {
+			return [
+				'result'   => 'error',
+				'redirect' => '',
+				'response' => __( 'PayPal can only bill one unit of a subscription. Please set the subscription quantity to 1, or choose another payment method.', 'subscription' ),
+			];
+		}
+
 		// Get PayPal Product ID.
 		$paypal_product_id = $this->get_paypal_product_id( $wc_product_id, $access_token );
 
