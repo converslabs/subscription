@@ -45,6 +45,14 @@ class Order {
 		$recurr_timing   = ( $order_item_meta['time'] ?? 1 ) . ' ' . $type;
 
 		if ( 'new' === $subscription_history->type ) {
+			// A subscription activated again (resumed, put back from on-hold, or a
+			// later status of the same order) keeps the period already dated.
+			$dated_start = (int) get_post_meta( $subscription_id, '_subscrpt_start_date', true );
+			$dated_next  = (int) get_post_meta( $subscription_id, '_subscrpt_next_date', true );
+			if ( $dated_start > 0 && $dated_next > time() ) {
+				return;
+			}
+
 			$start_date = time();
 			$next_date  = sdevs_wp_strtotime( $recurr_timing, $start_date );
 
