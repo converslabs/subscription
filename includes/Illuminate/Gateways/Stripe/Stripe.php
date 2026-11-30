@@ -66,8 +66,7 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 	 * @param int       $subscription_id Subscription ID.
 	 */
 	public function after_create_renew_order( $new_order, $old_order, $subscription_id ) {
-		$is_auto_renew = get_post_meta( $subscription_id, '_subscrpt_auto_renew', true );
-		$is_auto_renew = in_array( $is_auto_renew, [ 1,'1' ], true );
+		$is_auto_renew = subscrpt_is_subscription_auto_renew( $subscription_id );
 
 		$is_global_auto_renew = get_option( 'wp_subscription_stripe_auto_renew', '1' );
 		$is_global_auto_renew = in_array( $is_global_auto_renew, [ 1,'1' ], true );
@@ -430,13 +429,13 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 
 			if ( 0 < count( $relation ) ) {
 				$relation      = $relation[0];
-				$is_auto_renew = get_post_meta( (int) $relation->subscription_id, '_subscrpt_auto_renew', true );
+				$is_auto_renew = subscrpt_is_subscription_auto_renew( (int) $relation->subscription_id );
 
 				// Get renewal limit from product meta (handles variations)
 				$max_payments  = subscrpt_get_max_payments( (int) $relation->subscription_id );
 				$renewal_limit = $max_payments ? $max_payments : 0;
 
-				if ( in_array( $is_auto_renew, array( 1, '1' ), true ) && in_array( $relation->type, array( 'early-renew', 'renew' ), true ) ) {
+				if ( $is_auto_renew && in_array( $relation->type, array( 'early-renew', 'renew' ), true ) ) {
 					$recurring = true;
 					break;
 				}
