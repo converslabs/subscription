@@ -105,7 +105,11 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 		$old_method               = $old_order->get_payment_method();
 		$is_stripe_pm             = ! empty( $old_method ) && in_array( $old_method, $stripe_supported_methods, true );
 
-		if ( ! $is_stripe_pm ) {
+		// Same test as after_create_renew_order(): WooCommerce Stripe names methods outside
+		// the list above (stripe_sepa_debit, stripe_link, …), and the renewal it charges needs the ids.
+		$has_stripe_meta = ! empty( $old_order->get_meta( '_stripe_customer_id' ) ) || ! empty( $old_order->get_meta( '_stripe_source_id' ) );
+
+		if ( ! $is_stripe_pm && ! $has_stripe_meta ) {
 			return $new_order;
 		}
 
