@@ -464,6 +464,31 @@ class Integrations {
 					],
 				],
 			],
+			'woopayments' => [
+				'title'              => 'WooPayments',
+				'description'        => __( 'Renew subscriptions automatically with cards saved by WooPayments.', 'subscription' ),
+				'icon_url'           => SUBSCRPT_ASSETS . '/images/integrations/woopayments.svg',
+				'type'               => 'payment_gateway',
+				'is_pro'             => true,
+				'is_beta'            => true,
+				'is_installed'       => defined( 'WCPAY_PLUGIN_FILE' ),
+				'is_active'          => self::is_gateway_enabled( 'woocommerce_payments' ),
+				'supports_recurring' => true,
+				'actions'            => [
+					[
+						'action'   => 'install',
+						'label'    => __( 'Install Now', 'subscription' ),
+						'type'     => 'function',
+						'function' => "subscrptInstallPlugin(this, 'woocommerce-payments')",
+					],
+					[
+						'action' => 'settings',
+						'label'  => __( 'Settings', 'subscription' ),
+						'type'   => 'link',
+						'url'    => admin_url( 'admin.php?page=wc-settings&tab=checkout&section=woocommerce_payments' ),
+					],
+				],
+			],
 		];
 
 		$integrations['stripe']   = $this->with_gateway_plugin_state( $integrations['stripe'], 'woocommerce-gateway-stripe' );
@@ -471,6 +496,7 @@ class Integrations {
 		$integrations['mollie']   = $this->with_gateway_plugin_state( $integrations['mollie'], 'mollie-payments-for-woocommerce' );
 		$integrations['razorpay'] = $this->with_gateway_plugin_state( $integrations['razorpay'], 'woo-razorpay' );
 		$integrations['xendit']   = $this->with_gateway_plugin_state( $integrations['xendit'], 'woo-xendit-virtual-accounts' );
+		$integrations['woopayments'] = $this->with_gateway_plugin_state( $integrations['woopayments'], 'woocommerce-payments' );
 
 		// Third-party integrations (requires Pro plugin to function).
 		$third_party = [
