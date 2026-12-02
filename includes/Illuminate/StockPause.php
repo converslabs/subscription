@@ -30,6 +30,14 @@ class StockPause {
 	const META_KEY = '_subscrpt_stock_paused';
 
 	/**
+	 * Subscription being resumed from a low-stock pause while its activation
+	 * hook runs, or 0.
+	 *
+	 * @var int
+	 */
+	private static $resuming = 0;
+
+	/**
 	 * Initialize the class.
 	 */
 	public function __construct() {
@@ -61,6 +69,19 @@ class StockPause {
 	 */
 	public static function treats_pause_as_on_hold(): bool {
 		return '1' === get_option( 'wp_subscription_stock_pause_as_on_hold', '' );
+	}
+
+	/**
+	 * Whether a subscription is being resumed from a low-stock pause right now.
+	 *
+	 * Order::generate_dates_for_subscription() asks, so the activation hook a
+	 * stock resume fires keeps the dates the subscription already has.
+	 *
+	 * @param int $subscription_id Subscription id.
+	 * @return bool
+	 */
+	public static function is_resuming( int $subscription_id ): bool {
+		return 0 !== $subscription_id && self::$resuming === $subscription_id;
 	}
 
 	/**
@@ -225,7 +246,20 @@ class StockPause {
 				continue;
 			}
 
-			Action::status( 'active', $subscription_id, false );
+			if ( self::treats_pause_as_on_hold() ) {
+				// The normal path fires `subscrpt_subscription_activated`, which
+				// would otherwise regenerate the dates. A low-stock pause changed
+				// nothing they depend on, so they are kept, as the quiet resume
+				// keeps them.
+				self::$resuming = $subscription_id;
+				try {
+					Action::status( 'active', $subscription_id );
+				} finally {
+					self::$resuming = 0;
+				}
+			} else {
+				Action::status( 'active', $subscription_id, false );
+			}
 
 			$this->add_note(
 				$subscription_id,

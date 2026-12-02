@@ -84,6 +84,7 @@ namespace {
 namespace SpringDevs\Subscription\Tests\Unit {
 
 	use PHPUnit\Framework\TestCase;
+	use SpringDevs\Subscription\Illuminate\Order;
 	use SpringDevs\Subscription\Illuminate\StockPause;
 
 	/**
@@ -254,6 +255,37 @@ namespace SpringDevs\Subscription\Tests\Unit {
 			$this->assertSame( 'active', get_post_status( self::SUB_ID ) );
 			$this->assertSame( 0, $this->fired( 'subscrpt_subscription_activated' ) );
 			$this->assertSame( 1, $this->fired( 'subscrpt_subscription_stock_resumed' ) );
+		}
+
+		/**
+		 * On: the resume fires the activation hook, and the dates stay.
+		 */
+		public function test_on_resume_fires_activation_and_keeps_dates(): void {
+			$this->setting( true );
+			$this->subscription( 'on_hold' );
+			update_post_meta( self::SUB_ID, StockPause::META_KEY, 1 );
+			update_post_meta( self::SUB_ID, '_subscrpt_start_date', 1000 );
+			update_post_meta( self::SUB_ID, '_subscrpt_next_date', 2000 );
+
+			// The real date generation listens, as on a live site. Were it not
+			// skipped, it would read order data this test does not provide.
+			new Order();
+
+			( new StockPause() )->sync( $this->product( true ) );
+
+			$this->assertSame( 'active', get_post_status( self::SUB_ID ) );
+			$this->assertSame( 1, $this->fired( 'subscrpt_subscription_activated' ) );
+			$this->assertSame( 1000, get_post_meta( self::SUB_ID, '_subscrpt_start_date', true ) );
+			$this->assertSame( 2000, get_post_meta( self::SUB_ID, '_subscrpt_next_date', true ) );
+			$this->assertFalse( StockPause::is_resuming( self::SUB_ID ) );
+		}
+
+		/**
+		 * The date guard applies only during a stock resume.
+		 */
+		public function test_not_resuming_outside_a_stock_resume(): void {
+			$this->assertFalse( StockPause::is_resuming( self::SUB_ID ) );
+			$this->assertFalse( StockPause::is_resuming( 0 ) );
 		}
 	}
 }
