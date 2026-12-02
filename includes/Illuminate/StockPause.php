@@ -49,6 +49,21 @@ class StockPause {
 	}
 
 	/**
+	 * Whether a low-stock pause and resume go through the normal status path.
+	 *
+	 * Off by default: the status changes quietly and only this class's own
+	 * notes, email and hooks record it. On: the pause fires
+	 * `subscrpt_subscription_on_hold` and the resume fires
+	 * `subscrpt_subscription_activated`, so integrations act as for any other
+	 * pause and resume.
+	 *
+	 * @return bool
+	 */
+	public static function treats_pause_as_on_hold(): bool {
+		return '1' === get_option( 'wp_subscription_stock_pause_as_on_hold', '' );
+	}
+
+	/**
 	 * Stock level at or below which subscriptions pause.
 	 *
 	 * @return int
@@ -159,7 +174,9 @@ class StockPause {
 	 */
 	private function pause( WC_Product $product ) {
 		foreach ( $this->get_subscriptions( $product, [ 'active' ] ) as $subscription_id ) {
-			Action::status( 'on_hold', $subscription_id, false );
+			// With the setting on, the normal path writes its note and fires
+			// `subscrpt_subscription_on_hold`; the note below says why.
+			Action::status( 'on_hold', $subscription_id, self::treats_pause_as_on_hold() );
 			update_post_meta( $subscription_id, self::META_KEY, time() );
 
 			$this->add_note(

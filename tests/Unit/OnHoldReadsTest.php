@@ -22,7 +22,22 @@ namespace {
 
 	if ( ! function_exists( 'get_posts' ) ) {
 		function get_posts( $args = [] ) {
-			return array_values( $GLOBALS['wp_posts'] ?? [] );
+			$statuses = $args['post_status'] ?? 'any';
+			$posts    = [];
+			foreach ( $GLOBALS['wp_posts'] ?? [] as $post ) {
+				if ( 'any' === $statuses || in_array( $post->post_status, (array) $statuses, true ) ) {
+					$posts[] = $post;
+				}
+			}
+			if ( 'ids' === ( $args['fields'] ?? '' ) ) {
+				return array_map(
+					static function ( $post ) {
+						return $post->ID;
+					},
+					$posts
+				);
+			}
+			return $posts;
 		}
 	}
 }
