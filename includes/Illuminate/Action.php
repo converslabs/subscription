@@ -44,7 +44,7 @@ class Action {
 
 		// Only note a real transition — never re-log the same status.
 		if ( $write_comment && $old_status !== $status ) {
-			self::write_comment( $status, $subscription_id );
+			self::write_comment( $status, $subscription_id, (string) $old_status );
 		}
 
 		// Trigger status change action
@@ -59,16 +59,17 @@ class Action {
 	/**
 	 * Write Comment based on status.
 	 *
-	 * @param string $status Status.
+	 * @param string $status          Status.
 	 * @param Int    $subscription_id Subscription ID.
+	 * @param string $old_status      Status before the change, when known.
 	 */
-	public static function write_comment( string $status, int $subscription_id ) {
+	public static function write_comment( string $status, int $subscription_id, string $old_status = '' ) {
 		switch ( $status ) {
 			case 'expired':
 				self::expired( $subscription_id );
 				break;
 			case 'active':
-				self::active( $subscription_id );
+				self::active( $subscription_id, $old_status );
 				break;
 			case 'pending':
 				self::pending( $subscription_id );
@@ -131,9 +132,10 @@ class Action {
 	/**
 	 * Write Comment About Active Subscription.
 	 *
-	 * @param int $subscription_id Subscription ID.
+	 * @param int    $subscription_id Subscription ID.
+	 * @param string $old_status      Status before the change, when known.
 	 */
-	private static function active( int $subscription_id ) {
+	private static function active( int $subscription_id, string $old_status = '' ) {
 		$comment_id = wp_insert_comment(
 			array(
 				'comment_author'  => 'Subscription for WooCommerce',
@@ -145,7 +147,13 @@ class Action {
 		update_comment_meta( $comment_id, '_subscrpt_activity', 'Subscription Activated' );
 		update_comment_meta( $comment_id, '_subscrpt_activity_type', 'subs_activated' );
 
-		do_action( 'subscrpt_subscription_activated', $subscription_id );
+		/**
+		 * Fires when a subscription becomes active.
+		 *
+		 * @param int    $subscription_id Subscription ID.
+		 * @param string $old_status      Status before the change; empty when not known.
+		 */
+		do_action( 'subscrpt_subscription_activated', $subscription_id, $old_status );
 	}
 
 	/**

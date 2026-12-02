@@ -271,6 +271,17 @@ namespace SpringDevs\Subscription\Tests\Unit {
 		}
 
 		/**
+		 * Resuming a pending cancellation tells listeners where it came from.
+		 */
+		public function test_reactivate_reports_the_previous_status(): void {
+			$this->subscription( 'pe_cancelled' );
+
+			$this->request( 'reactivate' );
+
+			$this->assertSame( [ [ self::SUB_ID, 'pe_cancelled' ] ], $GLOBALS['applied_actions']['subscrpt_subscription_activated'] );
+		}
+
+		/**
 		 * Cancel applies only to a subscription that is still running.
 		 *
 		 * @return array
