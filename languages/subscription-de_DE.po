@@ -894,11 +894,13 @@ msgid_plural "Ends after %d cycles"
 msgstr[0] "Endet nach %d Abrechnungszeitraum"
 msgstr[1] "Endet nach %d Abrechnungszeiträumen"
 
-#. translators: %s: billing interval, e.g. "month" or "2 weeks".
+#. translators: %s: billing interval, e.g. "month" or "2 weeks". The form follows the number of intervals, so a language can word "every month" and "every 2 weeks" differently.
 #: includes/Admin/PlanPresenter.php:422
 #, php-format
 msgid "Billed every %s"
-msgstr "Abrechnungsintervall: %s"
+msgid_plural "Billed every %s"
+msgstr[0] "Abrechnung pro %s"
+msgstr[1] "Abrechnung alle %s"
 
 #: includes/Admin/PlanPresenter.php:434 includes/functions.php:836
 msgid "Day"
@@ -4662,11 +4664,13 @@ msgstr "Spare %d%%"
 msgid "Pay %4$s in %1$d installments of %2$s, billed every %3$s."
 msgstr "Zahle %4$s in %1$d Raten zu je %2$s (Abrechnungsintervall: %3$s)."
 
-#. translators: 1: price, 2: billing interval.
+#. translators: 1: price, 2: billing interval, e.g. "month" or "2 months". The form follows the number of intervals, so a language can word "every month" and "every 2 months" differently.
 #: includes/Frontend/PlanGroups.php:258
 #, php-format
 msgid "Billed %1$s / %2$s"
-msgstr "%1$s pro %2$s"
+msgid_plural "Billed %1$s / %2$s"
+msgstr[0] "%1$s pro %2$s"
+msgstr[1] "%1$s alle %2$s"
 
 #: includes/Frontend/PlanGroups.php:276
 msgid "Pay every"
@@ -6234,6 +6238,64 @@ msgid "%d-year free trial"
 msgid_plural "%d-year free trial"
 msgstr[0] "%d Jahr kostenlos testen"
 msgstr[1] "%d Jahre kostenlos testen"
+
+#: includes/Admin/PlanPresenter.php
+msgctxt "billing interval"
+msgid "day"
+msgstr "Tag"
+
+#. translators: %s: number of days, formatted for the site's locale.
+#: includes/Admin/PlanPresenter.php
+#, php-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s Tag"
+msgstr[1] "%s Tage"
+
+#: includes/Admin/PlanPresenter.php
+msgctxt "billing interval"
+msgid "week"
+msgstr "Woche"
+
+#. translators: %s: number of weeks, formatted for the site's locale.
+#: includes/Admin/PlanPresenter.php
+#, php-format
+msgid "%s week"
+msgid_plural "%s weeks"
+msgstr[0] "%s Woche"
+msgstr[1] "%s Wochen"
+
+#: includes/Admin/PlanPresenter.php
+msgctxt "billing interval"
+msgid "month"
+msgstr "Monat"
+
+#. translators: %s: number of months, formatted for the site's locale.
+#: includes/Admin/PlanPresenter.php
+#, php-format
+msgid "%s month"
+msgid_plural "%s months"
+msgstr[0] "%s Monat"
+msgstr[1] "%s Monate"
+
+#: includes/Admin/PlanPresenter.php
+msgctxt "billing interval"
+msgid "year"
+msgstr "Jahr"
+
+#. translators: %s: number of years, formatted for the site's locale.
+#: includes/Admin/PlanPresenter.php
+#, php-format
+msgid "%s year"
+msgid_plural "%s years"
+msgstr[0] "%s Jahr"
+msgstr[1] "%s Jahre"
+
+#. translators: %s: trial length, e.g. "30 days".
+#: includes/Illuminate/Helper.php includes/Illuminate/Order.php
+#, php-format
+msgid "+ Got %s free trial!"
+msgstr "+ %s kostenlose Testphase!"
 
 #: includes/Frontend/MyAccount.php:148
 msgctxt "end a subscription"
