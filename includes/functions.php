@@ -374,15 +374,19 @@ function subscrpt_get_max_payments( $subscription_id ) {
 	}
 
 	$max_payments = null;
+	$read_parent  = true;
 
 	// Check for variation first
 	$variation_id = get_post_meta( $subscription_id, '_subscrpt_variation_id', true );
 	if ( $variation_id ) {
 		$max_payments = get_post_meta( $variation_id, '_subscrpt_max_no_payment', true );
+
+		// A variation with its own payment type has its own count; the parent's is not its.
+		$read_parent = ! get_post_meta( $variation_id, '_subscrpt_payment_type', true );
 	}
 
 	// Fallback to product if variation doesn't have max payments or no variation
-	if ( ! $max_payments ) {
+	if ( ! $max_payments && $read_parent ) {
 		$max_payments = get_post_meta( $product_id, '_subscrpt_max_no_payment', true );
 	}
 
@@ -545,11 +549,12 @@ function subscrpt_get_payment_type( $subscription_id ) {
 		return $subscription_payment_type ? $subscription_payment_type : $payment_type;
 	}
 
-	// Check variation first if it exists
+	// A variation saved with its own payment type carries its own terms, even
+	// `recurring` under a split-payment parent.
 	if ( $variation_id ) {
 		$variation_payment_type = get_post_meta( $variation_id, '_subscrpt_payment_type', true );
 		if ( $variation_payment_type ) {
-			$payment_type = $variation_payment_type;
+			return $variation_payment_type;
 		}
 	}
 
