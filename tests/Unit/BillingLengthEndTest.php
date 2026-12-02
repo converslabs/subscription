@@ -271,6 +271,21 @@ namespace SpringDevs\Subscription\Tests\Unit {
 		}
 
 		/**
+		 * The payment type label tells a split payment and a recurring subscription
+		 * with a billing length apart from one that renews until cancelled.
+		 */
+		public function test_payment_type_label(): void {
+			$GLOBALS['wp_post_meta'][20] = [ '_subscrpt_payment_type' => 'recurring' ];
+			$this->assertSame( 'Recurring', subscrpt_get_payment_type_label( 10 ) );
+
+			$this->recurring_with_length();
+			$this->assertSame( 'Recurring with an End', subscrpt_get_payment_type_label( 10 ) );
+
+			$this->split_payment();
+			$this->assertSame( 'Split Payment', subscrpt_get_payment_type_label( 10 ) );
+		}
+
+		/**
 		 * The activation note after the last payment says it ends with the period;
 		 * before that it says a next payment date was set.
 		 */
