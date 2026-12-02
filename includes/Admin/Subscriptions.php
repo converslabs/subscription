@@ -265,7 +265,7 @@ class Subscriptions {
 			$rows = array_slice( $rows, 0, 3, true ) + array(
 				'trial'        => array(
 					'label' => __( 'Trial', 'subscription' ),
-					'value' => $trial,
+					'value' => Helper::trial_phrase( $trial ),
 				),
 				'trial_period' => array(
 					'label' => __( 'Trial Period', 'subscription' ),

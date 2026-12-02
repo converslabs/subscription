@@ -7,6 +7,7 @@
 
 namespace SpringDevs\Subscription\Illuminate;
 
+use SpringDevs\Subscription\Admin\PlanPresenter;
 use SpringDevs\Subscription\Illuminate\Gateways\Stripe\Stripe;
 use SpringDevs\Subscription\Illuminate\Subscription\Subscription;
 
@@ -101,6 +102,41 @@ class Helper {
 	 */
 	public static function has_next_payment( $status ) {
 		return ! in_array( $status, array( 'cancelled', 'expired' ), true );
+	}
+
+	/**
+	 * A stored free-trial length in the site's language: "30 days" reads
+	 * "30 Tage" on a German site.
+	 *
+	 * The trial is stored as an English "<count> <unit>" pair because renewal
+	 * dates are computed from it with strtotime(), so it stays English in the
+	 * database and is only translated here, for display. A value that is not
+	 * such a pair is returned as it is.
+	 *
+	 * @param string|null $trial Stored trial, e.g. "30 days", "30 day" or "1 week".
+	 *
+	 * @return string
+	 */
+	public static function trial_phrase( $trial ): string {
+		$trial = trim( (string) $trial );
+
+		if ( ! preg_match( '/^(\d+)\s*([a-z]+)$/i', $trial, $matches ) ) {
+			return $trial;
+		}
+
+		$units = array(
+			'day'   => 1,
+			'week'  => 2,
+			'month' => 3,
+			'year'  => 4,
+		);
+		$unit  = rtrim( strtolower( $matches[2] ), 's' );
+
+		if ( ! isset( $units[ $unit ] ) ) {
+			return $trial;
+		}
+
+		return PlanPresenter::interval_phrase( (int) $matches[1], $units[ $unit ], true );
 	}
 
 	/**
@@ -352,7 +388,8 @@ class Helper {
 			$has_trial = isset( $item_meta['trial'] ) && strlen( $item_meta['trial'] ) > 2;
 
 			if ( $has_trial ) {
-				$trial_html       = '<br/><small> + Got ' . $trial . ' free trial!</small>';
+				/* translators: %s: trial length, e.g. "30 days". */
+				$trial_html       = '<br/><small> ' . esc_html( sprintf( __( '+ Got %s free trial!', 'subscription' ), self::trial_phrase( $trial ) ) ) . '</small>';
 				$formatted_price .= $trial_html;
 			}
 		}
@@ -395,7 +432,7 @@ class Helper {
 
 			if ( $has_trial ) {
 				// translators: %s: trial period.
-				$trial_html       = '<br/><small> ' . sprintf( __( '+ %s free trial!', 'subscription' ), $trial ) . '</small>';
+				$trial_html       = '<br/><small> ' . sprintf( __( '+ %s free trial!', 'subscription' ), self::trial_phrase( $trial ) ) . '</small>';
 				$formatted_price .= $trial_html;
 			}
 		}
