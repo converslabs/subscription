@@ -44,6 +44,7 @@ namespace SpringDevs\Subscription\Tests\Unit {
 
 	use PHPUnit\Framework\TestCase;
 	use SpringDevs\Subscription\Illuminate\Action;
+	use SpringDevs\Subscription\Illuminate\Helper;
 
 	/**
 	 * `on_hold` is the registered status, but only `on-hold` used to fire
@@ -144,6 +145,16 @@ namespace SpringDevs\Subscription\Tests\Unit {
 
 			$this->assertSame( 0, $this->fired( 'subscrpt_subscription_on_hold' ) );
 			$this->assertSame( 1, $this->fired( 'subscrpt_subscription_status_changed' ) );
+		}
+
+		/**
+		 * The pause helper writes the registered status, not the legacy spelling.
+		 */
+		public function test_pause_helper_writes_the_registered_status(): void {
+			Helper::pause_subscription( self::SUB_ID );
+
+			$this->assertSame( 'on_hold', $GLOBALS['wp_posts'][ self::SUB_ID ]->post_status );
+			$this->assertSame( 1, $this->fired( 'subscrpt_subscription_on_hold' ) );
 		}
 
 		/**

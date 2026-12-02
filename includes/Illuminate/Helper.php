@@ -1362,7 +1362,7 @@ class Helper {
 	 * @return void
 	 */
 	public static function pause_subscription( $subscription_id ) {
-		Action::status( 'on-hold', $subscription_id );
+		Action::status( 'on_hold', $subscription_id );
 	}
 
 	/**
