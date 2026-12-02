@@ -256,6 +256,21 @@ namespace SpringDevs\Subscription\Tests\Unit {
 		}
 
 		/**
+		 * An admin date change is recorded as an end date change once the billing
+		 * length is paid, matching its note, and as a next payment date change
+		 * before then.
+		 */
+		public function test_next_date_change_activity_after_last_payment(): void {
+			$this->recurring_with_length();
+
+			$this->pay( 2 );
+			$this->assertSame( 'Next Payment Date Changed', subscrpt_get_next_date_change_activity( 10 ) );
+
+			$this->pay( 3 );
+			$this->assertSame( 'End Date Changed', subscrpt_get_next_date_change_activity( 10 ) );
+		}
+
+		/**
 		 * The activation note after the last payment says it ends with the period;
 		 * before that it says a next payment date was set.
 		 */
