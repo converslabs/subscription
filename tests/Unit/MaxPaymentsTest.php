@@ -20,12 +20,20 @@ class MaxPaymentsTest extends TestCase {
 	 * A classic subscription to product 20, variation 21.
 	 */
 	protected function setUp(): void {
+		$GLOBALS['wc_orders']    = [];
 		$GLOBALS['wp_post_meta'] = [
 			10 => [
 				'_subscrpt_product_id'   => 20,
 				'_subscrpt_variation_id' => 21,
 			],
 		];
+	}
+
+	/**
+	 * Drop the database stub a test installed.
+	 */
+	protected function tearDown(): void {
+		unset( $GLOBALS['wpdb'] );
 	}
 
 	/**
@@ -119,6 +127,113 @@ class MaxPaymentsTest extends TestCase {
 
 		$this->assertSame( 'split_payment', subscrpt_get_payment_type( 10 ) );
 		$this->assertSame( '5', subscrpt_get_max_payments( 10 ) );
+	}
+
+	/**
+	 * A split payment still reaches its cap once its last instalment is paid.
+	 */
+	public function test_split_payment_reaches_its_cap(): void {
+		$GLOBALS['wp_post_meta'][21] = [
+			'_subscrpt_payment_type'   => 'split_payment',
+			'_subscrpt_max_no_payment' => '3',
+		];
+
+		// Completion already recorded: this checks the cap, not the status change.
+		$GLOBALS['wp_post_meta'][10]['_subscrpt_split_payment_completed_fired'] = true;
+
+		$this->pay( 2 );
+		$this->assertFalse( subscrpt_is_max_payments_reached( 10 ) );
+		$this->assertSame( 1, subscrpt_get_remaining_payments( 10 ) );
+
+		$this->pay( 3 );
+		$this->assertTrue( subscrpt_is_max_payments_reached( 10 ) );
+		$this->assertSame( 0, subscrpt_get_remaining_payments( 10 ) );
+	}
+
+	/**
+	 * Record paid orders against subscription 10: the first is the sign-up, the rest renewals.
+	 *
+	 * @param int $count Paid orders.
+	 */
+	private function pay( int $count ): void {
+		$GLOBALS['wc_orders'] = [];
+		$relations            = [];
+
+		for ( $i = 1; $i <= $count; $i++ ) {
+			$GLOBALS['wc_orders'][ 100 + $i ] = new class() {
+				/**
+				 * Paid.
+				 *
+				 * @return bool
+				 */
+				public function is_paid() {
+					return true;
+				}
+
+				/**
+				 * Order status.
+				 *
+				 * @return string
+				 */
+				public function get_status() {
+					return 'completed';
+				}
+			};
+
+			$relations[] = (object) [
+				'subscription_id' => 10,
+				'order_id'        => 100 + $i,
+				'type'            => 1 === $i ? 'new' : 'renew',
+			];
+		}
+
+		$GLOBALS['wpdb'] = new class( $relations ) {
+			/**
+			 * Table prefix.
+			 *
+			 * @var string
+			 */
+			public $prefix = 'wp_';
+
+			/**
+			 * Relation rows.
+			 *
+			 * @var array
+			 */
+			private $relations;
+
+			/**
+			 * Keep the relation rows.
+			 *
+			 * @param array $relations Relation rows.
+			 */
+			public function __construct( array $relations ) {
+				$this->relations = $relations;
+			}
+
+			/**
+			 * Pass the query through.
+			 *
+			 * @param string $query Query.
+			 * @param mixed  ...$args Arguments.
+			 *
+			 * @return string
+			 */
+			public function prepare( $query, ...$args ) {
+				return $query;
+			}
+
+			/**
+			 * Every relation row of subscription 10.
+			 *
+			 * @param string $query Query.
+			 *
+			 * @return array
+			 */
+			public function get_results( $query ) {
+				return $this->relations;
+			}
+		};
 	}
 
 	/**
