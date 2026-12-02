@@ -622,6 +622,23 @@ function subscrpt_get_next_date_hint( $subscription_id ) {
 }
 
 /**
+ * Activity label for an admin change to a subscription's next date.
+ *
+ * Once a recurring subscription has paid its billing length, the date is when
+ * it ends, so the change is recorded as an end date change.
+ *
+ * @param int $subscription_id Subscription ID.
+ * @return string The activity label.
+ */
+function subscrpt_get_next_date_change_activity( $subscription_id ) {
+	if ( subscrpt_is_billing_length_reached( $subscription_id ) ) {
+		return __( 'End Date Changed', 'subscription' );
+	}
+
+	return 'Next Payment Date Changed';
+}
+
+/**
  * Get remaining payments for a subscription.
  *
  * @param int $subscription_id Subscription ID.

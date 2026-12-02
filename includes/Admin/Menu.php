@@ -1019,7 +1019,7 @@ class Menu {
 				'comment_type'    => 'order_note',
 			)
 		);
-		update_comment_meta( $comment_id, '_subscrpt_activity', 'Next Payment Date Changed' );
+		update_comment_meta( $comment_id, '_subscrpt_activity', subscrpt_get_next_date_change_activity( $subscription_id ) );
 		update_comment_meta( $comment_id, '_subscrpt_activity_type', 'subs_next_date_changed' );
 
 		return 'updated';
