@@ -139,10 +139,16 @@ class Action {
 	 * @param int $subscription_id Subscription ID.
 	 */
 	private static function active( int $subscription_id ) {
+		// A resume after stock recovered keeps the dates it has (see
+		// Order::generate_dates_for_subscription()), so say so.
+		$content = StockPause::is_resuming( $subscription_id )
+			? __( 'Subscription resumed after stock recovered. Dates kept.', 'subscription' )
+			: __( 'Subscription activated. Next payment due date set.', 'subscription' );
+
 		$comment_id = wp_insert_comment(
 			array(
 				'comment_author'  => 'Subscription for WooCommerce',
-				'comment_content' => __( 'Subscription activated. Next payment due date set.', 'subscription' ),
+				'comment_content' => $content,
 				'comment_post_ID' => $subscription_id,
 				'comment_type'    => 'order_note',
 			)

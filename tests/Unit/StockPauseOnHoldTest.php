@@ -281,6 +281,32 @@ namespace SpringDevs\Subscription\Tests\Unit {
 		}
 
 		/**
+		 * On: the activation note says the dates were kept, not that they were set.
+		 */
+		public function test_on_resume_note_says_dates_kept(): void {
+			$this->setting( true );
+			$this->subscription( 'on_hold' );
+			update_post_meta( self::SUB_ID, StockPause::META_KEY, 1 );
+
+			( new StockPause() )->sync( $this->product( true ) );
+
+			$notes = $this->notes();
+			$this->assertContains( 'Subscription resumed after stock recovered. Dates kept.', $notes );
+			$this->assertNotContains( 'Subscription activated. Next payment due date set.', $notes );
+		}
+
+		/**
+		 * Any other activation keeps the shared note.
+		 */
+		public function test_other_activation_keeps_the_shared_note(): void {
+			$this->subscription( 'on_hold' );
+
+			\SpringDevs\Subscription\Illuminate\Action::status( 'active', self::SUB_ID );
+
+			$this->assertSame( [ 'Subscription activated. Next payment due date set.' ], $this->notes() );
+		}
+
+		/**
 		 * The date guard applies only during a stock resume.
 		 */
 		public function test_not_resuming_outside_a_stock_resume(): void {
