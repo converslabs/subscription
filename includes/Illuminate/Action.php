@@ -79,6 +79,11 @@ class Action {
 			case 'pe_cancelled':
 				self::pe_cancelled( $subscription_id );
 				break;
+			// `on_hold` is the registered status, and what a pause or a
+			// payment-failure suspension writes. `on-hold` is the spelling
+			// Helper::pause_subscription() still passes. Both mean the same state,
+			// so both fire `subscrpt_subscription_on_hold`.
+			case 'on_hold':
 			case 'on-hold':
 				self::on_hold( $subscription_id );
 				break;
