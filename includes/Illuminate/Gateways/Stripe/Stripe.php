@@ -72,7 +72,7 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 		$is_global_auto_renew = in_array( $is_global_auto_renew, [ 1,'1' ], true );
 
 		// Old order is not a stripe order, skip auto renewal processing.
-		if ( ! $this->is_stripe_order( $old_order ) ) {
+		if ( ! self::is_stripe_order( $old_order ) ) {
 			return;
 		}
 
@@ -98,7 +98,7 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 		$old_method = $old_order->get_payment_method();
 
 		// Same test as after_create_renew_order(): the renewal it charges needs the ids.
-		if ( ! $this->is_stripe_order( $old_order ) ) {
+		if ( ! self::is_stripe_order( $old_order ) ) {
 			return $new_order;
 		}
 
@@ -138,11 +138,14 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 	 * carries its customer or source id. Other gateways store `_stripe_customer_id`
 	 * too (WooPayments does), and their renewals are theirs to charge, not this one's.
 	 *
+	 * Shared with Helper::clone_stripe_metadata_for_renewal(), so the renewal that is
+	 * charged and the renewal the ids are copied to are decided by the same test.
+	 *
 	 * @param \WC_Order $order Order.
 	 *
 	 * @return bool
 	 */
-	private function is_stripe_order( $order ) {
+	public static function is_stripe_order( $order ) {
 		$method = (string) $order->get_payment_method();
 
 		if ( in_array( $method, self::WPSUBS_SUPPORTED_METHODS, true ) ) {
