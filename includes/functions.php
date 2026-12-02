@@ -88,6 +88,20 @@ function subscrpt_pro_activated(): bool {
 }
 
 /**
+ * Whether Action::status() fires `subscrpt_subscription_on_hold` for `on_hold`.
+ *
+ * Before this, only the `on-hold` spelling fired it, so a pause or a
+ * payment-failure suspension (both write `on_hold`) fired no on-hold hook at
+ * all. The pro plugin calls function_exists() on this to tell the two apart:
+ * with an older free plugin it still sends its own pause signal. Keep the name.
+ *
+ * @return bool Always true.
+ */
+function subscrpt_fires_on_hold_hook(): bool {
+	return true;
+}
+
+/**
  * Whether a product is tied to at least one active subscription plan.
  *
  * The single fallback guard every surface (storefront, checkout, admin) branches

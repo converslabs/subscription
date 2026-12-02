@@ -145,5 +145,13 @@ namespace SpringDevs\Subscription\Tests\Unit {
 			$this->assertSame( 0, $this->fired( 'subscrpt_subscription_on_hold' ) );
 			$this->assertSame( 1, $this->fired( 'subscrpt_subscription_status_changed' ) );
 		}
+
+		/**
+		 * Pro tells a free plugin with this fix from an older one by this function.
+		 */
+		public function test_marker_function_is_defined(): void {
+			$this->assertTrue( function_exists( 'subscrpt_fires_on_hold_hook' ) );
+			$this->assertTrue( subscrpt_fires_on_hold_hook() );
+		}
 	}
 }
