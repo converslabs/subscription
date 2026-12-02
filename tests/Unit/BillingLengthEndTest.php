@@ -218,6 +218,38 @@ namespace SpringDevs\Subscription\Tests\Unit {
 		}
 
 		/**
+		 * Once its billing length is paid, a recurring subscription's next date
+		 * reads "Ends on"; before that it keeps the next-payment label.
+		 */
+		public function test_next_date_reads_ends_on_after_last_payment(): void {
+			$this->recurring_with_length();
+
+			$this->pay( 2 );
+			$this->assertSame( 'Next payment date', subscrpt_get_next_date_label( 10, 'Next payment date' ) );
+			$this->assertSame( 'December 9, 2026', subscrpt_format_next_date( 10, 'December 9, 2026' ) );
+
+			$this->pay( 3 );
+			$this->assertSame( 'Ends on', subscrpt_get_next_date_label( 10, 'Next payment date' ) );
+			$this->assertSame( 'Ends on December 9, 2026', subscrpt_format_next_date( 10, 'December 9, 2026' ) );
+		}
+
+		/**
+		 * A recurring subscription without a billing length, and a split payment
+		 * after its last instalment, keep the next-payment label.
+		 */
+		public function test_next_date_label_unchanged_without_billing_length_end(): void {
+			$GLOBALS['wp_post_meta'][20] = [ '_subscrpt_payment_type' => 'recurring' ];
+			$this->pay( 5 );
+			$this->assertSame( 'Next Payment', subscrpt_get_next_date_label( 10, 'Next Payment' ) );
+
+			$this->split_payment();
+			$GLOBALS['wp_post_meta'][10]['_subscrpt_split_payment_completed_fired'] = true;
+			$this->pay( 3 );
+			$this->assertSame( 'Next Payment', subscrpt_get_next_date_label( 10, 'Next Payment' ) );
+			$this->assertSame( 'December 9, 2026', subscrpt_format_next_date( 10, 'December 9, 2026' ) );
+		}
+
+		/**
 		 * Record paid orders against subscription 10: the first is the sign-up, the rest renewals.
 		 *
 		 * @param int $count Paid orders.
