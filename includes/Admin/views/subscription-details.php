@@ -138,7 +138,7 @@ if ( $order && isset( $subscription_data['price'] ) && '' !== $subscription_data
 	}
 
 	$summary_tiles[] = array(
-		'label' => __( 'Recurring', 'subscription' ),
+		'label' => subscrpt_get_payment_type_label( $subscription_id ),
 		'value' => $recurring_value,
 	);
 }

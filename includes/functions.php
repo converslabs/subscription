@@ -639,6 +639,27 @@ function subscrpt_get_next_date_change_activity( $subscription_id ) {
 }
 
 /**
+ * Label of a subscription's payment type.
+ *
+ * A recurring subscription with a billing length ends after that many
+ * payments, so it reads apart from one that renews until cancelled.
+ *
+ * @param int $subscription_id Subscription ID.
+ * @return string The label to show.
+ */
+function subscrpt_get_payment_type_label( $subscription_id ) {
+	if ( 'split_payment' === subscrpt_get_payment_type( $subscription_id ) ) {
+		return __( 'Split Payment', 'subscription' );
+	}
+
+	if ( (int) subscrpt_get_billing_length( $subscription_id ) > 0 ) {
+		return __( 'Recurring with an End', 'subscription' );
+	}
+
+	return __( 'Recurring', 'subscription' );
+}
+
+/**
  * Get remaining payments for a subscription.
  *
  * @param int $subscription_id Subscription ID.
