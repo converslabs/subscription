@@ -151,6 +151,67 @@ class MaxPaymentsTest extends TestCase {
 	}
 
 	/**
+	 * A recurring product with a billing length ends after that many payments,
+	 * whatever split-payment count is left beside it.
+	 */
+	public function test_recurring_product_ends_after_billing_length(): void {
+		unset( $GLOBALS['wp_post_meta'][10]['_subscrpt_variation_id'] );
+		$GLOBALS['wp_post_meta'][20] = [
+			'_subscrpt_payment_type'   => 'recurring',
+			'_subscrpt_max_no_payment' => '2',
+			'_subscrpt_billing_length' => '4',
+		];
+		$GLOBALS['wp_post_meta'][10]['_subscrpt_split_payment_completed_fired'] = true;
+
+		$this->assertSame( '4', subscrpt_get_billing_length( 10 ) );
+		$this->assertSame( '4', subscrpt_get_max_payments( 10 ) );
+
+		$this->pay( 3 );
+		$this->assertFalse( subscrpt_is_max_payments_reached( 10 ) );
+
+		$this->pay( 4 );
+		$this->assertTrue( subscrpt_is_max_payments_reached( 10 ) );
+	}
+
+	/**
+	 * An untyped variation follows its parent's billing length.
+	 */
+	public function test_untyped_variation_follows_parent_billing_length(): void {
+		$GLOBALS['wp_post_meta'][20] = [
+			'_subscrpt_payment_type'   => 'recurring',
+			'_subscrpt_billing_length' => '6',
+		];
+
+		$this->assertSame( '6', subscrpt_get_max_payments( 10 ) );
+	}
+
+	/**
+	 * A typed variation does not take its parent's billing length.
+	 */
+	public function test_typed_variation_does_not_read_parent_billing_length(): void {
+		$GLOBALS['wp_post_meta'][20] = [
+			'_subscrpt_payment_type'   => 'recurring',
+			'_subscrpt_billing_length' => '6',
+		];
+		$GLOBALS['wp_post_meta'][21] = [ '_subscrpt_payment_type' => 'recurring' ];
+
+		$this->assertSame( '', subscrpt_get_max_payments( 10 ) );
+	}
+
+	/**
+	 * A split payment ends after its payment count, not a billing length.
+	 */
+	public function test_split_payment_ignores_billing_length(): void {
+		$GLOBALS['wp_post_meta'][21] = [
+			'_subscrpt_payment_type'   => 'split_payment',
+			'_subscrpt_max_no_payment' => '3',
+			'_subscrpt_billing_length' => '9',
+		];
+
+		$this->assertSame( '3', subscrpt_get_max_payments( 10 ) );
+	}
+
+	/**
 	 * Record paid orders against subscription 10: the first is the sign-up, the rest renewals.
 	 *
 	 * @param int $count Paid orders.

@@ -350,7 +350,8 @@ function subscrpt_split_amounts( $total, $count ) {
 /**
  * Get maximum payments for a subscription, checking variation, product, and subscription meta.
  *
- * Only a split-payment subscription has one; any other payment type has no limit.
+ * A split payment ends after its payment count. Any other payment type has no
+ * limit unless it has a billing length (see subscrpt_get_billing_length()).
  *
  * @param int $subscription_id Subscription ID.
  * @return string|int Maximum payments or empty string if not set.
@@ -362,40 +363,71 @@ function subscrpt_get_max_payments( $subscription_id ) {
 	}
 
 	// The payment count belongs to split payments. A recurring subscription renews
-	// until cancelled, even when an old split-payment count is still saved on its product.
+	// until cancelled, even when an old split-payment count is still saved on its
+	// product, unless it has a billing length of its own.
 	if ( 'split_payment' !== subscrpt_get_payment_type( $subscription_id ) ) {
+		return subscrpt_get_billing_length( $subscription_id );
+	}
+
+	return subscrpt_get_subscription_term( $subscription_id, '_subscrpt_max_no_payment' );
+}
+
+/**
+ * Get the billing length of a subscription: the number of payments after which
+ * a recurring subscription ends.
+ *
+ * Kept in `_subscrpt_billing_length`, apart from the split-payment count in
+ * `_subscrpt_max_no_payment`, so a recurring subscription can end after a
+ * number of cycles without being read as a split payment.
+ *
+ * @param int $subscription_id Subscription ID.
+ * @return string|int Number of payments, or empty string if it renews until cancelled.
+ */
+function subscrpt_get_billing_length( $subscription_id ) {
+	if ( ! get_post_meta( $subscription_id, '_subscrpt_product_id', true ) ) {
 		return '';
 	}
 
+	return subscrpt_get_subscription_term( $subscription_id, '_subscrpt_billing_length' );
+}
+
+/**
+ * Read one of a subscription's billing terms from its variation, product, or itself.
+ *
+ * @param int    $subscription_id Subscription ID.
+ * @param string $meta_key        Meta key of the term.
+ * @return string|int The term, or empty string if not set.
+ */
+function subscrpt_get_subscription_term( $subscription_id, $meta_key ) {
 	// Plan subscriptions carry their own terms; the product's classic meta is not theirs.
 	if ( get_post_meta( $subscription_id, '_subscrpt_plan_id', true ) ) {
-		$max_payments = get_post_meta( $subscription_id, '_subscrpt_max_no_payment', true );
-		return $max_payments ? $max_payments : '';
+		$value = get_post_meta( $subscription_id, $meta_key, true );
+		return $value ? $value : '';
 	}
 
-	$max_payments = null;
-	$read_parent  = true;
+	$value       = null;
+	$read_parent = true;
 
 	// Check for variation first
 	$variation_id = get_post_meta( $subscription_id, '_subscrpt_variation_id', true );
 	if ( $variation_id ) {
-		$max_payments = get_post_meta( $variation_id, '_subscrpt_max_no_payment', true );
+		$value = get_post_meta( $variation_id, $meta_key, true );
 
-		// A variation with its own payment type has its own count; the parent's is not its.
+		// A variation with its own payment type has its own terms; the parent's are not its.
 		$read_parent = ! get_post_meta( $variation_id, '_subscrpt_payment_type', true );
 	}
 
-	// Fallback to product if variation doesn't have max payments or no variation
-	if ( ! $max_payments && $read_parent ) {
-		$max_payments = get_post_meta( $product_id, '_subscrpt_max_no_payment', true );
+	// Fallback to product if variation doesn't have the term or no variation
+	if ( ! $value && $read_parent ) {
+		$value = get_post_meta( get_post_meta( $subscription_id, '_subscrpt_product_id', true ), $meta_key, true );
 	}
 
 	// Also check subscription's own meta data as final fallback
-	if ( ! $max_payments ) {
-		$max_payments = get_post_meta( $subscription_id, '_subscrpt_max_no_payment', true );
+	if ( ! $value ) {
+		$value = get_post_meta( $subscription_id, $meta_key, true );
 	}
 
-	return $max_payments ? $max_payments : '';
+	return $value ? $value : '';
 }
 
 /**
