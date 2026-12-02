@@ -1896,6 +1896,34 @@ class Paypal extends \WC_Payment_Gateway {
 	}
 
 	/**
+	 * Parse a stored trial such as "7 days" into its length and unit.
+	 *
+	 * @param mixed $trial Stored trial, or empty for none.
+	 * @return array{0: int, 1: string} Length (0 for no trial) and unit.
+	 */
+	public static function parse_trial( $trial ): array {
+		if ( is_scalar( $trial ) && preg_match( '/^\s*(\d+)\s*([a-z]+)/i', (string) $trial, $matches ) && (int) $matches[1] > 0 ) {
+			return [ (int) $matches[1], strtolower( $matches[2] ) ];
+		}
+
+		return [ 0, 'days' ];
+	}
+
+	/**
+	 * The trial checkout recorded on an order item (`_subscrpt_meta`).
+	 *
+	 * @param mixed $item_meta The item's `_subscrpt_meta`.
+	 * @return array{0: int, 1: string}|null Length and unit (length 0 when no trial was given), or null when nothing was recorded.
+	 */
+	public static function parse_recorded_trial( $item_meta ): ?array {
+		if ( ! is_array( $item_meta ) || ! array_key_exists( 'trial', $item_meta ) ) {
+			return null;
+		}
+
+		return self::parse_trial( $item_meta['trial'] );
+	}
+
+	/**
 	 * Format an amount the way PayPal accepts it for a currency.
 	 *
 	 * @param float  $amount   Amount.
@@ -1925,12 +1953,8 @@ class Paypal extends \WC_Payment_Gateway {
 			$terms = is_array( $terms ) ? $terms : [];
 
 			// The trial is stored as a string such as "7 days".
-			$trial_count    = 0;
-			$trial_interval = 'DAY';
-			if ( ! empty( $terms['trial'] ) && preg_match( '/^\s*(\d+)\s*([a-z]+)/i', (string) $terms['trial'], $matches ) ) {
-				$trial_count    = (int) $matches[1];
-				$trial_interval = $this->convert_paypal_interval( $matches[2] );
-			}
+			list( $trial_count, $trial_unit ) = self::parse_trial( $terms['trial'] ?? null );
+			$trial_interval                   = $this->convert_paypal_interval( $trial_unit );
 
 			$plan_price = (float) $order_item->get_meta( '_subscrpt_plan_price' );
 
@@ -1949,12 +1973,16 @@ class Paypal extends \WC_Payment_Gateway {
 		$wpsubs_product = Subscription::get_subs_product( $wc_product );
 		$meta_cycles    = $wc_product->get_meta( '_subscrpt_max_no_payment' );
 
+		// Checkout records on the item the trial this customer was given (none when
+		// they had one before). Older items without that record use the product's trial.
+		$recorded_trial = $order_item instanceof WC_Order_Item_Product ? self::parse_recorded_trial( $order_item->get_meta( '_subscrpt_meta' ) ) : null;
+
 		return [
 			'price'          => (float) wc_get_price_including_tax( $wc_product ),
 			'interval'       => $this->convert_paypal_interval( $wpsubs_product->get_timing_option() ),
 			'interval_count' => (int) $wpsubs_product->get_timing_per(),
-			'trial_interval' => $this->convert_paypal_interval( $wpsubs_product->get_trial_timing_option() ),
-			'trial_count'    => (int) $wpsubs_product->get_trial_timing_per(),
+			'trial_interval' => $this->convert_paypal_interval( $recorded_trial && $recorded_trial[0] > 0 ? $recorded_trial[1] : $wpsubs_product->get_trial_timing_option() ),
+			'trial_count'    => $recorded_trial ? $recorded_trial[0] : (int) $wpsubs_product->get_trial_timing_per(),
 			'signup_fee'     => (float) $wpsubs_product->get_signup_fee(),
 			'total_cycles'   => $meta_cycles ? (int) $meta_cycles : 0,
 		];
