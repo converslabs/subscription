@@ -803,6 +803,7 @@ class Cancellation {
 				'post_status' => [ 'pe_cancelled' ],
 				'fields'      => 'ids',
 				'numberposts' => -1,
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required for this lookup.
 				'meta_query'  => [
 					'relation' => 'OR',
 					[

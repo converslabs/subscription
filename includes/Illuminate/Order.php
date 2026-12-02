@@ -276,6 +276,7 @@ class Order {
 				$post_status = 'active';
 				break;
 		}
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook name kept for backward compatibility; renaming it would break existing listeners.
 		$post_status = apply_filters( 'subscript_order_status_to_post_status', $post_status, $order );
 
 		global $wpdb;

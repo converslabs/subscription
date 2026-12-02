@@ -238,6 +238,7 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 				$stripe_order_helper->unlock_order_payment( $renewal_order );
 			}
 
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce Stripe Gateway's own hook, not ours to rename.
 			do_action( 'wc_gateway_stripe_process_payment_error', $e, $renewal_order );
 
 			// Trigger failed actions.
@@ -355,6 +356,7 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 
 		$request = \WC_Stripe_Helper::add_payment_method_to_request_array( $prepared_source->source, $request );
 
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce Stripe Gateway's own hook, not ours to rename.
 		$force_save_source = apply_filters( 'wc_stripe_force_save_payment_method', false, $order->get_id() );
 
 		// Only ask Stripe to set up future usage when we actually have a Stripe customer
@@ -396,6 +398,7 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 		 * @param WC_Order $order
 		 * @param object $source
 		 */
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce Stripe Gateway's own hook, not ours to rename.
 		return apply_filters( 'wc_stripe_generate_create_intent_request', $request, $order, $prepared_source );
 	}
 

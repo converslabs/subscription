@@ -179,6 +179,7 @@ class Helper {
 		}
 
 		if ( isset( $args['product_id'] ) ) {
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required for this lookup.
 			$final_args['meta_query'] = array(
 				array(
 					'key'   => '_subscrpt_product_id',
@@ -291,6 +292,7 @@ class Helper {
 	public static function get_subscriptions_from_order( $order_id ) {
 		global $wpdb;
 		$table_name = $wpdb->prefix . 'subscrpt_order_relation';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Intentional direct query; no core API covers it and the result must be current.
 		$histories  = $wpdb->get_results(
 			$wpdb->prepare(
 				// @phpcs:ignore
@@ -310,6 +312,7 @@ class Helper {
 	public static function get_subscription_from_order_item_id( $order_item_id ) {
 		global $wpdb;
 		$table_name = $wpdb->prefix . 'subscrpt_order_relation';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Intentional direct query; no core API covers it and the result must be current.
 		return $wpdb->get_row(
 			$wpdb->prepare(
 				// @phpcs:ignore
@@ -413,6 +416,7 @@ class Helper {
 			'post_type'   => 'subscrpt_order',
 			'post_status' => $status,
 			'fields'      => 'ids',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required for this lookup.
 			'meta_query'  => array(
 				array(
 					'key'   => '_subscrpt_product_id',
@@ -476,6 +480,7 @@ class Helper {
 		update_comment_meta( $comment_id, '_subscrpt_activity', $activity_type );
 		update_comment_meta( $comment_id, '_subscrpt_activity_type', 'renewal_order' );
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Intentional direct query; no core API covers it and the result must be current.
 		$wpdb->insert(
 			$history_table,
 			array(
@@ -572,6 +577,7 @@ class Helper {
 
 		update_post_meta( $subscription_id, '_subscrpt_product_id', $product->get_id() );
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Intentional direct query; no core API covers it and the result must be current.
 		$wpdb->insert(
 			$history_table,
 			array(
@@ -1448,6 +1454,7 @@ class Helper {
 	public static function create_renewal_history( $subscription_id, $new_order_id, $new_order_item_id ) {
 		global $wpdb;
 		$history_table = $wpdb->prefix . 'subscrpt_order_relation';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Intentional direct query; no core API covers it and the result must be current.
 		$wpdb->insert(
 			$history_table,
 			array(

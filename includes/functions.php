@@ -409,9 +409,11 @@ function subscrpt_count_payments_made( $subscription_id ) {
 	// Query the relation table only. Joining wp_posts would drop every row under
 	// HPOS (orders are not stored there); wc_get_order() below is HPOS-safe.
 	// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Intentional direct query; no core API covers it and the result must be current.
 	$relations = $wpdb->get_results(
 		$wpdb->prepare(
-			"SELECT * FROM $table_name WHERE subscription_id = %d ORDER BY id ASC",
+			'SELECT * FROM %i WHERE subscription_id = %d ORDER BY id ASC',
+			$table_name,
 			$subscription_id
 		)
 	);
@@ -671,9 +673,11 @@ function subscrpt_count_all_payment_attempts( $subscription_id ) {
 	// Query the relation table only. Joining wp_posts would drop every row under
 	// HPOS (orders are not stored there); wc_get_order() below is HPOS-safe.
 	// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Intentional direct query; no core API covers it and the result must be current.
 	$relations = $wpdb->get_results(
 		$wpdb->prepare(
-			"SELECT * FROM $table_name WHERE subscription_id = %d ORDER BY id ASC",
+			'SELECT * FROM %i WHERE subscription_id = %d ORDER BY id ASC',
+			$table_name,
 			$subscription_id
 		)
 	);
@@ -713,7 +717,7 @@ if ( ! function_exists( 'wps_subscription_order_relation_type_cast' ) ) {
 	 *
 	 * @return string
 	 */
-	function order_relation_type_cast( string $key ) {
+	function order_relation_type_cast( string $key ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public function kept for backward compatibility.
 		// add Deprecated notice
 		_deprecated_function( 'order_relation_type_cast', '1.5.3', 'wps_subscription_order_relation_type_cast' );
 		return wps_subscription_order_relation_type_cast( $key );
@@ -725,7 +729,7 @@ if ( ! function_exists( 'wps_subscription_order_relation_type_cast' ) ) {
 	 *
 	 * @return string
 	 */
-	function wps_subscription_order_relation_type_cast( string $key ) {
+	function wps_subscription_order_relation_type_cast( string $key ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public function kept for backward compatibility.
 		$relational_type_keys = apply_filters(
 			'subscrpt_order_relational_types',
 			array(
@@ -742,7 +746,7 @@ if ( ! function_exists( 'wps_subscription_is_wc_order_hpos_enabled' ) ) {
 	/**
 	 * Check if HPOS enabled.
 	 */
-	function is_wc_order_hpos_enabled() {
+	function is_wc_order_hpos_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public function kept for backward compatibility.
 		// add Deprecated notice
 		_deprecated_function( 'is_wc_order_hpos_enabled', '1.5.3', 'wps_subscription_is_wc_order_hpos_enabled' );
 		return wps_subscription_is_wc_order_hpos_enabled();
@@ -752,7 +756,7 @@ if ( ! function_exists( 'wps_subscription_is_wc_order_hpos_enabled' ) ) {
 	 *
 	 * @return bool
 	 */
-	function wps_subscription_is_wc_order_hpos_enabled() {
+	function wps_subscription_is_wc_order_hpos_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public function kept for backward compatibility.
 		return function_exists( 'wc_get_container' ) ?
 			wc_get_container()
 				->get( CustomOrdersTableController::class )
@@ -780,7 +784,7 @@ if ( ! function_exists( 'sdevs_wp_strtotime' ) ) {
 	 *
 	 * @return int
 	 */
-	function sdevs_wp_strtotime( $str, $base_timestamp = null ) {
+	function sdevs_wp_strtotime( $str, $base_timestamp = null ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public function kept for backward compatibility.
 		$base = null === $base_timestamp ? time() : (int) $base_timestamp;
 
 		try {
@@ -807,7 +811,7 @@ if ( ! function_exists( 'sdevs_order_status_label' ) ) {
 	 *
 	 * @return string
 	 */
-	function sdevs_order_status_label( $status ) {
+	function sdevs_order_status_label( $status ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public function kept for backward compatibility.
 		$order_statuses = wc_get_order_statuses();
 
 		return ( isset( $order_statuses[ "wc-{$status}" ] ) ? $order_statuses[ "wc-{$status}" ] : $status );
@@ -822,7 +826,7 @@ if ( ! function_exists( 'wps_subscription_get_timing_types' ) ) {
 	 *
 	 * @return array
 	 */
-	function get_timing_types( $key_value = false ): array {
+	function get_timing_types( $key_value = false ): array { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public function kept for backward compatibility.
 		// add Deprecated notice
 		_deprecated_function( 'get_timing_types', '1.5.3', 'wps_subscription_get_timing_types' );
 		return wps_subscription_get_timing_types( $key_value );
@@ -834,7 +838,7 @@ if ( ! function_exists( 'wps_subscription_get_timing_types' ) ) {
 	 *
 	 * @return array
 	 */
-	function wps_subscription_get_timing_types( $key_value = false ): array {
+	function wps_subscription_get_timing_types( $key_value = false ): array { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public function kept for backward compatibility.
 		return $key_value ? array(
 			'days'   => 'Daily',
 			'weeks'  => 'Weekly',

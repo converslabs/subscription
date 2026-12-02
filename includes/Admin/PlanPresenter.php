@@ -315,6 +315,7 @@ class PlanPresenter {
 			'has_offer'   => $has_offer,
 			'regular_raw' => $regular,
 			'offer_raw'   => $selling,
+			// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Required for this lookup.
 			'exclude'     => ! empty( $relation['exclude'] ),
 		);
 	}
