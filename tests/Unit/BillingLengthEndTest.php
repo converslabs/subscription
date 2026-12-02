@@ -43,6 +43,13 @@ namespace {
 		}
 	}
 
+	if ( ! function_exists( 'get_posts' ) ) {
+		function get_posts( $args = [] ) {
+			$GLOBALS['wp_get_posts_args'][] = $args;
+			return $GLOBALS['wp_get_posts'] ?? [];
+		}
+	}
+
 	if ( ! function_exists( 'delete_post_meta' ) ) {
 		function delete_post_meta( $post_id, $key, $value = '' ) {
 			unset( $GLOBALS['wp_post_meta'][ $post_id ][ $key ] );
@@ -57,6 +64,7 @@ namespace SpringDevs\Subscription\Tests\Unit {
 	use SpringDevs\Subscription\Illuminate\Action;
 	use SpringDevs\Subscription\Illuminate\AutoRenewal;
 	use SpringDevs\Subscription\Illuminate\Helper;
+	use SpringDevs\Subscription\Illuminate\Stats;
 
 	/**
 	 * A recurring subscription with a billing length expires when its last paid
@@ -92,7 +100,7 @@ namespace SpringDevs\Subscription\Tests\Unit {
 		 * Drop the fixtures a test installed.
 		 */
 		protected function tearDown(): void {
-			unset( $GLOBALS['wpdb'], $GLOBALS['wp_posts'] );
+			unset( $GLOBALS['wpdb'], $GLOBALS['wp_posts'], $GLOBALS['wp_get_posts'] );
 		}
 
 		/**
@@ -245,6 +253,38 @@ namespace SpringDevs\Subscription\Tests\Unit {
 
 			$this->pay( 3 );
 			$this->assertSame( 'Changing the date moves when the subscription ends.', subscrpt_get_next_date_hint( 10 ) );
+		}
+
+		/**
+		 * The activation note after the last payment says it ends with the period;
+		 * before that it says a next payment date was set.
+		 */
+		public function test_activation_note_after_last_payment(): void {
+			$this->recurring_with_length();
+			$GLOBALS['wp_posts'][10]->post_status = 'expired';
+
+			$this->pay( 2 );
+			Action::status( 'active', 10 );
+			$this->assertSame( 'Subscription activated. Next payment due date set.', $GLOBALS['wp_comments'][0]['comment_content'] );
+
+			$GLOBALS['wp_posts'][10]->post_status = 'expired';
+			$this->pay( 3 );
+			Action::status( 'active', 10 );
+			$this->assertSame( 'Subscription activated. This was its last payment, so it ends when this period ends.', $GLOBALS['wp_comments'][1]['comment_content'] );
+		}
+
+		/**
+		 * "Renewals due" leaves out a subscription that expires on its next date.
+		 */
+		public function test_renewals_due_leaves_out_paid_billing_length(): void {
+			$this->recurring_with_length();
+			$GLOBALS['wp_get_posts'] = [ 10 ];
+
+			$this->pay( 2 );
+			$this->assertArrayNotHasKey( 'post__not_in', Stats::renewals_due_args( 7 ) );
+
+			$this->pay( 3 );
+			$this->assertSame( [ 10 ], Stats::renewals_due_args( 7 )['post__not_in'] );
 		}
 
 		/**
