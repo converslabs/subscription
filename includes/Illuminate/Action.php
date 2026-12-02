@@ -25,9 +25,11 @@ class Action {
 		// A split-payment subscription whose final installment is paid is terminal:
 		// never (re)activate it. Any renewal-payment path that tries to set it active
 		// after completion is coerced to `completed` so the status can't flip back.
+		// A recurring subscription at its billing length stays active until it expires.
 		if (
 			'active' === $status
 			&& function_exists( 'subscrpt_is_max_payments_reached' )
+			&& 'split_payment' === subscrpt_get_payment_type( $subscription_id )
 			&& subscrpt_is_max_payments_reached( $subscription_id )
 		) {
 			$status = 'completed';

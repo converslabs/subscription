@@ -479,6 +479,10 @@ function subscrpt_count_payments_made( $subscription_id ) {
 /**
  * Check if subscription has reached its maximum payment limit.
  *
+ * The first time a split payment reaches it, the subscription is completed.
+ * A recurring subscription that reaches its billing length is left as it is;
+ * see subscrpt_is_billing_length_reached().
+ *
  * @param int $subscription_id Subscription ID.
  * @return bool True if limit reached, false otherwise.
  */
@@ -506,8 +510,14 @@ function subscrpt_is_max_payments_reached( $subscription_id ) {
 	// Enhanced completion logic considering failed payments
 	$is_reached = subscrpt_check_enhanced_completion( $subscription_id, $payments_made, $max_payments );
 
-	// Fire action when split payment plan is completed (first time only)
-	if ( $is_reached && ! get_post_meta( $subscription_id, '_subscrpt_split_payment_completed_fired', true ) ) {
+	// Fire action when split payment plan is completed (first time only). A
+	// recurring subscription that reaches its billing length is not completed:
+	// it keeps its next date and expires when its last paid period ends.
+	if (
+		$is_reached
+		&& 'split_payment' === subscrpt_get_payment_type( $subscription_id )
+		&& ! get_post_meta( $subscription_id, '_subscrpt_split_payment_completed_fired', true )
+	) {
 		// All installments paid: complete the subscription (no renewal / expiry / grace).
 		$expire_status = apply_filters( 'subscrpt_split_payment_expire_status', 'completed', $subscription_id, $payments_made, $max_payments );
 
@@ -537,6 +547,24 @@ function subscrpt_is_max_payments_reached( $subscription_id ) {
 	}
 
 	return $is_reached;
+}
+
+/**
+ * Check if a recurring subscription has made the last payment of its billing length.
+ *
+ * Unlike a split payment, which completes and keeps access after its last
+ * instalment, such a subscription stays active until its last paid period ends,
+ * then expires and is not renewed.
+ *
+ * @param int $subscription_id Subscription ID.
+ * @return bool True if it has no payments left, false otherwise.
+ */
+function subscrpt_is_billing_length_reached( $subscription_id ) {
+	if ( 'split_payment' === subscrpt_get_payment_type( $subscription_id ) ) {
+		return false;
+	}
+
+	return subscrpt_is_max_payments_reached( $subscription_id );
 }
 
 /**
