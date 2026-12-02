@@ -234,6 +234,20 @@ namespace SpringDevs\Subscription\Tests\Unit {
 		}
 
 		/**
+		 * The admin date editor's hint says the date moves the end once the
+		 * billing length is paid, and that renewals follow it before then.
+		 */
+		public function test_next_date_hint_after_last_payment(): void {
+			$this->recurring_with_length();
+
+			$this->pay( 2 );
+			$this->assertSame( 'Later renewals follow from the new date.', subscrpt_get_next_date_hint( 10 ) );
+
+			$this->pay( 3 );
+			$this->assertSame( 'Changing the date moves when the subscription ends.', subscrpt_get_next_date_hint( 10 ) );
+		}
+
+		/**
 		 * A recurring subscription without a billing length, and a split payment
 		 * after its last instalment, keep the next-payment label.
 		 */
