@@ -175,8 +175,9 @@ do_action( 'before_single_subscrpt_content', $id );
 			$max_payments = $subscription_max_payments;
 		}
 
-		// Final fallback: Infer payment type from max_payments if not explicitly set
-		if ( ( empty( $payment_type ) || 'recurring' === $payment_type ) && $max_payments > 0 ) {
+		// Final fallback: Infer payment type from max_payments if not explicitly set.
+		// A billing length caps a recurring subscription; it is not a split payment.
+		if ( ( empty( $payment_type ) || 'recurring' === $payment_type ) && $max_payments > 0 && ! subscrpt_get_billing_length( $id ) ) {
 			$payment_type = 'split_payment';
 		}
 
@@ -388,7 +389,7 @@ do_action( 'before_single_subscrpt_content', $id );
 		<?php endif; ?>
 
 		<tr>
-			<th scope="row"><?php esc_html_e( 'Renew', 'subscription' ); ?>:</th>
+			<th scope="row"><?php echo esc_html( subscrpt_is_billing_length_reached( $id ) ? __( 'Price', 'subscription' ) : __( 'Renew', 'subscription' ) ); ?>:</th>
 			<td>
 				<span class="woocommerce-Price-amount amount">
 					<?php echo wp_kses_post( $product_price_html ); ?>
