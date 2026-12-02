@@ -125,7 +125,7 @@ do_action( 'before_single_subscrpt_content', $id );
 			<tr>
 				<td>
 				<?php
-					esc_html_e( 'Next payment date', 'subscription' );
+					echo esc_html( subscrpt_get_next_date_label( $id, __( 'Next payment date', 'subscription' ) ) );
 				?>
 				</td>
 				<td>

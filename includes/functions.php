@@ -568,6 +568,43 @@ function subscrpt_is_billing_length_reached( $subscription_id ) {
 }
 
 /**
+ * Label for a subscription's next date.
+ *
+ * Once a recurring subscription has paid its billing length, its next date is
+ * when it ends, not when it is next charged, so it reads "Ends on".
+ *
+ * @param int    $subscription_id Subscription ID.
+ * @param string $label           Label for a date when the subscription is next charged.
+ * @return string The label to show.
+ */
+function subscrpt_get_next_date_label( $subscription_id, $label ) {
+	if ( subscrpt_is_billing_length_reached( $subscription_id ) ) {
+		return __( 'Ends on', 'subscription' );
+	}
+
+	return $label;
+}
+
+/**
+ * A subscription's formatted next date, for a column headed as the next payment.
+ *
+ * Once a recurring subscription has paid its billing length, the date is
+ * prefixed "Ends on", because it is when it ends, not when it is next charged.
+ *
+ * @param int    $subscription_id Subscription ID.
+ * @param string $date            Formatted date.
+ * @return string The date to show.
+ */
+function subscrpt_format_next_date( $subscription_id, $date ) {
+	if ( subscrpt_is_billing_length_reached( $subscription_id ) ) {
+		/* translators: %s: date the subscription ends. */
+		return sprintf( __( 'Ends on %s', 'subscription' ), $date );
+	}
+
+	return $date;
+}
+
+/**
  * Get remaining payments for a subscription.
  *
  * @param int $subscription_id Subscription ID.
