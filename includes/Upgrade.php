@@ -19,9 +19,21 @@ use SpringDevs\Subscription\Installer;
 class Upgrade {
 
 	/**
-	 * Run the 1.1.0 data upgrade when the stored version is older.
+	 * Option set once no subscription is stored as `on-hold` any more.
+	 */
+	const ON_HOLD_MIGRATED_OPTION = 'subscrpt_on_hold_status_migrated';
+
+	/**
+	 * Subscriptions moved from `on-hold` to `on_hold` per request.
+	 */
+	const ON_HOLD_BATCH_SIZE = 200;
+
+	/**
+	 * Run the data upgrades that are still due.
 	 */
 	public function run() {
+		$this->migrate_on_hold_status();
+
 		if ( version_compare( '1.1.0', get_option( 'subscrpt_version' ), '>' ) ) {
 
 			// create histories table
@@ -33,6 +45,58 @@ class Upgrade {
 			// update subscription meta
 			$this->update_subscription_meta();
 			$this->update_comment_meta();
+		}
+	}
+
+	/**
+	 * Move subscriptions stored as `on-hold` to the registered `on_hold`.
+	 *
+	 * Helper::pause_subscription() wrote `on-hold`, which is not a registered
+	 * status, so those subscriptions matched no `on_hold` query. Runs one batch
+	 * per request until none is left, then records that it is done. Selecting
+	 * by the old status makes a repeated or interrupted run harmless. The
+	 * status is written directly, so no lifecycle hook or note fires: the
+	 * subscription was already on hold.
+	 *
+	 * @return void
+	 */
+	public function migrate_on_hold_status() {
+		if ( get_option( self::ON_HOLD_MIGRATED_OPTION ) ) {
+			return;
+		}
+
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time data upgrade; the result must be current.
+		$ids = $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT ID FROM {$wpdb->posts} WHERE post_type = %s AND post_status = %s ORDER BY ID LIMIT %d",
+				'subscrpt_order',
+				'on-hold',
+				self::ON_HOLD_BATCH_SIZE
+			)
+		);
+		$ids = array_map( 'intval', (array) $ids );
+
+		if ( $ids ) {
+			$placeholders = implode( ', ', array_fill( 0, count( $ids ), '%d' ) );
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- One-time data upgrade; the placeholders are built above, one per ID.
+			$wpdb->query(
+				$wpdb->prepare(
+					// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only the %d placeholder list is interpolated.
+					"UPDATE {$wpdb->posts} SET post_status = %s WHERE post_type = %s AND post_status = %s AND ID IN ( {$placeholders} )",
+					array_merge( array( 'on_hold', 'subscrpt_order', 'on-hold' ), $ids )
+				)
+			);
+
+			foreach ( $ids as $id ) {
+				clean_post_cache( $id );
+			}
+		}
+
+		if ( count( $ids ) < self::ON_HOLD_BATCH_SIZE ) {
+			update_option( self::ON_HOLD_MIGRATED_OPTION, time() );
 		}
 	}
 
