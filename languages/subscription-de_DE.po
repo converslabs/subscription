@@ -878,7 +878,7 @@ msgstr[1] "%d Zahlungen"
 #: includes/Admin/PlanPresenter.php:381
 #, php-format
 msgid "%1$d-%2$s free trial"
-msgstr "%1$d-%2$s kostenlose Testphase"
+msgstr "Kostenlose Testphase: %1$d %2$s"
 
 #. translators: %s: formatted signup fee amount.
 #: includes/Admin/PlanPresenter.php:390
@@ -6215,29 +6215,29 @@ msgstr "Intervall: %s"
 #: includes/Admin/PlanPresenter.php
 msgid "%d-day free trial"
 msgid_plural "%d-day free trial"
-msgstr[0] "%d Tag kostenlos testen"
-msgstr[1] "%d Tage kostenlos testen"
+msgstr[0] "Kostenlose Testphase: %d Tag"
+msgstr[1] "Kostenlose Testphase: %d Tage"
 
 #. translators: %d: number of weeks.
 #: includes/Admin/PlanPresenter.php
 msgid "%d-week free trial"
 msgid_plural "%d-week free trial"
-msgstr[0] "%d Woche kostenlos testen"
-msgstr[1] "%d Wochen kostenlos testen"
+msgstr[0] "Kostenlose Testphase: %d Woche"
+msgstr[1] "Kostenlose Testphase: %d Wochen"
 
 #. translators: %d: number of months.
 #: includes/Admin/PlanPresenter.php
 msgid "%d-month free trial"
 msgid_plural "%d-month free trial"
-msgstr[0] "%d Monat kostenlos testen"
-msgstr[1] "%d Monate kostenlos testen"
+msgstr[0] "Kostenlose Testphase: %d Monat"
+msgstr[1] "Kostenlose Testphase: %d Monate"
 
 #. translators: %d: number of years.
 #: includes/Admin/PlanPresenter.php
 msgid "%d-year free trial"
 msgid_plural "%d-year free trial"
-msgstr[0] "%d Jahr kostenlos testen"
-msgstr[1] "%d Jahre kostenlos testen"
+msgstr[0] "Kostenlose Testphase: %d Jahr"
+msgstr[1] "Kostenlose Testphase: %d Jahre"
 
 #: includes/Admin/PlanPresenter.php
 msgctxt "billing interval"
