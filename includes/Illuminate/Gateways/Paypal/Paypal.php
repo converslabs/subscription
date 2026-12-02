@@ -1032,26 +1032,35 @@ class Paypal extends \WC_Payment_Gateway {
 			],
 		];
 
-		// Regular products on the order: charge them once at signup by overriding
-		// this subscription's setup fee, so PayPal's first charge equals the order total.
+		// Set this subscription's setup fee so PayPal's first charge equals the order
+		// total: the signup fee, shipping, tax, fees and any regular products on the
+		// order (charged once). The recurring price stays the plan's own price.
 		// The stored plan is shared by every buyer of the product and is not changed.
-		if ( $has_other_items ) {
-			$plan_product = $wc_variation_id ? wc_get_product( $wc_variation_id ) : $wc_product;
-			$setup_fee    = $plan_product ? $this->get_mixed_order_setup_fee( $order, $plan_product, $order_item ) : null;
+		$plan_product = $wc_variation_id ? wc_get_product( $wc_variation_id ) : $wc_product;
+		$setup_fee    = $plan_product ? $this->get_order_setup_fee( $order, $plan_product, $order_item ) : null;
 
-			if ( null === $setup_fee ) {
-				return [
-					'result'   => 'error',
-					'redirect' => '',
-					'response' => __( 'PayPal cannot bill this order total. Please choose another payment method or check out the subscription separately.', 'subscription' ),
-				];
-			}
+		if ( null === $setup_fee && $has_other_items ) {
+			return [
+				'result'   => 'error',
+				'redirect' => '',
+				'response' => __( 'PayPal cannot bill this order total. Please choose another payment method or check out the subscription separately.', 'subscription' ),
+			];
+		}
+
+		// The order total is below the plan's first cycle (a first-payment discount).
+		// PayPal cannot charge less than the first cycle, so no setup fee is added.
+		if ( null === $setup_fee && $plan_product ) {
+			$setup_fee = 0.0;
+		}
+
+		if ( null !== $setup_fee ) {
+			$currency = get_woocommerce_currency();
 
 			$paypal_subscription_data['plan'] = [
 				'payment_preferences' => [
 					'setup_fee' => [
-						'value'         => number_format( $setup_fee, 2, '.', '' ),
-						'currency_code' => get_woocommerce_currency(),
+						'value'         => number_format( $setup_fee, self::get_paypal_currency_decimals( $currency ), '.', '' ),
+						'currency_code' => $currency,
 					],
 				],
 			];
@@ -1827,24 +1836,63 @@ class Paypal extends \WC_Payment_Gateway {
 	}
 
 	/**
-	 * Setup fee for an order that holds a subscription plus regular products.
+	 * Setup fee that makes PayPal's first charge equal the order total.
 	 *
 	 * PayPal charges the setup fee at activation and the first regular cycle at
 	 * the start (nothing during a trial). The setup fee is therefore the order
 	 * total minus the first cycle, which carries the product's signup fee plus
-	 * the regular products, their tax and shipping.
+	 * shipping, tax, fees and any regular products on the order.
 	 *
 	 * @param WC_Order   $order      The order.
 	 * @param WC_Product $wc_product Subscription product (simple or variation) the plan is built from.
 	 * @param mixed      $order_item Order item carrying the selected plan, or null.
-	 * @return float|null Setup fee, or null when PayPal cannot bill the order total.
+	 * @return float|null Setup fee, or null when the order total is below the first cycle.
 	 */
-	private function get_mixed_order_setup_fee( WC_Order $order, WC_Product $wc_product, $order_item = null ): ?float {
-		$terms       = $this->get_billing_terms( $wc_product, $order_item );
-		$first_cycle = $terms['trial_count'] > 0 ? 0.0 : $terms['price'];
-		$setup_fee   = round( (float) $order->get_total() - $first_cycle, 2 );
+	private function get_order_setup_fee( WC_Order $order, WC_Product $wc_product, $order_item = null ): ?float {
+		$terms = $this->get_billing_terms( $wc_product, $order_item );
 
-		return $setup_fee >= 0 ? $setup_fee : null;
+		return self::calculate_setup_fee(
+			(float) $order->get_total(),
+			$terms['price'],
+			$terms['trial_count'] > 0,
+			self::get_paypal_currency_decimals( get_woocommerce_currency() )
+		);
+	}
+
+	/**
+	 * Setup fee for a first charge of `$order_total`.
+	 *
+	 * PayPal's first charge is the setup fee plus the first regular cycle, or the
+	 * setup fee alone when the plan starts with a (free) trial cycle. Both amounts
+	 * are rounded to the currency's precision first, so they add up exactly.
+	 *
+	 * @param float $order_total Order total.
+	 * @param float $cycle_price Recurring price of the plan, tax included.
+	 * @param bool  $has_trial   Whether the plan starts with a trial cycle.
+	 * @param int   $decimals    Decimal places of the currency on PayPal.
+	 * @return float|null Setup fee, or null when the order total is below the first cycle.
+	 */
+	public static function calculate_setup_fee( float $order_total, float $cycle_price, bool $has_trial, int $decimals = 2 ): ?float {
+		$first_cycle = $has_trial ? 0.0 : round( $cycle_price, $decimals );
+		$setup_fee   = round( round( $order_total, $decimals ) - $first_cycle, $decimals );
+
+		if ( $setup_fee < 0 ) {
+			return null;
+		}
+
+		// Avoid sending "-0".
+		return $setup_fee + 0.0;
+	}
+
+	/**
+	 * Decimal places PayPal accepts for a currency's amounts.
+	 *
+	 * @param string $currency ISO currency code.
+	 * @return int
+	 */
+	public static function get_paypal_currency_decimals( string $currency ): int {
+		// PayPal does not accept decimals in these currencies.
+		return in_array( strtoupper( $currency ), [ 'HUF', 'JPY', 'TWD' ], true ) ? 0 : 2;
 	}
 
 	/**
