@@ -916,7 +916,15 @@ class Paypal extends \WC_Payment_Gateway {
 	public function process_payment( $order_id ) {
 		$order = wc_get_order( $order_id );
 
-		return $this->process_paypal_payment( $order );
+		$result = $this->process_paypal_payment( $order );
+
+		// WooCommerce shows checkout notices, not the result's message, so a failed
+		// payment would otherwise only show its generic "error processing" notice.
+		if ( 'success' !== ( $result['result'] ?? '' ) && ! empty( $result['response'] ) ) {
+			wc_add_notice( $result['response'], 'error' );
+		}
+
+		return $result;
 	}
 
 	/**
