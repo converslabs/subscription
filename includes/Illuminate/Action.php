@@ -207,7 +207,7 @@ class Action {
 		$comment_id = wp_insert_comment(
 			array(
 				'comment_author'  => 'Subscription for WooCommerce',
-				'comment_content' => __( 'Subscription is On Hold. Access suspended after payment failure.', 'subscription' ),
+				'comment_content' => __( 'Subscription is On Hold.', 'subscription' ),
 				'comment_post_ID' => $subscription_id,
 				'comment_type'    => 'order_note',
 			)

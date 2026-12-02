@@ -117,6 +117,15 @@ namespace SpringDevs\Subscription\Tests\Unit {
 		}
 
 		/**
+		 * The note no longer blames a payment failure, since a pause is not one.
+		 */
+		public function test_on_hold_note_names_no_cause(): void {
+			Action::status( 'on_hold', self::SUB_ID );
+
+			$this->assertSame( 'Subscription is On Hold.', $GLOBALS['wp_comments'][0]['comment_content'] );
+		}
+
+		/**
 		 * A subscription already on hold is not reported as newly on hold.
 		 */
 		public function test_no_hook_when_already_on_hold(): void {
