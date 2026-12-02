@@ -71,14 +71,8 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 		$is_global_auto_renew = get_option( 'wp_subscription_stripe_auto_renew', '1' );
 		$is_global_auto_renew = in_array( $is_global_auto_renew, [ 1,'1' ], true );
 
-		$stripe_supported_methods = self::WPSUBS_SUPPORTED_METHODS;
-		$old_method               = $old_order->get_payment_method();
-		$is_stripe_pm             = ! empty( $old_method ) && in_array( $old_method, $stripe_supported_methods, true );
-
-		$has_stripe_meta = ! empty( $old_order->get_meta( '_stripe_customer_id' ) ) || ! empty( $old_order->get_meta( '_stripe_source_id' ) );
-
 		// Old order is not a stripe order, skip auto renewal processing.
-		if ( ! $is_stripe_pm && ! $has_stripe_meta ) {
+		if ( ! $this->is_stripe_order( $old_order ) ) {
 			return;
 		}
 
@@ -101,15 +95,10 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 	 * @param int       $subscription_id Subscription ID.
 	 */
 	public function copy_stripe_metadata( $new_order, $old_order, $subscription_id ) {
-		$stripe_supported_methods = self::WPSUBS_SUPPORTED_METHODS;
-		$old_method               = $old_order->get_payment_method();
-		$is_stripe_pm             = ! empty( $old_method ) && in_array( $old_method, $stripe_supported_methods, true );
+		$old_method = $old_order->get_payment_method();
 
-		// Same test as after_create_renew_order(): WooCommerce Stripe names methods outside
-		// the list above (stripe_sepa_debit, stripe_link, …), and the renewal it charges needs the ids.
-		$has_stripe_meta = ! empty( $old_order->get_meta( '_stripe_customer_id' ) ) || ! empty( $old_order->get_meta( '_stripe_source_id' ) );
-
-		if ( ! $is_stripe_pm && ! $has_stripe_meta ) {
+		// Same test as after_create_renew_order(): the renewal it charges needs the ids.
+		if ( ! $this->is_stripe_order( $old_order ) ) {
 			return $new_order;
 		}
 
@@ -139,6 +128,32 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 		}
 
 		return $new_order;
+	}
+
+	/**
+	 * Whether an order was paid through WooCommerce Stripe.
+	 *
+	 * A method in the supported list is Stripe. Any other method counts only when
+	 * WooCommerce Stripe named it (stripe_sepa_debit, stripe_link, …) and the order
+	 * carries its customer or source id. Other gateways store `_stripe_customer_id`
+	 * too (WooPayments does), and their renewals are theirs to charge, not this one's.
+	 *
+	 * @param \WC_Order $order Order.
+	 *
+	 * @return bool
+	 */
+	private function is_stripe_order( $order ) {
+		$method = (string) $order->get_payment_method();
+
+		if ( in_array( $method, self::WPSUBS_SUPPORTED_METHODS, true ) ) {
+			return true;
+		}
+
+		if ( 0 !== strpos( $method, 'stripe' ) ) {
+			return false;
+		}
+
+		return ! empty( $order->get_meta( '_stripe_customer_id' ) ) || ! empty( $order->get_meta( '_stripe_source_id' ) );
 	}
 
 	/**
