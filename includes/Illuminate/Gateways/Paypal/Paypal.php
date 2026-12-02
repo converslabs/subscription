@@ -1059,7 +1059,7 @@ class Paypal extends \WC_Payment_Gateway {
 			$paypal_subscription_data['plan'] = [
 				'payment_preferences' => [
 					'setup_fee' => [
-						'value'         => number_format( $setup_fee, self::get_paypal_currency_decimals( $currency ), '.', '' ),
+						'value'         => self::format_paypal_amount( $setup_fee, $currency ),
 						'currency_code' => $currency,
 					],
 				],
@@ -1896,6 +1896,20 @@ class Paypal extends \WC_Payment_Gateway {
 	}
 
 	/**
+	 * Format an amount the way PayPal accepts it for a currency.
+	 *
+	 * @param float  $amount   Amount.
+	 * @param string $currency ISO currency code.
+	 * @return string
+	 */
+	public static function format_paypal_amount( float $amount, string $currency ): string {
+		$decimals = self::get_paypal_currency_decimals( $currency );
+
+		// Round first, so a value such as -0.001 is sent as "0".
+		return number_format( round( $amount, $decimals ) + 0.0, $decimals, '.', '' );
+	}
+
+	/**
 	 * Resolve the billing terms PayPal must charge for an order item.
 	 *
 	 * An item that carries a selected plan (`_subscrpt_plan_id`) bills on that plan's
@@ -2027,7 +2041,7 @@ class Paypal extends \WC_Payment_Gateway {
 			'total_cycles'   => (int) $total_cycles,
 			'pricing_scheme' => [
 				'fixed_price' => [
-					'value'         => number_format( (float) $price, 2, '.', '' ),
+					'value'         => self::format_paypal_amount( (float) $price, get_woocommerce_currency() ),
 					'currency_code' => get_woocommerce_currency(),
 				],
 			],
@@ -2043,7 +2057,7 @@ class Paypal extends \WC_Payment_Gateway {
 			'setup_fee_failure_action'  => 'CANCEL',
 			'payment_failure_threshold' => 3,
 			'setup_fee'                 => [
-				'value'         => number_format( (float) $signup_fee, 2, '.', '' ),
+				'value'         => self::format_paypal_amount( (float) $signup_fee, get_woocommerce_currency() ),
 				'currency_code' => get_woocommerce_currency(),
 			],
 		];
@@ -2375,7 +2389,7 @@ class Paypal extends \WC_Payment_Gateway {
 
 			if ( null !== $amount ) {
 				$body['amount'] = [
-					'total'    => number_format( (float) $amount, 2, '.', '' ),
+					'total'    => self::format_paypal_amount( (float) $amount, $order->get_currency() ),
 					'currency' => $order->get_currency(),
 				];
 			}
