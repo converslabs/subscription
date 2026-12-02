@@ -105,5 +105,19 @@ namespace SpringDevs\Subscription\Tests\Unit {
 			$this->assertSame( 2, Paypal::get_paypal_currency_decimals( 'USD' ) );
 			$this->assertSame( 2, Paypal::get_paypal_currency_decimals( 'EUR' ) );
 		}
+
+		/**
+		 * Amounts sent to PayPal carry no decimals in HUF, JPY and TWD.
+		 */
+		public function test_format_paypal_amount(): void {
+			$this->assertSame( '1100', Paypal::format_paypal_amount( 1100.0, 'JPY' ) );
+			$this->assertSame( '1101', Paypal::format_paypal_amount( 1100.5, 'JPY' ) );
+			$this->assertSame( '2500', Paypal::format_paypal_amount( 2500.0, 'HUF' ) );
+			$this->assertSame( '300', Paypal::format_paypal_amount( 299.6, 'TWD' ) );
+			$this->assertSame( '10.00', Paypal::format_paypal_amount( 10.0, 'USD' ) );
+			$this->assertSame( '10.31', Paypal::format_paypal_amount( 10.305, 'EUR' ) );
+			$this->assertSame( '0.00', Paypal::format_paypal_amount( -0.001, 'USD' ) );
+			$this->assertSame( '0', Paypal::format_paypal_amount( -0.4, 'JPY' ) );
+		}
 	}
 }
