@@ -723,7 +723,7 @@ $subscrpt_details_ctx = array(
 							<?php wp_nonce_field( 'subscrpt_next_date_nonce', 'subscrpt_next_date_nonce_field' ); ?>
 							<label for="subscrpt-next-date" class="screen-reader-text"><?php echo esc_html( subscrpt_get_next_date_label( $subscription_id, __( 'Next payment date', 'subscription' ) ) ); ?></label>
 							<input type="date" id="subscrpt-next-date" name="subscrpt_next_date" class="wpsubs-input" style="width:100%;" required value="<?php echo esc_attr( $next_date_value ); ?>" min="<?php echo esc_attr( $next_date_min ); ?>" />
-							<p class="subscrpt-muted" style="margin:8px 0 0;"><?php esc_html_e( 'Later renewals follow from the new date.', 'subscription' ); ?></p>
+							<p class="subscrpt-muted" style="margin:8px 0 0;"><?php echo esc_html( subscrpt_get_next_date_hint( $subscription_id ) ); ?></p>
 							<button type="submit" class="wpsubs-btn wpsubs-btn--primary" style="width:100%;justify-content:center;margin-top:10px;">
 								<?php esc_html_e( 'Update Date', 'subscription' ); ?>
 							</button>

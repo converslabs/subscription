@@ -605,6 +605,23 @@ function subscrpt_format_next_date( $subscription_id, $date ) {
 }
 
 /**
+ * Hint under the admin editor for a subscription's next date.
+ *
+ * Once a recurring subscription has paid its billing length, no renewal follows
+ * that date: changing it moves when the subscription ends.
+ *
+ * @param int $subscription_id Subscription ID.
+ * @return string The hint to show.
+ */
+function subscrpt_get_next_date_hint( $subscription_id ) {
+	if ( subscrpt_is_billing_length_reached( $subscription_id ) ) {
+		return __( 'Changing the date moves when the subscription ends.', 'subscription' );
+	}
+
+	return __( 'Later renewals follow from the new date.', 'subscription' );
+}
+
+/**
  * Get remaining payments for a subscription.
  *
  * @param int $subscription_id Subscription ID.
