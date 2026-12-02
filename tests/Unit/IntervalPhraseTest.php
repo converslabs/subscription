@@ -20,10 +20,10 @@ class IntervalPhraseTest extends TestCase {
 	 * German, as a translation file would supply it.
 	 */
 	private const GERMAN = [
-		'day'           => 'Tag',
-		'week'          => 'Woche',
-		'month'         => 'Monat',
-		'year'          => 'Jahr',
+		"billing interval\004day"   => 'Tag',
+		"billing interval\004week"  => 'Woche',
+		"billing interval\004month" => 'Monat',
+		"billing interval\004year"  => 'Jahr',
 		'Month'         => 'Monat',
 		'%d day'        => [ '%d Tag', '%d Tage' ],
 		'%d week'       => [ '%d Woche', '%d Wochen' ],
@@ -96,6 +96,20 @@ class IntervalPhraseTest extends TestCase {
 		$this->assertSame( '1 Woche', PlanPresenter::interval_phrase( 1, 2, true ) );
 		$this->assertSame( '3 Tage', PlanPresenter::interval_phrase( 3, 1 ) );
 		$this->assertSame( '2 Jahre', PlanPresenter::interval_phrase( 2, 4 ) );
+	}
+
+	/**
+	 * The lone unit has its own context, so it never collides with the plural
+	 * "month"/"months" entry subscrpt_get_typos() uses.
+	 */
+	public function test_lone_unit_has_its_own_context() {
+		$GLOBALS['test_translations'] = [ 'month' => [ 'Monat', 'Monate' ] ];
+
+		$this->assertSame( 'month', PlanPresenter::interval_phrase( 1, 3 ) );
+
+		$GLOBALS['test_translations'] = [ "billing interval\004month" => 'Monat' ];
+
+		$this->assertSame( 'Monat', PlanPresenter::interval_phrase( 1, 3 ) );
 	}
 
 	/**

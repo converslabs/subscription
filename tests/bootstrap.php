@@ -110,6 +110,13 @@ namespace {
 		}
 	}
 
+	if ( ! function_exists( '_x' ) ) {
+		function _x( $text, $context, $domain = 'default' ) {
+			// Keyed as a .mo file keys it, so a context-less msgid never answers.
+			return $GLOBALS['test_translations'][ $context . "\004" . $text ] ?? $text;
+		}
+	}
+
 	if ( ! function_exists( '_n' ) ) {
 		function _n( $single, $plural, $number, $domain = 'default' ) {
 			$forms = $GLOBALS['test_translations'][ $single ] ?? [ $single, $plural ];

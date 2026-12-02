@@ -467,22 +467,22 @@ class PlanPresenter {
 
 		switch ( $interval ) {
 			case 1:
-				$single = __( 'day', 'subscription' );
+				$single = _x( 'day', 'billing interval', 'subscription' );
 				/* translators: %d: number of days. */
 				$counted = _n( '%d day', '%d days', $freq, 'subscription' );
 				break;
 			case 2:
-				$single = __( 'week', 'subscription' );
+				$single = _x( 'week', 'billing interval', 'subscription' );
 				/* translators: %d: number of weeks. */
 				$counted = _n( '%d week', '%d weeks', $freq, 'subscription' );
 				break;
 			case 4:
-				$single = __( 'year', 'subscription' );
+				$single = _x( 'year', 'billing interval', 'subscription' );
 				/* translators: %d: number of years. */
 				$counted = _n( '%d year', '%d years', $freq, 'subscription' );
 				break;
 			default:
-				$single = __( 'month', 'subscription' );
+				$single = _x( 'month', 'billing interval', 'subscription' );
 				/* translators: %d: number of months. */
 				$counted = _n( '%d month', '%d months', $freq, 'subscription' );
 		}
