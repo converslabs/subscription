@@ -742,6 +742,11 @@ class Menu {
 			$args['post_status'] = $due_args['post_status'];
 			$args['meta_query']  = $due_args['meta_query']; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 			$args['orderby']     = [ 'subscrpt_next_date' => 'ASC' ];
+
+			// Subscriptions that expire on that date instead of renewing.
+			if ( ! empty( $due_args['post__not_in'] ) ) {
+				$args['post__not_in'] = $due_args['post__not_in'];
+			}
 		}
 
 		$query         = new \WP_Query( $args );

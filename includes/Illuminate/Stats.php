@@ -158,13 +158,15 @@ class Stats {
 	 * `_subscrpt_next_date` holds a Unix timestamp, so the window is compared
 	 * numerically rather than as a date string.
 	 *
+	 * A subscription that has paid its billing length expires on that date
+	 * instead of renewing, so it is left out through `post__not_in`.
+	 *
 	 * @param int $days Number of days ahead to look.
 	 * @return array<string,mixed> WP_Query arguments.
 	 */
 	public static function renewals_due_args( int $days = 7 ): array {
-		$now = time();
-
-		return array(
+		$now  = time();
+		$args = array(
 			'post_type'   => 'subscrpt_order',
 			'post_status' => 'active',
 			'meta_query'  => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
@@ -176,6 +178,48 @@ class Stats {
 				),
 			),
 		);
+
+		$ending = self::ids_ending_at_next_date( $args );
+		if ( $ending ) {
+			$args['post__not_in'] = $ending;
+		}
+
+		return $args;
+	}
+
+	/**
+	 * Subscriptions matching a query whose next date ends them instead of renewing them.
+	 *
+	 * @param array<string,mixed> $args WP_Query arguments.
+	 * @return int[] Subscription IDs.
+	 */
+	private static function ids_ending_at_next_date( array $args ): array {
+		if ( ! function_exists( 'subscrpt_is_billing_length_reached' ) ) {
+			return array();
+		}
+
+		$ids = get_posts(
+			array_merge(
+				$args,
+				array(
+					'fields'         => 'ids',
+					'posts_per_page' => -1,
+					'no_found_rows'  => true,
+				)
+			)
+		);
+
+		$ids = array_map( 'intval', $ids );
+		if ( ! $ids ) {
+			return array();
+		}
+
+		// One query for every subscription's meta instead of one per subscription.
+		if ( function_exists( 'update_meta_cache' ) ) {
+			update_meta_cache( 'post', $ids );
+		}
+
+		return array_values( array_filter( $ids, 'subscrpt_is_billing_length_reached' ) );
 	}
 
 	/**
