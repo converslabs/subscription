@@ -127,6 +127,20 @@ class IntervalPhraseTest extends TestCase {
 	}
 
 	/**
+	 * The note's wording follows the number of intervals, so German can say
+	 * "pro Monat" for one and "alle 2 Monate" for more.
+	 */
+	public function test_storefront_note_picks_plural_form() {
+		$GLOBALS['test_translations'] = [ 'Billed %1$s / %2$s' => [ '%1$s pro %2$s', '%1$s alle %2$s' ] ] + self::GERMAN;
+
+		$one  = PlanGroups::from_rows( [ $this->row( 1, 'Plan 11' ) ], $this->product() )[0]['terms'][0];
+		$many = PlanGroups::from_rows( [ $this->row( 2, 'Plan 11' ) ], $this->product() )[0]['terms'][0];
+
+		$this->assertSame( '$10.00 pro Monat', $one['note'] );
+		$this->assertSame( '$10.00 alle 2 Monate', $many['note'] );
+	}
+
+	/**
 	 * A title that only restates the interval in the site's language is replaced
 	 * by the computed phrase, as an English "Monthly" already is.
 	 */

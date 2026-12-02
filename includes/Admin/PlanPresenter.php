@@ -410,10 +410,11 @@ class PlanPresenter {
 			return $plan['data']['pricing_breakdown'];
 		}
 
-		$every = self::interval_phrase( (int) $plan['billing_frequency'], (int) $plan['billing_interval'] );
+		$freq  = max( 1, (int) $plan['billing_frequency'] );
+		$every = self::interval_phrase( $freq, (int) $plan['billing_interval'] );
 
-		/* translators: %s: billing interval, e.g. "month" or "2 weeks". */
-		return sprintf( __( 'Billed every %s', 'subscription' ), $every );
+		/* translators: %s: billing interval, e.g. "month" or "2 weeks". The form follows the number of intervals, so a language can word "every month" and "every 2 weeks" differently. */
+		return sprintf( _n( 'Billed every %s', 'Billed every %s', $freq, 'subscription' ), $every );
 	}
 
 	/**

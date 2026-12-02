@@ -252,8 +252,8 @@ class PlanGroups {
 		}
 
 		return sprintf(
-			/* translators: 1: price, 2: billing interval. */
-			__( 'Billed %1$s / %2$s', 'subscription' ),
+			/* translators: 1: price, 2: billing interval, e.g. "month" or "2 months". The form follows the number of intervals, so a language can word "every month" and "every 2 months" differently. */
+			_n( 'Billed %1$s / %2$s', 'Billed %1$s / %2$s', max( 1, (int) $row['billing_frequency'] ), 'subscription' ),
 			self::price_text( $price_num ),
 			$every
 		);
