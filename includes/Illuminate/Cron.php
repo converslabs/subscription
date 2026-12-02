@@ -58,10 +58,12 @@ class Cron {
 	 * Run hourly cron task to check if subscriptions have expired.
 	 */
 	public function hourly_cron_task() {
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook name kept for backward compatibility; renaming it would break existing listeners.
 		do_action( 'before_subscription_update_cron' );
 
 		$this->update_subscription_statusses();
 
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook name kept for backward compatibility; renaming it would break existing listeners.
 		do_action( 'after_subscription_update_cron' );
 	}
 
@@ -76,6 +78,7 @@ class Cron {
 			'post_type'   => 'subscrpt_order',
 			'post_status' => [ 'active' ],
 			'fields'      => 'ids',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required for this lookup.
 			'meta_query'  => [
 				'relation' => 'OR',
 				[

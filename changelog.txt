@@ -1,5 +1,13 @@
 *** WPSubscription Changelog ***
 
+2026-11-26 - version 2.6.0
+* new: Subscriptions paid with WooCommerce PayPal Payments now renew automatically with the payment method PayPal saved at checkout.
+* new: Paystack is now listed on the Integrations page as a Pro payment gateway with automatic recurring payments.
+* fix: Turning off auto renewal now stays off, and the next renewal no longer switches it back on.
+* fix: Early renewals paid with Stripe are now charged automatically instead of sending the customer to the pay page.
+* fix: A renewal that has already been paid no longer shows a 'Please pay now' notice.
+* fix: A subscription restored from the trash comes back with its previous status instead of as a draft.
+
 2026-11-23 - version 2.5.3
 * new: Change a subscription's next payment date from the subscription page.
 * fix: PayPal now works for orders with a subscription and regular products together.

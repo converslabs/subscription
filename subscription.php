@@ -4,7 +4,7 @@
  * Plugin URI: https://wpsubscription.co/
  * Description: WPSubscription allows WooCommerce to enable recurring payments, subscriptions, and auto-renewals for digital and physical products. Supports Stripe, PayPal, Paddle, and more.
  *
- * Version: 2.5.3
+ * Version: 2.6.0
  *
  * Author: ConversWP
  * Author URI: https://wpsubscription.co/
@@ -14,11 +14,10 @@
  *
  * Requires PHP: 7.4
  *
- * Requires at least: 6.2
- * Tested up to: 7.1
+ * Requires at least: 6.6
  *
  * WC requires at least: 6.0
- * WC tested up to: 10.3
+ * WC tested up to: 11.3
  *
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -55,7 +54,7 @@ final class Sdevs_Subscription {
 	 *
 	 * @var string
 	 */
-	const VERSION = '2.5.3';
+	const VERSION = '2.6.0';
 
 	/**
 	 * Holds various class instances
@@ -323,8 +322,7 @@ if ( ! function_exists( 'subscrpt_register_paypal_block' ) ) {
 	// Register PayPal integration only if WordPress functions are available
 	if ( function_exists( 'get_option' ) ) {
 		// Is PayPal integration enabled?
-		$is_paypal_integration_enabled = 'on' === get_option( 'wp_subs_paypal_integration_enabled', 'off' );
-		if ( $is_paypal_integration_enabled ) {
+		if ( 'on' === get_option( 'wp_subs_paypal_integration_enabled', 'off' ) ) {
 			add_action( 'woocommerce_blocks_loaded', 'subscrpt_register_paypal_block' );
 		}
 	}
@@ -335,7 +333,7 @@ if ( ! function_exists( 'subscrpt_register_paypal_block' ) ) {
  *
  * @return Sdevs_Subscription|bool
  */
-function sdevs_subscription() {
+function sdevs_subscription() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public function kept for backward compatibility.
 	return Sdevs_Subscription::init();
 }
 

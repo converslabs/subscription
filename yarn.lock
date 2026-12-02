@@ -2952,12 +2952,12 @@
   resolved "https://registry.yarnpkg.com/@webpack-cli/serve/-/serve-2.0.5.tgz#325db42395cd49fe6c14057f9a900e427df8810e"
   integrity sha512-lqaoKnRYBdo1UgDX8uF24AfGMifWK19TxPmM5FHc2vAGxrJ/qtyUyFBWoY1tISZdelsQ5fBcOusifo5o5wSJxQ==
 
-"@woocommerce/dependency-extraction-webpack-plugin@^3.0.1":
-  version "3.1.0"
-  resolved "https://registry.yarnpkg.com/@woocommerce/dependency-extraction-webpack-plugin/-/dependency-extraction-webpack-plugin-3.1.0.tgz#6e08e5bef4c202d019a32be2129fed426f1ba879"
-  integrity sha512-e/hOgJlLpisEqc0CjtNmK5eso1U4NaURIxFIgrH5AAFQbS1XN8BP6/SaTcWEfnNnoGqOSfn5p6hQFL6lz7OSrA==
+"@woocommerce/dependency-extraction-webpack-plugin@^5.1.0":
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/@woocommerce/dependency-extraction-webpack-plugin/-/dependency-extraction-webpack-plugin-5.1.0.tgz#9dda99d1563d98831cf24b1aab9a178a80b5ec3f"
+  integrity sha512-DQEquwFcbxfZed2H+VlhRSWVbpGnE+lVUYTlBXj6rC7idXEVmWXsCcPbvOJ0k6dTXglAkvaoGFcpLYWqVi6Aug==
   dependencies:
-    "@wordpress/dependency-extraction-webpack-plugin" "^3.7.0"
+    "@wordpress/dependency-extraction-webpack-plugin" next
 
 "@woocommerce/eslint-plugin@^2.3.0":
   version "2.3.0"
@@ -3026,20 +3026,19 @@
   resolved "https://registry.yarnpkg.com/@wordpress/browserslist-config/-/browserslist-config-6.30.0.tgz#836d4d297a23a873d0665a3c840c978f2639e7aa"
   integrity sha512-CjirkPIkMf72VQcKmhmQZUJGHHFEt80ITZVgnxEtyswWA6QPRXIwFhQOAElmfhWg2wS6pCncyg6k7DfgYX3bOg==
 
-"@wordpress/dependency-extraction-webpack-plugin@^3.7.0":
-  version "3.7.0"
-  resolved "https://registry.yarnpkg.com/@wordpress/dependency-extraction-webpack-plugin/-/dependency-extraction-webpack-plugin-3.7.0.tgz#e52ef31f66b8c4add3d773a87e11007375127b04"
-  integrity sha512-SHyp88D1ICSaRVMfs/kKEicjKXWf1y2wecUeZIiMtkfAi8Bnk3JsnUo11LH7drJIXfjmDoer2B2rrBMZmRm8VA==
-  dependencies:
-    json2php "^0.0.4"
-    webpack-sources "^3.2.2"
-
 "@wordpress/dependency-extraction-webpack-plugin@^6.30.0":
   version "6.30.0"
   resolved "https://registry.yarnpkg.com/@wordpress/dependency-extraction-webpack-plugin/-/dependency-extraction-webpack-plugin-6.30.0.tgz#3da8f565eea7644875ef749cb7dccdfdd1c217ed"
   integrity sha512-sms4yRJriS8vzlwbYHII/xqI64oSY5ALbfQy6HJBSCfLJCNxVOzC/2fCrhdV9ghd8nK3NMAJKhTCe09oMPCnIw==
   dependencies:
     json2php "^0.0.7"
+
+"@wordpress/dependency-extraction-webpack-plugin@next":
+  version "6.56.1-next.v.202609171837.0"
+  resolved "https://registry.yarnpkg.com/@wordpress/dependency-extraction-webpack-plugin/-/dependency-extraction-webpack-plugin-6.56.1-next.v.202609171837.0.tgz#faa86780a721bc4c53f93b5ad27504fb33df7fe7"
+  integrity sha512-3NGy+8Y/8zgv3l18xoNgmjpmGoY0xDqE3PAIoMaTPh+paHaAvsuYNaU9cmfRlIMwSXj9xMEWpci+1BB0tJ94qQ==
+  dependencies:
+    json2php "^0.0.9"
 
 "@wordpress/e2e-test-utils-playwright@^1.30.0":
   version "1.30.0"
@@ -7452,11 +7451,6 @@ json-stable-stringify-without-jsonify@^1.0.1:
   resolved "https://registry.yarnpkg.com/json-stable-stringify-without-jsonify/-/json-stable-stringify-without-jsonify-1.0.1.tgz#9db7b59496ad3f3cfef30a75142d2d930ad72651"
   integrity sha512-Bdboy+l7tA3OGW6FjyFHWkP5LuByj1Tk33Ljyq0axyzdk9//JSi2u3fP1QSmd1KNwq6VOKYGlAu87CisVir6Pw==
 
-json2php@^0.0.4:
-  version "0.0.4"
-  resolved "https://registry.yarnpkg.com/json2php/-/json2php-0.0.4.tgz#6bd85a1dda6a5dd7e91022bb24403cc1b7c2ee34"
-  integrity sha512-hFzejhs28f70sGnutcsRS459MnAsjRVI85RgPAL1KQIZEpjiDitc27CZv4IgOtaR86vrqOVlu9vJNew2XyTH4g==
-
 json2php@^0.0.7:
   version "0.0.7"
   resolved "https://registry.yarnpkg.com/json2php/-/json2php-0.0.7.tgz#55d9aaafe6db63244e90ad4a339a3e0afefa0ad4"
@@ -11081,7 +11075,7 @@ webpack-merge@^5.7.3:
     flat "^5.0.2"
     wildcard "^2.0.0"
 
-webpack-sources@^3.2.2, webpack-sources@^3.3.3:
+webpack-sources@^3.3.3:
   version "3.3.3"
   resolved "https://registry.yarnpkg.com/webpack-sources/-/webpack-sources-3.3.3.tgz#d4bf7f9909675d7a070ff14d0ef2a4f3c982c723"
   integrity sha512-yd1RBzSGanHkitROoPFd6qsrxt+oFhg/129YzheDGqeustzX0vTZJZsSsQjVQC4yzBQ56K55XU8gaNCtIzOnTg==

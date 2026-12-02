@@ -88,6 +88,7 @@ class Multilingual {
 	 * @return bool
 	 */
 	public static function is_active(): bool {
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook, not ours to rename.
 		return ! empty( apply_filters( 'wpml_default_language', null ) );
 	}
 
@@ -119,9 +120,11 @@ class Multilingual {
 		// Polylang's version of that queries without a post type, so it only
 		// ever finds posts, never products.
 		if ( $post_type ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook, not ours to rename.
 			$languages = apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) );
 
 			foreach ( array_keys( (array) $languages ) as $language ) {
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook, not ours to rename.
 				$ids[] = (int) apply_filters( 'wpml_object_id', $post_id, $post_type, false, $language );
 			}
 		}
@@ -160,6 +163,7 @@ class Multilingual {
 			return $value;
 		}
 
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook, not ours to rename.
 		return (string) apply_filters( 'wpml_translate_single_string', $value, self::STRING_CONTEXT, $name );
 	}
 
@@ -232,9 +236,11 @@ class Multilingual {
 		}
 
 		foreach ( $titles['groups'] as $group_id => $title ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook, not ours to rename.
 			do_action( 'wpml_register_single_string', self::STRING_CONTEXT, self::group_string_name( $group_id ), $title );
 		}
 		foreach ( $titles['plans'] as $plan_id => $title ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook, not ours to rename.
 			do_action( 'wpml_register_single_string', self::STRING_CONTEXT, self::plan_string_name( $plan_id ), $title );
 		}
 
@@ -269,6 +275,7 @@ class Multilingual {
 			self::SESSION_KEY,
 			array(
 				'locale'   => determine_locale(),
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook, not ours to rename.
 				'language' => (string) apply_filters( 'wpml_current_language', null ),
 			)
 		);
@@ -301,7 +308,9 @@ class Multilingual {
 			update_post_meta( $post_id, self::LOCALE_META, $locale );
 		}
 
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook, not ours to rename.
 		$language = ! empty( $seen['language'] ) ? $seen['language'] : apply_filters( 'wpml_current_language', null );
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook, not ours to rename.
 		if ( $language && 'all' !== $language && apply_filters( 'wpml_default_language', null ) !== $language ) {
 			update_post_meta( $post_id, self::LANGUAGE_META, $language );
 		}
@@ -401,6 +410,7 @@ class Multilingual {
 			return '';
 		}
 
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook, not ours to rename.
 		$languages = apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) );
 
 		return isset( $languages[ $language ]['default_locale'] ) ? (string) $languages[ $language ]['default_locale'] : '';
@@ -423,7 +433,9 @@ class Multilingual {
 		$locale_switched = ! empty( $target['locale'] ) && switch_to_locale( $target['locale'] );
 
 		$language_switched = false;
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook, not ours to rename.
 		if ( ! empty( $target['language'] ) && self::is_active() && apply_filters( 'wpml_current_language', null ) !== $target['language'] ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook, not ours to rename.
 			do_action( 'wpml_switch_language', $target['language'] );
 			$language_switched = true;
 		}
@@ -452,6 +464,7 @@ class Multilingual {
 		list( $locale_switched, $language_switched ) = $switch;
 
 		if ( $language_switched ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook, not ours to rename.
 			do_action( 'wpml_switch_language', null );
 		}
 		if ( $locale_switched ) {
