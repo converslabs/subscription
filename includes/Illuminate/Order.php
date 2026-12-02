@@ -36,6 +36,11 @@ class Order {
 	 * @return void
 	 */
 	public function generate_dates_for_subscription( $subscription_id ) {
+		// Resumed from a low-stock pause: the dates it has are still right.
+		if ( StockPause::is_resuming( (int) $subscription_id ) ) {
+			return;
+		}
+
 		$order_item_id        = get_post_meta( $subscription_id, '_subscrpt_order_item_id', true );
 		$subscription_history = Helper::get_subscription_from_order_item_id( $order_item_id );
 

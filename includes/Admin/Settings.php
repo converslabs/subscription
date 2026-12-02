@@ -192,6 +192,19 @@ class Settings {
 				],
 			],
 			[
+				'type'       => 'toggle',
+				'group'      => 'stock_management',
+				'priority'   => 4,
+				'field_data' => [
+					'id'          => 'wp_subscription_stock_pause_as_on_hold',
+					'title'       => __( 'Integrations', 'subscription' ),
+					'label'       => __( 'Treat a low-stock pause as on hold for integrations', 'subscription' ),
+					'description' => __( 'When on, a low-stock pause is reported like any other pause: integrations that react to on-hold subscriptions act on it, for example by applying On Hold tags, starting On Hold automations, or removing course, membership or licence access. Resuming when stock recovers is reported as an activation, which restores that access. Subscription dates are not changed. When off, the pause and resume are only recorded on the subscription.', 'subscription' ),
+					'value'       => '1',
+					'checked'     => '1' === get_option( 'wp_subscription_stock_pause_as_on_hold', '' ),
+				],
+			],
+			[
 				'type'       => 'select',
 				'group'      => 'role_based_settings',
 				'priority'   => 2,
@@ -344,6 +357,14 @@ class Settings {
 		register_setting(
 			'wp_subscription_settings',
 			'wp_subscription_stock_auto_resume',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => 'sanitize_text_field',
+			)
+		);
+		register_setting(
+			'wp_subscription_settings',
+			'wp_subscription_stock_pause_as_on_hold',
 			array(
 				'type'              => 'string',
 				'sanitize_callback' => 'sanitize_text_field',

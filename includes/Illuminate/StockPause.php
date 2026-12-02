@@ -30,6 +30,14 @@ class StockPause {
 	const META_KEY = '_subscrpt_stock_paused';
 
 	/**
+	 * Subscription being resumed from a low-stock pause while its activation
+	 * hook runs, or 0.
+	 *
+	 * @var int
+	 */
+	private static $resuming = 0;
+
+	/**
 	 * Initialize the class.
 	 */
 	public function __construct() {
@@ -46,6 +54,34 @@ class StockPause {
 	 */
 	public static function is_enabled(): bool {
 		return in_array( get_option( 'wp_subscription_stock_pause', '' ), [ 1, '1', 'true', 'yes' ], true );
+	}
+
+	/**
+	 * Whether a low-stock pause and resume go through the normal status path.
+	 *
+	 * Off by default: the status changes quietly and only this class's own
+	 * notes, email and hooks record it. On: the pause fires
+	 * `subscrpt_subscription_on_hold` and the resume fires
+	 * `subscrpt_subscription_activated`, so integrations act as for any other
+	 * pause and resume.
+	 *
+	 * @return bool
+	 */
+	public static function treats_pause_as_on_hold(): bool {
+		return '1' === get_option( 'wp_subscription_stock_pause_as_on_hold', '' );
+	}
+
+	/**
+	 * Whether a subscription is being resumed from a low-stock pause right now.
+	 *
+	 * Order::generate_dates_for_subscription() asks, so the activation hook a
+	 * stock resume fires keeps the dates the subscription already has.
+	 *
+	 * @param int $subscription_id Subscription id.
+	 * @return bool
+	 */
+	public static function is_resuming( int $subscription_id ): bool {
+		return 0 !== $subscription_id && self::$resuming === $subscription_id;
 	}
 
 	/**
@@ -159,7 +195,9 @@ class StockPause {
 	 */
 	private function pause( WC_Product $product ) {
 		foreach ( $this->get_subscriptions( $product, [ 'active' ] ) as $subscription_id ) {
-			Action::status( 'on_hold', $subscription_id, false );
+			// With the setting on, the normal path writes its note and fires
+			// `subscrpt_subscription_on_hold`; the note below says why.
+			Action::status( 'on_hold', $subscription_id, self::treats_pause_as_on_hold() );
 			update_post_meta( $subscription_id, self::META_KEY, time() );
 
 			$this->add_note(
@@ -208,7 +246,20 @@ class StockPause {
 				continue;
 			}
 
-			Action::status( 'active', $subscription_id, false );
+			if ( self::treats_pause_as_on_hold() ) {
+				// The normal path fires `subscrpt_subscription_activated`, which
+				// would otherwise regenerate the dates. A low-stock pause changed
+				// nothing they depend on, so they are kept, as the quiet resume
+				// keeps them.
+				self::$resuming = $subscription_id;
+				try {
+					Action::status( 'active', $subscription_id );
+				} finally {
+					self::$resuming = 0;
+				}
+			} else {
+				Action::status( 'active', $subscription_id, false );
+			}
 
 			$this->add_note(
 				$subscription_id,

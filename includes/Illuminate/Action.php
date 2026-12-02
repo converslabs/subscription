@@ -79,6 +79,11 @@ class Action {
 			case 'pe_cancelled':
 				self::pe_cancelled( $subscription_id );
 				break;
+			// `on_hold` is the registered status, and what a pause or a
+			// payment-failure suspension writes. `on-hold` is the legacy spelling,
+			// still accepted from callers outside this plugin. Both mean the same
+			// state, so both fire `subscrpt_subscription_on_hold`.
+			case 'on_hold':
 			case 'on-hold':
 				self::on_hold( $subscription_id );
 				break;
@@ -134,10 +139,16 @@ class Action {
 	 * @param int $subscription_id Subscription ID.
 	 */
 	private static function active( int $subscription_id ) {
+		// A resume after stock recovered keeps the dates it has (see
+		// Order::generate_dates_for_subscription()), so say so.
+		$content = StockPause::is_resuming( $subscription_id )
+			? __( 'Subscription resumed after stock recovered. Dates kept.', 'subscription' )
+			: __( 'Subscription activated. Next payment due date set.', 'subscription' );
+
 		$comment_id = wp_insert_comment(
 			array(
 				'comment_author'  => 'Subscription for WooCommerce',
-				'comment_content' => __( 'Subscription activated. Next payment due date set.', 'subscription' ),
+				'comment_content' => $content,
 				'comment_post_ID' => $subscription_id,
 				'comment_type'    => 'order_note',
 			)
@@ -202,7 +213,7 @@ class Action {
 		$comment_id = wp_insert_comment(
 			array(
 				'comment_author'  => 'Subscription for WooCommerce',
-				'comment_content' => __( 'Subscription is On Hold. Access suspended after payment failure.', 'subscription' ),
+				'comment_content' => __( 'Subscription is On Hold.', 'subscription' ),
 				'comment_post_ID' => $subscription_id,
 				'comment_type'    => 'order_note',
 			)
