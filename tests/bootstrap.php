@@ -29,7 +29,7 @@ namespace {
 	$GLOBALS['applied_filters']   = []; // [hook] => [ [value, args...], ... ].
 	$GLOBALS['wp_filter_returns'] = []; // [hook] => forced filter return.
 	$GLOBALS['wp_hooks_registry'] = []; // [hook][priority][] => [callback, accepted_args].
-	$GLOBALS['test_translations'] = []; // [msgid] => translation; _n() takes [singular, plural].
+	$GLOBALS['test_translations'] = []; // [msgid] => translation; _n() takes [singular, plural] or one string.
 
 	if ( ! function_exists( 'get_post_meta' ) ) {
 		function get_post_meta( $post_id, $key = '', $single = false ) {
@@ -113,6 +113,12 @@ namespace {
 	if ( ! function_exists( '_n' ) ) {
 		function _n( $single, $plural, $number, $domain = 'default' ) {
 			$forms = $GLOBALS['test_translations'][ $single ] ?? [ $single, $plural ];
+
+			// A test may map a msgid to one plain string; use it for every form,
+			// rather than indexing into the string and returning one letter.
+			if ( ! is_array( $forms ) ) {
+				$forms = [ $forms, $forms ];
+			}
 
 			return 1 === (int) $number ? $forms[0] : $forms[1];
 		}
