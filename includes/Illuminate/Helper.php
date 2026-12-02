@@ -86,6 +86,13 @@ class Helper {
 		}
 
 		$status = strtolower( $status );
+
+		// `on_hold` is the registered status; `on-hold` is the legacy spelling
+		// the map is keyed on. Both are labelled On Hold.
+		if ( 'on_hold' === $status ) {
+			$status = 'on-hold';
+		}
+
 		return isset( $statuses[ $status ] ) ? $statuses[ $status ] : '';
 	}
 
@@ -267,7 +274,7 @@ class Helper {
 	 * @return boolean
 	 */
 	public static function check_trial( int $product_id ): bool {
-		return ! self::subscription_exists( $product_id, array( 'expired', 'pending', 'active', 'on-hold', 'pe_cancelled', 'cancelled' ) );
+		return ! self::subscription_exists( $product_id, array( 'expired', 'pending', 'active', 'on_hold', 'on-hold', 'pe_cancelled', 'cancelled' ) );
 	}
 
 	/**
