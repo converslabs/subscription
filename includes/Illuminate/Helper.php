@@ -1074,6 +1074,12 @@ class Helper {
 	 * @throws \Exception Exception.
 	 */
 	public static function create_renewal_order( $subscription_id ) {
+		// A recurring subscription whose billing length is paid is not renewed. It
+		// keeps its status: an active one expires when its last paid period ends.
+		if ( subscrpt_is_billing_length_reached( $subscription_id ) ) {
+			return false;
+		}
+
 		// Check if maximum payment limit has been reached
 		if ( subscrpt_is_max_payments_reached( $subscription_id ) ) {
 			$was_expired = 'expired' === get_post_status( $subscription_id );
