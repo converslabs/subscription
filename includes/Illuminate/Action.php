@@ -139,7 +139,9 @@ class Action {
 		$comment_id = wp_insert_comment(
 			array(
 				'comment_author'  => 'Subscription for WooCommerce',
-				'comment_content' => __( 'Subscription activated. Next payment due date set.', 'subscription' ),
+				'comment_content' => function_exists( 'subscrpt_is_billing_length_reached' ) && subscrpt_is_billing_length_reached( $subscription_id )
+					? __( 'Subscription activated. This was its last payment, so it ends when this period ends.', 'subscription' )
+					: __( 'Subscription activated. Next payment due date set.', 'subscription' ),
 				'comment_post_ID' => $subscription_id,
 				'comment_type'    => 'order_note',
 			)
