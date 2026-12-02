@@ -1878,6 +1878,11 @@ class Paypal extends \WC_Payment_Gateway {
 		$wpsubs_product = Subscription::get_subs_product( $wc_product );
 		$meta_cycles    = $wc_product->get_meta( '_subscrpt_max_no_payment' );
 
+		// A recurring product that ends after a number of cycles keeps that length apart.
+		if ( ! $meta_cycles ) {
+			$meta_cycles = $wc_product->get_meta( '_subscrpt_billing_length' );
+		}
+
 		return [
 			'price'          => (float) wc_get_price_including_tax( $wc_product ),
 			'interval'       => $this->convert_paypal_interval( $wpsubs_product->get_timing_option() ),
