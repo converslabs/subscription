@@ -9,7 +9,9 @@
  *
  * Prints JSON, one entry per scenario: whether after_create_renew_order() charged
  * the renewal, the Stripe meta copy_stripe_metadata() wrote to it, its payment
- * method, and the subscription's `_subscrpt_auto_renew` afterwards.
+ * method, the subscription's `_subscrpt_auto_renew` afterwards, and the meta
+ * Helper::clone_stripe_metadata_for_renewal() wrote when called on its own, as
+ * pro's early renewal calls it.
  *
  * @package SpringDevs\Subscription
  */
@@ -34,6 +36,7 @@ function update_post_meta( $post_id, $key, $value ) {
 require dirname( __DIR__ ) . '/bootstrap.php';
 
 use SpringDevs\Subscription\Illuminate\Gateways\Stripe\Stripe;
+use SpringDevs\Subscription\Illuminate\Helper;
 
 /**
  * WooCommerce Stripe's gateway, as much of it as declaring free's subclass needs.
@@ -209,6 +212,18 @@ foreach ( $scenarios as $name => [ $method, $meta, $flag, $process ] ) {
 		'method'  => $new->method,
 		'flag'    => $GLOBALS['wp_post_meta'][10]['_subscrpt_auto_renew'] ?? null,
 	];
+
+	// The clone on its own, from the same starting meta.
+	$GLOBALS['wp_post_meta'] = [];
+
+	if ( null !== $flag ) {
+		$GLOBALS['wp_post_meta'][10]['_subscrpt_auto_renew'] = $flag;
+	}
+
+	$cloned = new Fake_Renewal_Order( 13, '' );
+	Helper::clone_stripe_metadata_for_renewal( 10, $old, $cloned );
+
+	$results[ $name ]['cloned'] = $cloned->written;
 }
 
 echo wp_json_encode( $results );

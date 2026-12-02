@@ -55,6 +55,27 @@ class StripeRenewalGatewayTest extends TestCase {
 	}
 
 	/**
+	 * Cloning a WooPayments order on its own, as pro's early renewal does, does not
+	 * copy its `_stripe_customer_id` either.
+	 */
+	public function test_woopayments_order_is_not_cloned(): void {
+		$this->assertSame( [], self::scenario( 'woopayments' )['cloned'], 'Stripe ids were cloned onto a WooPayments renewal' );
+	}
+
+	/**
+	 * Cloning a WooCommerce Stripe order on its own copies its ids.
+	 */
+	public function test_stripe_sepa_debit_order_is_cloned(): void {
+		$this->assertSame(
+			[
+				'_stripe_customer_id' => 'cus_1',
+				'_stripe_source_id'   => 'pm_1',
+			],
+			self::scenario( 'stripe_sepa_debit' )['cloned']
+		);
+	}
+
+	/**
 	 * A WooCommerce Stripe method outside the supported list is still Stripe.
 	 */
 	public function test_stripe_sepa_debit_renewal_is_charged(): void {
