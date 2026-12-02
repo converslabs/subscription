@@ -131,6 +131,12 @@ namespace {
 		}
 	}
 
+	if ( ! function_exists( 'number_format_i18n' ) ) {
+		function number_format_i18n( $number, $decimals = 0 ) {
+			return number_format( (float) $number, $decimals );
+		}
+	}
+
 	if ( ! function_exists( 'esc_html' ) ) {
 		function esc_html( $text ) {
 			return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );

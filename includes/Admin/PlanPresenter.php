@@ -468,26 +468,26 @@ class PlanPresenter {
 		switch ( $interval ) {
 			case 1:
 				$single = _x( 'day', 'billing interval', 'subscription' );
-				/* translators: %d: number of days. */
-				$counted = _n( '%d day', '%d days', $freq, 'subscription' );
+				/* translators: %s: number of days, formatted for the site's locale. */
+				$counted = _n( '%s day', '%s days', $freq, 'subscription' );
 				break;
 			case 2:
 				$single = _x( 'week', 'billing interval', 'subscription' );
-				/* translators: %d: number of weeks. */
-				$counted = _n( '%d week', '%d weeks', $freq, 'subscription' );
+				/* translators: %s: number of weeks, formatted for the site's locale. */
+				$counted = _n( '%s week', '%s weeks', $freq, 'subscription' );
 				break;
 			case 4:
 				$single = _x( 'year', 'billing interval', 'subscription' );
-				/* translators: %d: number of years. */
-				$counted = _n( '%d year', '%d years', $freq, 'subscription' );
+				/* translators: %s: number of years, formatted for the site's locale. */
+				$counted = _n( '%s year', '%s years', $freq, 'subscription' );
 				break;
 			default:
 				$single = _x( 'month', 'billing interval', 'subscription' );
-				/* translators: %d: number of months. */
-				$counted = _n( '%d month', '%d months', $freq, 'subscription' );
+				/* translators: %s: number of months, formatted for the site's locale. */
+				$counted = _n( '%s month', '%s months', $freq, 'subscription' );
 		}
 
-		return ( 1 === $freq && ! $count_one ) ? $single : sprintf( $counted, $freq );
+		return ( 1 === $freq && ! $count_one ) ? $single : sprintf( $counted, number_format_i18n( $freq ) );
 	}
 
 	/**

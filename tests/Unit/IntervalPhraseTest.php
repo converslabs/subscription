@@ -25,10 +25,10 @@ class IntervalPhraseTest extends TestCase {
 		"billing interval\004month" => 'Monat',
 		"billing interval\004year"  => 'Jahr',
 		'Month'         => 'Monat',
-		'%d day'        => [ '%d Tag', '%d Tage' ],
-		'%d week'       => [ '%d Woche', '%d Wochen' ],
-		'%d month'      => [ '%d Monat', '%d Monate' ],
-		'%d year'       => [ '%d Jahr', '%d Jahre' ],
+		'%s day'        => [ '%s Tag', '%s Tage' ],
+		'%s week'       => [ '%s Woche', '%s Wochen' ],
+		'%s month'      => [ '%s Monat', '%s Monate' ],
+		'%s year'       => [ '%s Jahr', '%s Jahre' ],
 		'Billed %1$s / %2$s' => '%1$s pro %2$s',
 	];
 
@@ -68,6 +68,7 @@ class IntervalPhraseTest extends TestCase {
 			'1 month counted' => [ 1, 3, true, '1 month' ],
 			'unknown unit'    => [ 2, 9, false, '2 months' ],
 			'zero frequency'  => [ 0, 2, false, 'week' ],
+			'locale number'   => [ 1500, 1, false, '1,500 days' ],
 		];
 	}
 
