@@ -102,7 +102,7 @@ do_action( 'before_single_subscrpt_content', $id );
 		<?php if ( null != $trial && 'off' !== $trial ) : ?>
 		<tr>
 			<td><?php esc_html_e( 'Trial', 'subscription' ); ?></td>
-			<td><?php echo esc_html( $trial ); ?></td>
+			<td><?php echo esc_html( Helper::trial_phrase( $trial ) ); ?></td>
 		</tr>
 		<?php endif; ?>
 		<tr>

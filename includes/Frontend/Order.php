@@ -128,7 +128,7 @@ class Order {
 								<?php esc_html_e( 'Trial', 'subscription' ); ?>:
 							</th>
 							<td>
-								<?php echo esc_html( get_post_meta( $history->subscription_id, '_subscrpt_trial', true ) ); ?>
+								<?php echo esc_html( Helper::trial_phrase( get_post_meta( $history->subscription_id, '_subscrpt_trial', true ) ) ); ?>
 							</td>
 						</tr>
 						<tr>

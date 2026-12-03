@@ -50,8 +50,9 @@ class Product {
 			$meta_trial_time = $product->get_meta( '_subscrpt_trial_timing_per' );
 			$trial           = null;
 			if ( ! empty( $meta_trial_time ) && $meta_trial_time > 0 ) {
-				$trial_type = Helper::get_typos( $meta_trial_time, $product->get_meta( '_subscrpt_trial_timing_option' ), true );
-				$trial      = '<br/> + Get ' . $meta_trial_time . ' ' . ucfirst( $trial_type ) . ' free trial!';
+				$trial_phrase = Helper::trial_phrase( $meta_trial_time . ' ' . $product->get_meta( '_subscrpt_trial_timing_option' ) );
+				// translators: %s: trial period.
+				$trial = '<br/> ' . esc_html( sprintf( __( '+ %s free trial!', 'subscription' ), $trial_phrase ) );
 			}
 
 			$price_html = $price . ' / ' . ucfirst( $type ) . $trial;

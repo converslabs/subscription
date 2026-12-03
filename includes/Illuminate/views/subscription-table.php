@@ -75,7 +75,7 @@ $subscrpt_divider  = 'border-top:1px solid #e3e3e8;';
 					<?php if ( $has_trial ) : ?>
 						<tr>
 							<th scope="row" style="<?php echo esc_attr( $subscrpt_th_style . $subscrpt_divider ); ?>"><?php esc_html_e( 'Trial', 'subscription' ); ?></th>
-							<td style="<?php echo esc_attr( $subscrpt_td_style . $subscrpt_divider ); ?>"><?php echo esc_html( $item_meta['trial'] ); ?></td>
+							<td style="<?php echo esc_attr( $subscrpt_td_style . $subscrpt_divider ); ?>"><?php echo esc_html( SpringDevs\Subscription\Illuminate\Helper::trial_phrase( $item_meta['trial'] ) ); ?></td>
 						</tr>
 						<tr>
 							<th scope="row" style="<?php echo esc_attr( $subscrpt_th_style . $subscrpt_divider ); ?>"><?php esc_html_e( 'First billing on', 'subscription' ); ?></th>

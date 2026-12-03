@@ -250,7 +250,8 @@ class Order {
 		$has_trial = isset( $item_meta['trial'] ) && strlen( $item_meta['trial'] ) > 2;
 
 		if ( $has_trial ) {
-			echo '<br/><small> + Got ' . esc_html( $trial ) . ' free trial!</small>';
+			/* translators: %s: trial length, e.g. "30 days". */
+			echo '<br/><small> ' . esc_html( sprintf( __( '+ Got %s free trial!', 'subscription' ), Helper::trial_phrase( $trial ) ) ) . '</small>';
 		}
 	}
 
