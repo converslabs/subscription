@@ -1122,6 +1122,13 @@
       if (!vid || !toggle) {
         return;
       }
+      // A connect block stays hidden until its plan group is picked. Its
+      // toggles start checked, so mirroring them would enable every variation
+      // of a product the merchant never connected.
+      var connectBlock = card.closest("[data-connect-block]");
+      if (connectBlock && "none" === connectBlock.style.display) {
+        return;
+      }
       var classicBox = document.querySelector('input[name="subscrpt_var[' + vid + '][enabled]"]');
       if (classicBox) {
         classicBox.checked = toggle.checked;
