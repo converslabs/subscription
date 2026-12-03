@@ -742,6 +742,11 @@ class Menu {
 			$args['post_status'] = $due_args['post_status'];
 			$args['meta_query']  = $due_args['meta_query']; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 			$args['orderby']     = [ 'subscrpt_next_date' => 'ASC' ];
+
+			// Subscriptions that expire on that date instead of renewing.
+			if ( ! empty( $due_args['post__not_in'] ) ) {
+				$args['post__not_in'] = $due_args['post__not_in'];
+			}
 		}
 
 		$query         = new \WP_Query( $args );
@@ -824,11 +829,23 @@ class Menu {
 		if ( '' !== $next_date_result ) {
 			add_filter(
 				'subscrpt_admin_notices',
-				function ( $notices ) use ( $next_date_result ) {
+				function ( $notices ) use ( $next_date_result, $subscription_id ) {
+					// Once the billing length is paid, the date is when the subscription ends.
+					$ends     = subscrpt_is_billing_length_reached( $subscription_id );
 					$messages = array(
-						'updated'     => array( 'success', __( 'Next payment date updated. Later renewals follow from the new date.', 'subscription' ) ),
+						'updated'     => array(
+							'success',
+							$ends
+								? __( 'End date updated. The subscription expires on the new date and does not renew.', 'subscription' )
+								: __( 'Next payment date updated. Later renewals follow from the new date.', 'subscription' ),
+						),
 						'invalid'     => array( 'error', __( 'Enter a valid date.', 'subscription' ) ),
-						'past'        => array( 'error', __( 'The next payment date must be in the future.', 'subscription' ) ),
+						'past'        => array(
+							'error',
+							$ends
+								? __( 'The end date must be in the future.', 'subscription' )
+								: __( 'The next payment date must be in the future.', 'subscription' ),
+						),
 						'not_allowed' => array( 'error', __( 'The next payment date of this subscription cannot be changed.', 'subscription' ) ),
 					);
 					if ( isset( $messages[ $next_date_result ] ) ) {
@@ -936,6 +953,10 @@ class Menu {
 		$order_id = get_post_meta( $subscription_id, '_subscrpt_order_id', true );
 		$order    = $order_id ? wc_get_order( $order_id ) : null;
 		if ( $order && 'wp_subscription_paypal' === $order->get_payment_method() ) {
+			if ( subscrpt_is_billing_length_reached( $subscription_id ) ) {
+				return __( 'PayPal has taken this subscription\'s last payment, so its end date cannot be changed here.', 'subscription' );
+			}
+
 			return __( 'PayPal bills this subscription on its own schedule, so its next payment date cannot be changed here.', 'subscription' );
 		}
 
@@ -985,8 +1006,11 @@ class Menu {
 			array(
 				'comment_author'  => 'Subscription for WooCommerce',
 				'comment_content' => sprintf(
-					/* translators: 1: old next payment date, 2: new next payment date, 3: admin display name. */
-					__( 'Next payment date changed from %1$s to %2$s by %3$s.', 'subscription' ),
+					subscrpt_is_billing_length_reached( $subscription_id )
+						/* translators: 1: old end date, 2: new end date, 3: admin display name. */
+						? __( 'End date changed from %1$s to %2$s by %3$s.', 'subscription' )
+						/* translators: 1: old next payment date, 2: new next payment date, 3: admin display name. */
+						: __( 'Next payment date changed from %1$s to %2$s by %3$s.', 'subscription' ),
 					$old_ts > 0 ? wp_date( $date_format, $old_ts ) : '-',
 					wp_date( $date_format, $new_date->getTimestamp() ),
 					$user->display_name
@@ -995,7 +1019,7 @@ class Menu {
 				'comment_type'    => 'order_note',
 			)
 		);
-		update_comment_meta( $comment_id, '_subscrpt_activity', 'Next Payment Date Changed' );
+		update_comment_meta( $comment_id, '_subscrpt_activity', subscrpt_get_next_date_change_activity( $subscription_id ) );
 		update_comment_meta( $comment_id, '_subscrpt_activity_type', 'subs_next_date_changed' );
 
 		return 'updated';

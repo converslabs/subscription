@@ -25,9 +25,11 @@ class Action {
 		// A split-payment subscription whose final installment is paid is terminal:
 		// never (re)activate it. Any renewal-payment path that tries to set it active
 		// after completion is coerced to `completed` so the status can't flip back.
+		// A recurring subscription at its billing length stays active until it expires.
 		if (
 			'active' === $status
 			&& function_exists( 'subscrpt_is_max_payments_reached' )
+			&& 'split_payment' === subscrpt_get_payment_type( $subscription_id )
 			&& subscrpt_is_max_payments_reached( $subscription_id )
 		) {
 			$status = 'completed';
@@ -137,7 +139,9 @@ class Action {
 		$comment_id = wp_insert_comment(
 			array(
 				'comment_author'  => 'Subscription for WooCommerce',
-				'comment_content' => __( 'Subscription activated. Next payment due date set.', 'subscription' ),
+				'comment_content' => function_exists( 'subscrpt_is_billing_length_reached' ) && subscrpt_is_billing_length_reached( $subscription_id )
+					? __( 'Subscription activated. This was its last payment, so it ends when this period ends.', 'subscription' )
+					: __( 'Subscription activated. Next payment due date set.', 'subscription' ),
 				'comment_post_ID' => $subscription_id,
 				'comment_type'    => 'order_note',
 			)

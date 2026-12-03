@@ -93,8 +93,13 @@ if ( $customer_email ) {
 	$header_segments[] = esc_html( $customer_email );
 }
 if ( $next_payment_date ) {
-	/* translators: %s: next payment date */
-	$header_segments[] = esc_html( sprintf( __( 'Next payment on %s', 'subscription' ), $next_payment_date ) );
+	$header_segments[] = esc_html(
+		subscrpt_is_billing_length_reached( $subscription_id )
+			/* translators: %s: date the subscription ends */
+			? sprintf( __( 'Ends on %s', 'subscription' ), $next_payment_date )
+			/* translators: %s: next payment date */
+			: sprintf( __( 'Next payment on %s', 'subscription' ), $next_payment_date )
+	);
 }
 $header_desc_html = implode( '<span class="subscrpt-detail-head__sep">·</span>', $header_segments );
 
@@ -133,7 +138,7 @@ if ( $order && isset( $subscription_data['price'] ) && '' !== $subscription_data
 	}
 
 	$summary_tiles[] = array(
-		'label' => __( 'Recurring', 'subscription' ),
+		'label' => subscrpt_get_payment_type_label( $subscription_id ),
 		'value' => $recurring_value,
 	);
 }
@@ -145,7 +150,7 @@ if ( ! empty( $subscription_data['start_date'] ) ) {
 }
 // Always show the Next Payment tile; dash when there is no next date.
 $summary_tiles[] = array(
-	'label' => __( 'Next Payment', 'subscription' ),
+	'label' => $next_payment_date ? subscrpt_get_next_date_label( $subscription_id, __( 'Next Payment', 'subscription' ) ) : __( 'Next Payment', 'subscription' ),
 	'value' => $next_payment_date ? esc_html( $next_payment_date ) : '-',
 );
 // Total payments is not part of $subscription_data; pull it from the info rows.
@@ -711,14 +716,14 @@ $subscrpt_details_ctx = array(
 
 			<!-- Next payment date card -->
 			<div class="subscrpt-card">
-				<div class="subscrpt-card__head"><?php esc_html_e( 'Next Payment Date', 'subscription' ); ?></div>
+				<div class="subscrpt-card__head"><?php echo esc_html( subscrpt_get_next_date_label( $subscription_id, __( 'Next Payment Date', 'subscription' ) ) ); ?></div>
 				<div class="subscrpt-card__body">
 					<?php if ( '' === $next_date_lock ) : ?>
 						<form method="post" action="<?php echo esc_url( $form_action ); ?>" class="subscrpt-next-date-form">
 							<?php wp_nonce_field( 'subscrpt_next_date_nonce', 'subscrpt_next_date_nonce_field' ); ?>
-							<label for="subscrpt-next-date" class="screen-reader-text"><?php esc_html_e( 'Next payment date', 'subscription' ); ?></label>
+							<label for="subscrpt-next-date" class="screen-reader-text"><?php echo esc_html( subscrpt_get_next_date_label( $subscription_id, __( 'Next payment date', 'subscription' ) ) ); ?></label>
 							<input type="date" id="subscrpt-next-date" name="subscrpt_next_date" class="wpsubs-input" style="width:100%;" required value="<?php echo esc_attr( $next_date_value ); ?>" min="<?php echo esc_attr( $next_date_min ); ?>" />
-							<p class="subscrpt-muted" style="margin:8px 0 0;"><?php esc_html_e( 'Later renewals follow from the new date.', 'subscription' ); ?></p>
+							<p class="subscrpt-muted" style="margin:8px 0 0;"><?php echo esc_html( subscrpt_get_next_date_hint( $subscription_id ) ); ?></p>
 							<button type="submit" class="wpsubs-btn wpsubs-btn--primary" style="width:100%;justify-content:center;margin-top:10px;">
 								<?php esc_html_e( 'Update Date', 'subscription' ); ?>
 							</button>
