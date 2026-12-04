@@ -66,20 +66,13 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 	 * @param int       $subscription_id Subscription ID.
 	 */
 	public function after_create_renew_order( $new_order, $old_order, $subscription_id ) {
-		$is_auto_renew = get_post_meta( $subscription_id, '_subscrpt_auto_renew', true );
-		$is_auto_renew = in_array( $is_auto_renew, [ 1,'1' ], true );
+		$is_auto_renew = subscrpt_is_subscription_auto_renew( $subscription_id );
 
 		$is_global_auto_renew = get_option( 'wp_subscription_stripe_auto_renew', '1' );
 		$is_global_auto_renew = in_array( $is_global_auto_renew, [ 1,'1' ], true );
 
-		$stripe_supported_methods = self::WPSUBS_SUPPORTED_METHODS;
-		$old_method               = $old_order->get_payment_method();
-		$is_stripe_pm             = ! empty( $old_method ) && in_array( $old_method, $stripe_supported_methods, true );
-
-		$has_stripe_meta = ! empty( $old_order->get_meta( '_stripe_customer_id' ) ) || ! empty( $old_order->get_meta( '_stripe_source_id' ) );
-
 		// Old order is not a stripe order, skip auto renewal processing.
-		if ( ! $is_stripe_pm && ! $has_stripe_meta ) {
+		if ( ! self::is_stripe_order( $old_order ) ) {
 			return;
 		}
 
@@ -102,11 +95,10 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 	 * @param int       $subscription_id Subscription ID.
 	 */
 	public function copy_stripe_metadata( $new_order, $old_order, $subscription_id ) {
-		$stripe_supported_methods = self::WPSUBS_SUPPORTED_METHODS;
-		$old_method               = $old_order->get_payment_method();
-		$is_stripe_pm             = ! empty( $old_method ) && in_array( $old_method, $stripe_supported_methods, true );
+		$old_method = $old_order->get_payment_method();
 
-		if ( ! $is_stripe_pm ) {
+		// Same test as after_create_renew_order(): the renewal it charges needs the ids.
+		if ( ! self::is_stripe_order( $old_order ) ) {
 			return $new_order;
 		}
 
@@ -136,6 +128,35 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 		}
 
 		return $new_order;
+	}
+
+	/**
+	 * Whether an order was paid through WooCommerce Stripe.
+	 *
+	 * A method in the supported list is Stripe. Any other method counts only when
+	 * WooCommerce Stripe named it (stripe_sepa_debit, stripe_link, …) and the order
+	 * carries its customer or source id. Other gateways store `_stripe_customer_id`
+	 * too (WooPayments does), and their renewals are theirs to charge, not this one's.
+	 *
+	 * Shared with Helper::clone_stripe_metadata_for_renewal(), so the renewal that is
+	 * charged and the renewal the ids are copied to are decided by the same test.
+	 *
+	 * @param \WC_Order $order Order.
+	 *
+	 * @return bool
+	 */
+	public static function is_stripe_order( $order ) {
+		$method = (string) $order->get_payment_method();
+
+		if ( in_array( $method, self::WPSUBS_SUPPORTED_METHODS, true ) ) {
+			return true;
+		}
+
+		if ( 0 !== strpos( $method, 'stripe' ) ) {
+			return false;
+		}
+
+		return ! empty( $order->get_meta( '_stripe_customer_id' ) ) || ! empty( $order->get_meta( '_stripe_source_id' ) );
 	}
 
 	/**
@@ -430,13 +451,13 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 
 			if ( 0 < count( $relation ) ) {
 				$relation      = $relation[0];
-				$is_auto_renew = get_post_meta( (int) $relation->subscription_id, '_subscrpt_auto_renew', true );
+				$is_auto_renew = subscrpt_is_subscription_auto_renew( (int) $relation->subscription_id );
 
 				// Get renewal limit from product meta (handles variations)
 				$max_payments  = subscrpt_get_max_payments( (int) $relation->subscription_id );
 				$renewal_limit = $max_payments ? $max_payments : 0;
 
-				if ( in_array( $is_auto_renew, array( 1, '1' ), true ) && in_array( $relation->type, array( 'early-renew', 'renew' ), true ) ) {
+				if ( $is_auto_renew && in_array( $relation->type, array( 'early-renew', 'renew' ), true ) ) {
 					$recurring = true;
 					break;
 				}

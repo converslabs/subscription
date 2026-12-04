@@ -334,6 +334,26 @@ function subscrpt_is_auto_renew_enabled() {
 }
 
 /**
+ * Whether a subscription renews automatically.
+ *
+ * A subscription the customer never toggled has no saved flag and follows the
+ * store's renewal process; a saved 0 is the customer turning it off.
+ *
+ * @param int $subscription_id Subscription ID.
+ *
+ * @return bool
+ */
+function subscrpt_is_subscription_auto_renew( $subscription_id ) {
+	$flag = get_post_meta( (int) $subscription_id, '_subscrpt_auto_renew', true );
+
+	if ( '' === $flag ) {
+		return subscrpt_is_auto_renew_enabled();
+	}
+
+	return in_array( $flag, array( 1, '1', true ), true );
+}
+
+/**
  * Split-payment amounts for a given total and installment count.
  *
  * Single source of truth for split math so the product page, cart, checkout and
