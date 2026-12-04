@@ -23,7 +23,7 @@ class Order {
 		add_action( 'woocommerce_before_order_itemmeta', array( $this, 'add_order_item_data' ), 10, 3 );
 		add_action( 'woocommerce_order_status_changed', array( $this, 'order_status_changed' ) );
 		add_action( 'woocommerce_before_delete_order', array( $this, 'delete_the_subscription' ) );
-		add_action( 'subscrpt_subscription_activated', array( $this, 'generate_dates_for_subscription' ) );
+		add_action( 'subscrpt_subscription_activated', array( $this, 'generate_dates_for_subscription' ), 10, 2 );
 
 		add_action( 'subscrpt_queue_trial_order_autocomplete', array( $this, 'auto_complete_subscription_trial_order' ) );
 	}
@@ -31,11 +31,17 @@ class Order {
 	/**
 	 * Generate start, next and trial dates.
 	 *
-	 * @param int $subscription_id Subscription Id.
+	 * @param int    $subscription_id Subscription Id.
+	 * @param string $old_status      Status before the activation, when known.
 	 *
 	 * @return void
 	 */
-	public function generate_dates_for_subscription( $subscription_id ) {
+	public function generate_dates_for_subscription( $subscription_id, $old_status = '' ) {
+		// A pending cancellation never stopped, so resuming it keeps the dates it has.
+		if ( 'pe_cancelled' === $old_status ) {
+			return;
+		}
+
 		$order_item_id        = get_post_meta( $subscription_id, '_subscrpt_order_item_id', true );
 		$subscription_history = Helper::get_subscription_from_order_item_id( $order_item_id );
 
@@ -45,6 +51,14 @@ class Order {
 		$recurr_timing   = ( $order_item_meta['time'] ?? 1 ) . ' ' . $type;
 
 		if ( 'new' === $subscription_history->type ) {
+			// A subscription activated again (resumed, put back from on-hold, or a
+			// later status of the same order) keeps the period already dated.
+			$dated_start = (int) get_post_meta( $subscription_id, '_subscrpt_start_date', true );
+			$dated_next  = (int) get_post_meta( $subscription_id, '_subscrpt_next_date', true );
+			if ( $dated_start > 0 && $dated_next > time() ) {
+				return;
+			}
+
 			$start_date = time();
 			$next_date  = sdevs_wp_strtotime( $recurr_timing, $start_date );
 

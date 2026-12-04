@@ -303,7 +303,9 @@ class Helper {
 	 * @return boolean
 	 */
 	public static function check_trial( int $product_id ): bool {
-		return ! self::subscription_exists( $product_id, array( 'expired', 'pending', 'active', 'on-hold', 'pe_cancelled', 'cancelled' ) );
+		// Any subscription the customer has held for this product, in any state, used
+		// up its trial. The registered status is on_hold; on-hold covers older data.
+		return ! self::subscription_exists( $product_id, array( 'expired', 'pending', 'active', 'on_hold', 'on-hold', 'pe_cancelled', 'cancelled', 'completed' ) );
 	}
 
 	/**
