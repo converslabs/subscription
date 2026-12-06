@@ -6301,3 +6301,53 @@ msgstr "+ %s kostenlose Testphase!"
 msgctxt "end a subscription"
 msgid "Cancel"
 msgstr "Kündigen"
+
+#: includes/Admin/Menu.php:839
+msgid "End date updated. The subscription expires on the new date and does not renew."
+msgstr "Enddatum aktualisiert. Das Abonnement läuft am neuen Datum ab und wird nicht verlängert."
+
+#: includes/Admin/Menu.php:846
+msgid "The end date must be in the future."
+msgstr "Das Enddatum muss in der Zukunft liegen."
+
+#: includes/Admin/Menu.php:957
+msgid "PayPal has taken this subscription's last payment, so its end date cannot be changed here."
+msgstr "PayPal hat die letzte Zahlung dieses Abonnements eingezogen, daher kann sein Enddatum hier nicht geändert werden."
+
+#: includes/Admin/Menu.php:1011
+#, php-format
+msgid "End date changed from %1$s to %2$s by %3$s."
+msgstr "Enddatum von %3$s von %1$s auf %2$s geändert."
+
+#. translators: %s: date the subscription ends.
+#: includes/Admin/views/subscription-details.php:99
+#: includes/functions.php:610
+#, php-format
+msgid "Ends on %s"
+msgstr "Endet am %s"
+
+#: includes/functions.php:591
+msgid "Ends on"
+msgstr "Endet am"
+
+#: includes/functions.php:627
+msgid "Changing the date moves when the subscription ends."
+msgstr "Eine Änderung des Datums verschiebt das Ende des Abonnements."
+
+#: includes/functions.php:644
+msgid "End Date Changed"
+msgstr "Enddatum geändert"
+
+#: includes/functions.php:665
+msgid "Recurring with an End"
+msgstr "Wiederkehrend mit Ende"
+
+#: includes/Illuminate/Action.php:143
+msgid "Subscription activated. This was its last payment, so it ends when this period ends."
+msgstr "Abonnement aktiviert. Dies war seine letzte Zahlung, daher endet es mit Ablauf dieses Zeitraums."
+
+#. translators: %d: number of payments in the billing length.
+#: includes/Illuminate/AutoRenewal.php:145
+#, php-format
+msgid "Subscription ended after its billing length of %d payments. It will not renew."
+msgstr "Abonnement nach Ablauf seiner Laufzeit von %d Zahlungen beendet. Es wird nicht verlängert."
