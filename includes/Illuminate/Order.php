@@ -91,10 +91,13 @@ class Order {
 			$next_date = $this->get_anchored_next_date( $subscription_id, $recurr_timing, (int) $subscription_history->order_id );
 		}
 
-		// Split payment: no next date after the final installment.
+		// Split payment: no next date after the final installment. A recurring
+		// subscription at its billing length keeps it: the end of its last paid
+		// period, when the cron expires it.
 		if (
 			in_array( $subscription_history->type, array( 'renew', 'early-renew' ), true )
 			&& function_exists( 'subscrpt_is_max_payments_reached' )
+			&& 'split_payment' === subscrpt_get_payment_type( $subscription_id )
 			&& subscrpt_is_max_payments_reached( $subscription_id )
 		) {
 			return;
@@ -247,7 +250,8 @@ class Order {
 		$has_trial = isset( $item_meta['trial'] ) && strlen( $item_meta['trial'] ) > 2;
 
 		if ( $has_trial ) {
-			echo '<br/><small> + Got ' . esc_html( $trial ) . ' free trial!</small>';
+			/* translators: %s: trial length, e.g. "30 days". */
+			echo '<br/><small> ' . esc_html( sprintf( __( '+ Got %s free trial!', 'subscription' ), Helper::trial_phrase( $trial ) ) ) . '</small>';
 		}
 	}
 
@@ -297,10 +301,12 @@ class Order {
 				$current_status = get_post_status( $subscription_id );
 
 				// Split payment: complete instead of re-activate after the final installment.
+				// A recurring subscription at its billing length stays active until it expires.
 				$target_status = $post_status;
 				if (
 					'active' === $target_status
 					&& function_exists( 'subscrpt_is_max_payments_reached' )
+					&& 'split_payment' === subscrpt_get_payment_type( $subscription_id )
 					&& subscrpt_is_max_payments_reached( $subscription_id )
 				) {
 					$target_status = 'completed';

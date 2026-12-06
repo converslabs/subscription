@@ -29,6 +29,7 @@ namespace {
 	$GLOBALS['applied_filters']   = []; // [hook] => [ [value, args...], ... ].
 	$GLOBALS['wp_filter_returns'] = []; // [hook] => forced filter return.
 	$GLOBALS['wp_hooks_registry'] = []; // [hook][priority][] => [callback, accepted_args].
+	$GLOBALS['test_translations'] = []; // [msgid] => translation; _n() takes [singular, plural] or one string.
 
 	if ( ! function_exists( 'get_post_meta' ) ) {
 		function get_post_meta( $post_id, $key = '', $single = false ) {
@@ -105,13 +106,34 @@ namespace {
 
 	if ( ! function_exists( '__' ) ) {
 		function __( $text, $domain = 'default' ) {
-			return $text;
+			return $GLOBALS['test_translations'][ $text ] ?? $text;
+		}
+	}
+
+	if ( ! function_exists( '_x' ) ) {
+		function _x( $text, $context, $domain = 'default' ) {
+			// Keyed as a .mo file keys it, so a context-less msgid never answers.
+			return $GLOBALS['test_translations'][ $context . "\004" . $text ] ?? $text;
 		}
 	}
 
 	if ( ! function_exists( '_n' ) ) {
 		function _n( $single, $plural, $number, $domain = 'default' ) {
-			return 1 === (int) $number ? $single : $plural;
+			$forms = $GLOBALS['test_translations'][ $single ] ?? [ $single, $plural ];
+
+			// A test may map a msgid to one plain string; use it for every form,
+			// rather than indexing into the string and returning one letter.
+			if ( ! is_array( $forms ) ) {
+				$forms = [ $forms, $forms ];
+			}
+
+			return 1 === (int) $number ? $forms[0] : $forms[1];
+		}
+	}
+
+	if ( ! function_exists( 'number_format_i18n' ) ) {
+		function number_format_i18n( $number, $decimals = 0 ) {
+			return number_format( (float) $number, $decimals );
 		}
 	}
 

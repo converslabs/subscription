@@ -116,7 +116,7 @@ class Order {
 					<?php if ( ! $trial ) : ?>
 						<tr>
 							<th scope="row">
-								<?php esc_html_e( 'Next billing on', 'subscription' ); ?>:
+								<?php echo esc_html( subscrpt_get_next_date_label( $subscription_id, __( 'Next billing on', 'subscription' ) ) ); ?>:
 							</th>
 							<td>
 								<?php echo esc_html( $next_date ); ?>
@@ -128,7 +128,7 @@ class Order {
 								<?php esc_html_e( 'Trial', 'subscription' ); ?>:
 							</th>
 							<td>
-								<?php echo esc_html( get_post_meta( $history->subscription_id, '_subscrpt_trial', true ) ); ?>
+								<?php echo esc_html( Helper::trial_phrase( get_post_meta( $history->subscription_id, '_subscrpt_trial', true ) ) ); ?>
 							</td>
 						</tr>
 						<tr>

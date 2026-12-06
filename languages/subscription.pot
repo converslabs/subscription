@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Subscriptions for WooCommerce with Stripe Recurring Payments 2.6.0\n"
+"Project-Id-Version: Subscriptions for WooCommerce with Stripe Recurring Payments 2.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/subscription\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T12:12:32+00:00\n"
+"POT-Creation-Date: 2026-12-06T05:19:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: subscription\n"
@@ -63,7 +63,7 @@ msgstr ""
 
 #: includes/Admin/AdminComponents.php:515
 #: includes/Admin/Subscriptions.php:471
-#: includes/Admin/views/subscription-details.php:636
+#: includes/Admin/views/subscription-details.php:642
 msgid "Upgrade to WPSubscription Pro"
 msgstr ""
 
@@ -95,8 +95,8 @@ msgstr ""
 
 #: includes/Admin/AdminComponents.php:833
 #: includes/Admin/SettingsHelper.php:996
-#: includes/Admin/views/plans/tab-products.php:325
-#: includes/Admin/views/plans/tab-products.php:343
+#: includes/Admin/views/plans/tab-products.php:326
+#: includes/Admin/views/plans/tab-products.php:344
 msgid "Remove"
 msgstr ""
 
@@ -113,9 +113,9 @@ msgstr ""
 #: includes/Admin/Product/Plans.php:417
 #: includes/Admin/views/plans/modal-add-product.php:27
 #: includes/Admin/views/plans/modal-bulk-price.php:111
-#: includes/Admin/views/plans/modal-create.php:49
-#: includes/Admin/views/plans/modal-term.php:101
-#: includes/Admin/views/pro-upgrade-modal.php:27
+#: includes/Admin/views/plans/modal-create.php:50
+#: includes/Admin/views/plans/modal-term.php:102
+#: includes/Admin/views/pro-upgrade-modal.php:28
 #: includes/Illuminate/Cancellation.php:209
 msgid "Close"
 msgstr ""
@@ -137,7 +137,7 @@ msgstr ""
 
 #: includes/Admin/CancellationFlow.php:268
 #: includes/Admin/CancellationFlow.php:273
-#: includes/Admin/views/reports-preview.php:462
+#: includes/Admin/views/reports-preview.php:463
 msgid "Cancellation Reasons"
 msgstr ""
 
@@ -174,7 +174,7 @@ msgid "Show the customer a one-off discount code when they start cancelling. Acc
 msgstr ""
 
 #: includes/Admin/CancellationFlow.php:307
-#: templates/myaccount/single.php:363
+#: templates/myaccount/single.php:366
 msgid "Discount"
 msgstr ""
 
@@ -251,7 +251,7 @@ msgstr ""
 #: includes/Admin/Menu.php:182
 #: includes/Admin/Subscriptions.php:352
 #: includes/Admin/Subscriptions.php:353
-#: includes/Admin/views/reports-preview.php:208
+#: includes/Admin/views/reports-preview.php:209
 msgid "Overview"
 msgstr ""
 
@@ -329,18 +329,18 @@ msgstr ""
 
 #: includes/Admin/Dashboard.php:367
 #: includes/Admin/Product/Plans.php:665
-#: includes/Admin/views/onboarding-wizard.php:169
+#: includes/Admin/views/onboarding-wizard.php:170
 msgid "Create a plan"
 msgstr ""
 
 #: includes/Admin/Dashboard.php:370
-#: includes/Admin/Product.php:112
+#: includes/Admin/Product.php:113
 msgid "Create"
 msgstr ""
 
 #: includes/Admin/Dashboard.php:376
-#: includes/Admin/views/onboarding-wizard.php:210
-#: includes/Admin/views/onboarding-wizard.php:417
+#: includes/Admin/views/onboarding-wizard.php:211
+#: includes/Admin/views/onboarding-wizard.php:418
 msgid "Add billing durations"
 msgstr ""
 
@@ -493,7 +493,7 @@ msgstr ""
 
 #: includes/Admin/Dashboard.php:552
 #: includes/Admin/Subscriptions.php:395
-#: includes/Admin/views/support.php:158
+#: includes/Admin/views/support.php:159
 msgid "Documentation"
 msgstr ""
 
@@ -509,7 +509,7 @@ msgstr ""
 #: includes/Admin/Integrations.php:67
 #: includes/Admin/Integrations.php:83
 #: includes/Admin/Integrations.php:832
-#: includes/Admin/views/integrations.php:160
+#: includes/Admin/views/integrations.php:161
 msgid "Integrations"
 msgstr ""
 
@@ -523,7 +523,7 @@ msgstr ""
 #: includes/Admin/Integrations.php:673
 #: includes/Admin/Integrations.php:703
 #: includes/Admin/Integrations.php:732
-#: includes/Admin/Settings.php:244
+#: includes/Admin/Settings.php:245
 msgid "Activate"
 msgstr ""
 
@@ -540,7 +540,7 @@ msgstr ""
 #: includes/Admin/Integrations.php:461
 #: includes/Admin/Settings.php:51
 #: includes/Admin/Settings.php:52
-#: includes/Admin/Settings.php:373
+#: includes/Admin/Settings.php:374
 #: includes/Admin/views/settings.php:46
 msgid "Settings"
 msgstr ""
@@ -664,7 +664,7 @@ msgstr ""
 
 #: includes/Admin/Links.php:37
 #: includes/Admin/Menu.php:371
-#: includes/Admin/Menu.php:763
+#: includes/Admin/Menu.php:768
 msgid "Support"
 msgstr ""
 
@@ -674,11 +674,11 @@ msgstr ""
 
 #: includes/Admin/Menu.php:152
 #: includes/Admin/SettingsHelper.php:324
-#: includes/Admin/views/integrations.php:374
-#: includes/Admin/views/integrations.php:498
-#: includes/Admin/views/onboarding-wizard.php:188
-#: includes/Admin/views/plans/modal-term.php:92
-#: includes/Admin/views/plans/modal-term.php:181
+#: includes/Admin/views/integrations.php:375
+#: includes/Admin/views/integrations.php:499
+#: includes/Admin/views/onboarding-wizard.php:189
+#: includes/Admin/views/plans/modal-term.php:93
+#: includes/Admin/views/plans/modal-term.php:182
 #: build/dashboard.js:3
 #: src/dashboard/ProBadge.js:14
 msgid "WPSubscription Pro required"
@@ -687,13 +687,13 @@ msgstr ""
 #: includes/Admin/Menu.php:157
 #: includes/Admin/Menu.php:158
 #: includes/Admin/Product/Plans.php:492
-#: includes/Admin/views/onboarding-wizard.php:147
+#: includes/Admin/views/onboarding-wizard.php:148
 msgid "WPSubscription"
 msgstr ""
 
 #: includes/Admin/Menu.php:170
 #: includes/Admin/Menu.php:171
-#: includes/Admin/Menu.php:1099
+#: includes/Admin/Menu.php:1123
 msgid "Setup Wizard"
 msgstr ""
 
@@ -702,9 +702,9 @@ msgstr ""
 #: includes/Admin/Menu.php:273
 #: includes/Admin/Menu.php:274
 #: includes/Admin/Menu.php:535
-#: includes/Admin/Menu.php:906
-#: includes/Admin/views/health-preview.php:147
-#: includes/Admin/views/subscription-list.php:41
+#: includes/Admin/Menu.php:923
+#: includes/Admin/views/health-preview.php:148
+#: includes/Admin/views/subscription-list.php:42
 #: includes/Frontend/MyAccount.php:314
 #: includes/Illuminate/Post.php:81
 #: includes/Illuminate/Post.php:87
@@ -714,19 +714,19 @@ msgstr ""
 
 #: includes/Admin/Menu.php:204
 #: includes/Admin/Menu.php:205
-#: includes/Admin/views/subscription-details.php:504
+#: includes/Admin/views/subscription-details.php:510
 msgid "Subscription Details"
 msgstr ""
 
 #: includes/Admin/Menu.php:214
 #: includes/Admin/Menu.php:215
-#: includes/Admin/Menu.php:1008
+#: includes/Admin/Menu.php:1032
 msgid "Reports"
 msgstr ""
 
 #: includes/Admin/Menu.php:224
 #: includes/Admin/Menu.php:225
-#: includes/Admin/Menu.php:1024
+#: includes/Admin/Menu.php:1048
 msgid "Health"
 msgstr ""
 
@@ -747,13 +747,13 @@ msgstr ""
 
 #. translators: %s: a heart symbol.
 #: includes/Admin/Menu.php:368
-#: includes/Admin/Menu.php:760
+#: includes/Admin/Menu.php:765
 #, php-format
 msgid "Made with %s by the WPSubscription Team"
 msgstr ""
 
 #: includes/Admin/Menu.php:373
-#: includes/Admin/Menu.php:765
+#: includes/Admin/Menu.php:770
 msgid "Docs"
 msgstr ""
 
@@ -770,15 +770,15 @@ msgid "Activate license"
 msgstr ""
 
 #: includes/Admin/Menu.php:482
-#: includes/Admin/Product.php:176
+#: includes/Admin/Product.php:177
 #: includes/Admin/Subscriptions.php:523
-#: includes/Admin/views/boxes-preview.php:367
-#: includes/Admin/views/delivery-preview.php:118
-#: includes/Admin/views/health-preview.php:119
-#: includes/Admin/views/pro-upgrade-modal.php:42
-#: includes/Admin/views/reports-preview.php:186
-#: includes/Admin/views/subscription-details.php:640
-#: includes/Admin/views/support.php:59
+#: includes/Admin/views/boxes-preview.php:368
+#: includes/Admin/views/delivery-preview.php:119
+#: includes/Admin/views/health-preview.php:120
+#: includes/Admin/views/pro-upgrade-modal.php:43
+#: includes/Admin/views/reports-preview.php:187
+#: includes/Admin/views/subscription-details.php:646
+#: includes/Admin/views/support.php:60
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -787,9 +787,9 @@ msgid "Manage your subscriptions"
 msgstr ""
 
 #: includes/Admin/Menu.php:553
-#: includes/Admin/Menu.php:798
-#: includes/Admin/Menu.php:814
-#: includes/Admin/Menu.php:1118
+#: includes/Admin/Menu.php:803
+#: includes/Admin/Menu.php:819
+#: includes/Admin/Menu.php:1142
 msgid "Security check failed."
 msgstr ""
 
@@ -798,153 +798,171 @@ msgstr ""
 msgid "Security check failed. Please try again."
 msgstr ""
 
-#: includes/Admin/Menu.php:783
+#: includes/Admin/Menu.php:788
 msgid "Invalid subscription."
 msgstr ""
 
-#: includes/Admin/Menu.php:787
+#: includes/Admin/Menu.php:792
 msgid "You do not have permission to view this subscription."
 msgstr ""
 
-#: includes/Admin/Menu.php:829
+#: includes/Admin/Menu.php:839
+msgid "End date updated. The subscription expires on the new date and does not renew."
+msgstr ""
+
+#: includes/Admin/Menu.php:840
 msgid "Next payment date updated. Later renewals follow from the new date."
 msgstr ""
 
-#: includes/Admin/Menu.php:830
+#: includes/Admin/Menu.php:842
 msgid "Enter a valid date."
 msgstr ""
 
-#: includes/Admin/Menu.php:831
+#: includes/Admin/Menu.php:846
+msgid "The end date must be in the future."
+msgstr ""
+
+#: includes/Admin/Menu.php:847
 msgid "The next payment date must be in the future."
 msgstr ""
 
-#: includes/Admin/Menu.php:832
+#: includes/Admin/Menu.php:849
 msgid "The next payment date of this subscription cannot be changed."
 msgstr ""
 
-#: includes/Admin/Menu.php:849
+#: includes/Admin/Menu.php:866
 msgid "Activate Subscription"
 msgstr ""
 
-#: includes/Admin/Menu.php:853
+#: includes/Admin/Menu.php:870
 msgid "Pending Subscription"
 msgstr ""
 
-#: includes/Admin/Menu.php:857
+#: includes/Admin/Menu.php:874
 msgid "Expire Subscription"
 msgstr ""
 
-#: includes/Admin/Menu.php:861
+#: includes/Admin/Menu.php:878
 msgid "Pending Cancel Subscription"
 msgstr ""
 
-#: includes/Admin/Menu.php:865
+#: includes/Admin/Menu.php:882
 msgid "Cancel Subscription"
 msgstr ""
 
-#: includes/Admin/Menu.php:933
+#: includes/Admin/Menu.php:950
 msgid "Only an active subscription's next payment date can be changed."
 msgstr ""
 
-#: includes/Admin/Menu.php:939
+#: includes/Admin/Menu.php:957
+msgid "PayPal has taken this subscription's last payment, so its end date cannot be changed here."
+msgstr ""
+
+#: includes/Admin/Menu.php:960
 msgid "PayPal bills this subscription on its own schedule, so its next payment date cannot be changed here."
 msgstr ""
 
+#. translators: 1: old end date, 2: new end date, 3: admin display name.
+#: includes/Admin/Menu.php:1011
+#, php-format
+msgid "End date changed from %1$s to %2$s by %3$s."
+msgstr ""
+
 #. translators: 1: old next payment date, 2: new next payment date, 3: admin display name.
-#: includes/Admin/Menu.php:989
+#: includes/Admin/Menu.php:1013
 #, php-format
 msgid "Next payment date changed from %1$s to %2$s by %3$s."
 msgstr ""
 
-#: includes/Admin/Menu.php:1008
+#: includes/Admin/Menu.php:1032
 msgid "View your subscription analytics"
 msgstr ""
 
-#: includes/Admin/Menu.php:1024
+#: includes/Admin/Menu.php:1048
 msgid "Monitor your subscription health"
 msgstr ""
 
-#: includes/Admin/Menu.php:1041
-#: includes/Admin/views/delivery-preview.php:126
+#: includes/Admin/Menu.php:1065
+#: includes/Admin/views/delivery-preview.php:127
 msgid "Delivery Schedules"
 msgstr ""
 
-#: includes/Admin/Menu.php:1041
-#: includes/Admin/views/delivery-preview.php:127
+#: includes/Admin/Menu.php:1065
+#: includes/Admin/views/delivery-preview.php:128
 msgid "Track and manage subscription delivery schedules."
 msgstr ""
 
-#: includes/Admin/Menu.php:1068
+#: includes/Admin/Menu.php:1092
 #: includes/Admin/ProSettingsFields.php:465
-#: includes/Admin/views/boxes-preview.php:174
+#: includes/Admin/views/boxes-preview.php:175
 msgid "Subscription Boxes"
 msgstr ""
 
-#: includes/Admin/Menu.php:1068
-#: includes/Admin/views/boxes-preview.php:175
+#: includes/Admin/Menu.php:1092
+#: includes/Admin/views/boxes-preview.php:176
 msgid "Plan box editions, lock contents before renewal, and pack what is due."
 msgstr ""
 
-#: includes/Admin/Menu.php:1083
-#: includes/Admin/views/support.php:46
+#: includes/Admin/Menu.php:1107
+#: includes/Admin/views/support.php:47
 msgid "Help & Resources"
 msgstr ""
 
-#: includes/Admin/Menu.php:1083
-#: includes/Admin/views/support.php:47
+#: includes/Admin/Menu.php:1107
+#: includes/Admin/views/support.php:48
 msgid "Documentation, community links, and ways to get help with WPSubscription."
 msgstr ""
 
-#: includes/Admin/Menu.php:1099
+#: includes/Admin/Menu.php:1123
 msgid "Create your first subscription plan"
 msgstr ""
 
-#: includes/Admin/Menu.php:1123
+#: includes/Admin/Menu.php:1147
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/Admin/Menu.php:1131
+#: includes/Admin/Menu.php:1155
 msgid "No subscriptions selected."
-msgstr ""
-
-#. translators: Subscription ID.
-#: includes/Admin/Menu.php:1142
-#, php-format
-msgid "Subscription #%d not found."
-msgstr ""
-
-#. translators: Subscription ID.
-#: includes/Admin/Menu.php:1154
-#, php-format
-msgid "Failed to move subscription #%d to trash."
 msgstr ""
 
 #. translators: Subscription ID.
 #: includes/Admin/Menu.php:1166
 #, php-format
-msgid "Failed to restore subscription #%d."
+msgid "Subscription #%d not found."
 msgstr ""
 
 #. translators: Subscription ID.
 #: includes/Admin/Menu.php:1178
 #, php-format
+msgid "Failed to move subscription #%d to trash."
+msgstr ""
+
+#. translators: Subscription ID.
+#: includes/Admin/Menu.php:1190
+#, php-format
+msgid "Failed to restore subscription #%d."
+msgstr ""
+
+#. translators: Subscription ID.
+#: includes/Admin/Menu.php:1202
+#, php-format
 msgid "Failed to delete subscription #%d."
 msgstr ""
 
 #. translators: Bulk action.
-#: includes/Admin/Menu.php:1187
+#: includes/Admin/Menu.php:1211
 #, php-format
 msgid "Unknown action: %s"
 msgstr ""
 
 #. translators: Subscription ID, Error message.
-#: includes/Admin/Menu.php:1195
+#: includes/Admin/Menu.php:1219
 #, php-format
 msgid "Error processing subscription #%1$d: %2$s"
 msgstr ""
 
 #. translators: Number of subscriptions.
-#: includes/Admin/Menu.php:1209
+#: includes/Admin/Menu.php:1233
 #, php-format
 msgid "%d subscription moved to trash."
 msgid_plural "%d subscriptions moved to trash."
@@ -952,7 +970,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: Number of subscriptions.
-#: includes/Admin/Menu.php:1216
+#: includes/Admin/Menu.php:1240
 #, php-format
 msgid "%d subscription restored."
 msgid_plural "%d subscriptions restored."
@@ -960,18 +978,18 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: Number of subscriptions.
-#: includes/Admin/Menu.php:1223
+#: includes/Admin/Menu.php:1247
 #, php-format
 msgid "%d subscription permanently deleted."
 msgid_plural "%d subscriptions permanently deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/Menu.php:1231
+#: includes/Admin/Menu.php:1255
 msgid "Some errors occurred:"
 msgstr ""
 
-#: includes/Admin/Menu.php:1237
+#: includes/Admin/Menu.php:1261
 msgid "No subscriptions were processed."
 msgstr ""
 
@@ -1003,68 +1021,148 @@ msgstr ""
 
 #: includes/Admin/Order.php:61
 #: includes/Frontend/Order.php:40
-#: includes/Illuminate/views/subscription-table.php:22
+#: includes/Illuminate/views/subscription-table.php:23
 msgid "Related Subscriptions"
 msgstr ""
 
 #. translators: %d: number of installment payments.
-#: includes/Admin/PlanPresenter.php:371
+#: includes/Admin/PlanPresenter.php:372
 #, php-format
 msgid "%d payment"
 msgid_plural "%d payments"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: 1: number, 2: unit (day/week/month/year).
-#: includes/Admin/PlanPresenter.php:381
-#, php-format
-msgid "%1$d-%2$s free trial"
-msgstr ""
-
 #. translators: %s: formatted signup fee amount.
-#: includes/Admin/PlanPresenter.php:390
+#: includes/Admin/PlanPresenter.php:386
 #, php-format
 msgid "Signup fee: %s"
 msgstr ""
 
 #. translators: %d: number of billing cycles.
-#: includes/Admin/PlanPresenter.php:397
+#: includes/Admin/PlanPresenter.php:393
 #, php-format
 msgid "Ends after %d cycle"
 msgid_plural "Ends after %d cycles"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %s: billing interval, e.g. "month" or "2 weeks".
-#: includes/Admin/PlanPresenter.php:422
+#. translators: %s: billing interval, e.g. "month" or "2 weeks". The form follows the number of intervals, so a language can word "every month" and "every 2 weeks" differently.
+#: includes/Admin/PlanPresenter.php:417
 #, php-format
 msgid "Billed every %s"
+msgid_plural "Billed every %s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of weeks.
+#: includes/Admin/PlanPresenter.php:435
+#, php-format
+msgid "%d-week free trial"
+msgid_plural "%d-week free trial"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of months.
+#: includes/Admin/PlanPresenter.php:439
+#, php-format
+msgid "%d-month free trial"
+msgid_plural "%d-month free trial"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of years.
+#: includes/Admin/PlanPresenter.php:443
+#, php-format
+msgid "%d-year free trial"
+msgid_plural "%d-year free trial"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of days.
+#: includes/Admin/PlanPresenter.php:447
+#, php-format
+msgid "%d-day free trial"
+msgid_plural "%d-day free trial"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/PlanPresenter.php:471
+msgctxt "billing interval"
+msgid "day"
 msgstr ""
 
-#: includes/Admin/PlanPresenter.php:434
-#: includes/functions.php:836
+#. translators: %s: number of days, formatted for the site's locale.
+#: includes/Admin/PlanPresenter.php:473
+#, php-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/PlanPresenter.php:476
+msgctxt "billing interval"
+msgid "week"
+msgstr ""
+
+#. translators: %s: number of weeks, formatted for the site's locale.
+#: includes/Admin/PlanPresenter.php:478
+#, php-format
+msgid "%s week"
+msgid_plural "%s weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/PlanPresenter.php:481
+msgctxt "billing interval"
+msgid "year"
+msgstr ""
+
+#. translators: %s: number of years, formatted for the site's locale.
+#: includes/Admin/PlanPresenter.php:483
+#, php-format
+msgid "%s year"
+msgid_plural "%s years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/PlanPresenter.php:486
+msgctxt "billing interval"
+msgid "month"
+msgstr ""
+
+#. translators: %s: number of months, formatted for the site's locale.
+#: includes/Admin/PlanPresenter.php:488
+#, php-format
+msgid "%s month"
+msgid_plural "%s months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/PlanPresenter.php:503
+#: includes/functions.php:1014
 msgid "Day"
 msgstr ""
 
-#: includes/Admin/PlanPresenter.php:435
-#: includes/functions.php:840
+#: includes/Admin/PlanPresenter.php:504
+#: includes/functions.php:1018
 msgid "Week"
 msgstr ""
 
-#: includes/Admin/PlanPresenter.php:436
-#: includes/Admin/PlanPresenter.php:440
+#: includes/Admin/PlanPresenter.php:505
+#: includes/Admin/PlanPresenter.php:509
 #: includes/Admin/ProductPageSettings.php:305
-#: includes/functions.php:844
+#: includes/functions.php:1022
 msgid "Month"
 msgstr ""
 
-#: includes/Admin/PlanPresenter.php:437
-#: includes/functions.php:848
+#: includes/Admin/PlanPresenter.php:506
+#: includes/functions.php:1026
 msgid "Year"
 msgstr ""
 
 #. translators: %s: human time difference, e.g. "2 hours".
-#: includes/Admin/PlanPresenter.php:458
+#: includes/Admin/PlanPresenter.php:527
 #, php-format
 msgid "%s ago"
 msgstr ""
@@ -1074,7 +1172,7 @@ msgstr ""
 #: includes/Admin/Plans.php:192
 #: includes/Admin/Plans.php:203
 #: includes/Admin/Plans.php:216
-#: includes/Admin/views/plans/list.php:22
+#: includes/Admin/views/plans/list.php:23
 msgid "Plans"
 msgstr ""
 
@@ -1124,8 +1222,8 @@ msgstr ""
 
 #: includes/Admin/Plans.php:121
 #: includes/Admin/Plans.php:166
-#: includes/Admin/views/plans/detail.php:67
-#: includes/Admin/views/plans/modal-term.php:100
+#: includes/Admin/views/plans/detail.php:68
+#: includes/Admin/views/plans/modal-term.php:101
 msgid "Add Duration"
 msgstr ""
 
@@ -1135,22 +1233,22 @@ msgid "Edit Duration"
 msgstr ""
 
 #: includes/Admin/Plans.php:123
-#: includes/Admin/views/boxes-preview.php:146
-#: includes/Admin/views/plans/detail.php:30
-#: includes/Admin/views/plans/list.php:121
+#: includes/Admin/views/boxes-preview.php:147
+#: includes/Admin/views/plans/detail.php:31
+#: includes/Admin/views/plans/list.php:122
 #: includes/Admin/views/plans/modal-bulk-price.php:164
-#: includes/Admin/views/plans/tab-selling-plans.php:42
-#: includes/Illuminate/Helper.php:80
+#: includes/Admin/views/plans/tab-selling-plans.php:43
+#: includes/Illuminate/Helper.php:81
 msgid "Draft"
 msgstr ""
 
 #: includes/Admin/Plans.php:124
-#: includes/Admin/views/plans/tab-selling-plans.php:61
+#: includes/Admin/views/plans/tab-selling-plans.php:62
 msgid "Set as Draft"
 msgstr ""
 
 #: includes/Admin/Plans.php:125
-#: includes/Admin/views/plans/tab-selling-plans.php:61
+#: includes/Admin/views/plans/tab-selling-plans.php:62
 msgid "Set as Active"
 msgstr ""
 
@@ -1235,117 +1333,126 @@ msgid "Showing %1-%2 of %3"
 msgstr ""
 
 #: includes/Admin/Plans.php:228
-#: includes/Admin/views/plans/modal-create.php:17
+#: includes/Admin/views/plans/modal-create.php:18
 msgid "Recurring Payment"
 msgstr ""
 
 #: includes/Admin/Plans.php:229
-#: includes/Admin/views/plans/modal-create.php:24
+#: includes/Admin/views/plans/modal-create.php:25
 msgid "Recurring Delivery"
 msgstr ""
 
 #: includes/Admin/Plans.php:230
-#: includes/Admin/views/plans/modal-create.php:31
-#: templates/myaccount/single.php:204
+#: includes/Admin/views/plans/modal-create.php:32
+#: includes/functions.php:661
+#: templates/myaccount/single.php:207
 msgid "Split Payment"
 msgstr ""
 
-#: includes/Admin/Product.php:104
-msgid "Could not connect the plan. Please try again."
+#. translators: %s: trial period.
+#: includes/Admin/Product.php:55
+#: includes/Frontend/Product.php:355
+#: includes/Illuminate/Helper.php:435
+#, php-format
+msgid "+ %s free trial!"
 msgstr ""
 
 #: includes/Admin/Product.php:105
-msgid "Please select a plan."
+msgid "Could not connect the plan. Please try again."
 msgstr ""
 
 #: includes/Admin/Product.php:106
-msgid "Detach this product from the plan?"
+msgid "Please select a plan."
 msgstr ""
 
 #: includes/Admin/Product.php:107
-msgid "Loading plans…"
+msgid "Detach this product from the plan?"
 msgstr ""
 
 #: includes/Admin/Product.php:108
-msgid "Step 1 of 2 · Plan"
+msgid "Loading plans…"
 msgstr ""
 
 #: includes/Admin/Product.php:109
-msgid "Step 2 of 2 · Plan"
+msgid "Step 1 of 2 · Plan"
 msgstr ""
 
 #: includes/Admin/Product.php:110
-#: includes/Admin/views/onboarding-wizard.php:550
-#: includes/Admin/views/onboarding-wizard.php:558
-#: includes/Admin/views/onboarding-wizard.php:566
-msgid "Continue"
+msgid "Step 2 of 2 · Plan"
 msgstr ""
 
 #: includes/Admin/Product.php:111
-#: includes/Admin/views/onboarding-wizard.php:547
-#: includes/Admin/views/onboarding-wizard.php:555
-#: includes/Admin/views/onboarding-wizard.php:563
+#: includes/Admin/views/onboarding-wizard.php:551
+#: includes/Admin/views/onboarding-wizard.php:559
+#: includes/Admin/views/onboarding-wizard.php:567
+msgid "Continue"
+msgstr ""
+
+#: includes/Admin/Product.php:112
+#: includes/Admin/views/onboarding-wizard.php:548
+#: includes/Admin/views/onboarding-wizard.php:556
+#: includes/Admin/views/onboarding-wizard.php:564
 msgid "Back"
 msgstr ""
 
-#: includes/Admin/Product.php:113
+#: includes/Admin/Product.php:114
 msgid "Add plan"
 msgstr ""
 
-#: includes/Admin/Product.php:114
+#: includes/Admin/Product.php:115
 msgid "Copy this direct checkout link:"
 msgstr ""
 
-#: includes/Admin/Product.php:129
-#: includes/Admin/views/delivery-preview.php:224
-#: includes/Admin/views/health-preview.php:278
-#: includes/Admin/views/subscription-list.php:232
+#: includes/Admin/Product.php:130
+#: includes/Admin/views/delivery-preview.php:225
+#: includes/Admin/views/health-preview.php:279
+#: includes/Admin/views/subscription-list.php:233
 #: includes/Illuminate/Post.php:82
-#: templates/myaccount/subscriptions.php:25
-#: templates/myaccount/subscriptions.php:89
+#: templates/myaccount/subscriptions.php:26
+#: templates/myaccount/subscriptions.php:90
 msgid "Subscription"
 msgstr ""
 
-#: includes/Admin/Product.php:169
+#: includes/Admin/Product.php:170
 msgid "Variable product subscriptions"
 msgstr ""
 
-#: includes/Admin/Product.php:170
+#: includes/Admin/Product.php:171
 #: includes/Admin/SettingsHelper.php:324
 #: includes/Admin/Subscriptions.php:480
-#: includes/Admin/views/integrations.php:150
-#: includes/Admin/views/integrations.php:346
-#: includes/Admin/views/integrations.php:477
-#: includes/Admin/views/onboarding-wizard.php:188
-#: includes/Admin/views/plans/modal-create.php:83
-#: includes/Admin/views/plans/modal-term.php:92
-#: includes/Admin/views/plans/modal-term.php:181
+#: includes/Admin/views/integrations.php:151
+#: includes/Admin/views/integrations.php:347
+#: includes/Admin/views/integrations.php:478
+#: includes/Admin/views/onboarding-wizard.php:189
+#: includes/Admin/views/plans/modal-create.php:87
+#: includes/Admin/views/plans/modal-term.php:93
+#: includes/Admin/views/plans/modal-term.php:182
 #: build/dashboard.js:3
 #: src/dashboard/ProBadge.js:16
 msgid "Pro"
 msgstr ""
 
-#: includes/Admin/Product.php:173
+#: includes/Admin/Product.php:174
 msgid "Sell each variation as its own subscription, with per-variation billing, trials and sign-up fees."
 msgstr ""
 
-#: includes/Admin/Product.php:192
+#: includes/Admin/Product.php:193
 #: includes/Admin/ProSettingsFields.php:442
 msgid "Daily"
 msgstr ""
 
-#: includes/Admin/Product.php:193
+#: includes/Admin/Product.php:194
 #: includes/Admin/ProSettingsFields.php:443
 msgid "Weekly"
 msgstr ""
 
-#: includes/Admin/Product.php:194
+#: includes/Admin/Product.php:195
 #: includes/Admin/ProSettingsFields.php:444
 #: includes/Api/PlanController.php:350
 msgid "Monthly"
 msgstr ""
 
-#: includes/Admin/Product.php:195
+#: includes/Admin/Product.php:196
 msgid "Yearly"
 msgstr ""
 
@@ -1368,8 +1475,8 @@ msgstr ""
 #: includes/Admin/Product/Plans.php:200
 #: includes/Admin/Product/Plans.php:870
 #: includes/Admin/ProductPageSettings.php:340
-#: includes/Admin/views/plans/tab-products.php:113
-#: includes/Admin/views/plans/tab-products.php:191
+#: includes/Admin/views/plans/tab-products.php:114
+#: includes/Admin/views/plans/tab-products.php:192
 msgid "One-time purchase"
 msgstr ""
 
@@ -1399,8 +1506,8 @@ msgid "Variation"
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:355
-#: includes/Admin/views/onboarding-wizard.php:113
-#: includes/Admin/views/plans/list.php:86
+#: includes/Admin/views/onboarding-wizard.php:114
+#: includes/Admin/views/plans/list.php:87
 msgid "Plan"
 msgstr ""
 
@@ -1449,28 +1556,27 @@ msgstr ""
 
 #: includes/Admin/Product/Plans.php:609
 #: includes/Admin/Product/Plans.php:975
-#: includes/Admin/views/plans/tab-products.php:167
+#: includes/Admin/views/plans/tab-products.php:168
 msgid "Edit prices"
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:611
 #: includes/Admin/Product/Plans.php:977
-#: includes/Admin/views/plans/detail.php:55
+#: includes/Admin/views/plans/detail.php:56
 #: includes/Admin/views/plans/modal-add-product.php:46
 #: includes/Admin/views/plans/modal-bulk-price.php:230
-#: includes/Admin/views/plans/modal-create.php:99
-#: includes/Admin/views/plans/modal-term.php:285
-#: includes/Admin/views/plans/tab-products.php:169
-#: includes/Frontend/MyAccount.php:148
+#: includes/Admin/views/plans/modal-create.php:103
+#: includes/Admin/views/plans/modal-term.php:286
+#: includes/Admin/views/plans/tab-products.php:170
 msgid "Cancel"
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:612
 #: includes/Admin/Product/Plans.php:735
 #: includes/Admin/Product/Plans.php:978
-#: includes/Admin/views/plans/detail.php:54
-#: includes/Admin/views/plans/tab-products.php:170
-#: includes/Admin/views/plans/tab-products.php:214
+#: includes/Admin/views/plans/detail.php:55
+#: includes/Admin/views/plans/tab-products.php:171
+#: includes/Admin/views/plans/tab-products.php:215
 #: includes/Admin/views/plans/tab-storefront.php:63
 msgid "Save"
 msgstr ""
@@ -1484,7 +1590,7 @@ msgid "Not connected to any plan yet. Connect this product to a plan to sell it 
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:654
-#: includes/Admin/views/plans/list.php:36
+#: includes/Admin/views/plans/list.php:37
 msgid "No plans yet"
 msgstr ""
 
@@ -1533,20 +1639,20 @@ msgid "Manage plans"
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:765
-#: includes/Admin/views/plans/tab-products.php:239
+#: includes/Admin/views/plans/tab-products.php:240
 msgid "Allow User Cancellation"
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:766
-#: includes/Admin/views/product-classic-fields.php:71
+#: includes/Admin/views/product-classic-fields.php:72
 msgid "Allow subscribers to cancel their subscription manually from their account dashboard."
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:804
-#: includes/Admin/views/onboarding-wizard.php:505
-#: includes/Admin/views/onboarding-wizard.php:512
-#: includes/Admin/views/onboarding-wizard.php:519
-#: includes/Admin/views/plans/tab-products.php:59
+#: includes/Admin/views/onboarding-wizard.php:506
+#: includes/Admin/views/onboarding-wizard.php:513
+#: includes/Admin/views/onboarding-wizard.php:520
+#: includes/Admin/views/plans/tab-products.php:60
 #: assets/js/admin/onboarding-wizard.js:313
 #: assets/js/admin/onboarding-wizard.js:466
 #: assets/js/admin/onboarding-wizard.js:954
@@ -1555,39 +1661,39 @@ msgstr ""
 
 #: includes/Admin/Product/Plans.php:806
 #: includes/Admin/Product/Plans.php:891
-#: includes/Admin/views/plans/tab-products.php:61
-#: includes/Admin/views/plans/tab-products.php:206
+#: includes/Admin/views/plans/tab-products.php:62
+#: includes/Admin/views/plans/tab-products.php:207
 msgid "Regular Price"
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:807
-#: includes/Admin/views/plans/tab-products.php:62
+#: includes/Admin/views/plans/tab-products.php:63
 msgid "The recurring price charged each billing cycle."
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:810
 #: includes/Admin/Product/Plans.php:895
-#: includes/Admin/views/plans/tab-products.php:65
-#: includes/Admin/views/plans/tab-products.php:210
+#: includes/Admin/views/plans/tab-products.php:66
+#: includes/Admin/views/plans/tab-products.php:211
 msgid "Offer Price"
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:811
-#: includes/Admin/views/plans/tab-products.php:66
+#: includes/Admin/views/plans/tab-products.php:67
 msgid "A discounted recurring price shown in place of the regular price. Leave empty for no discount."
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:813
-#: includes/Admin/views/health-preview.php:284
-#: includes/Admin/views/subscription-list.php:237
-#: templates/myaccount/single.php:294
-#: templates/myaccount/subscriptions.php:30
-#: templates/myaccount/subscriptions.php:124
+#: includes/Admin/views/health-preview.php:285
+#: includes/Admin/views/subscription-list.php:238
+#: templates/myaccount/single.php:297
+#: templates/myaccount/subscriptions.php:31
+#: templates/myaccount/subscriptions.php:125
 msgid "Actions"
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:842
-#: includes/Admin/views/plans/tab-products.php:92
+#: includes/Admin/views/plans/tab-products.php:93
 msgid "Enable this plan for the product"
 msgstr ""
 
@@ -1598,23 +1704,23 @@ msgid "Copy checkout link"
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:871
-#: includes/Admin/views/plans/tab-products.php:114
+#: includes/Admin/views/plans/tab-products.php:115
 msgid "A single, non-recurring purchase at the product’s regular WooCommerce price."
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:873
-#: includes/Admin/views/plans/tab-products.php:147
+#: includes/Admin/views/plans/tab-products.php:148
 msgid "Offer this product for one-time purchase"
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:876
-#: includes/Admin/views/plans/tab-products.php:198
+#: includes/Admin/views/plans/tab-products.php:199
 msgid "Allow one-time purchase"
 msgstr ""
 
 #: includes/Admin/Product/Plans.php:896
-#: includes/Admin/views/plans/tab-products.php:135
-#: includes/Admin/views/plans/tab-products.php:211
+#: includes/Admin/views/plans/tab-products.php:136
+#: includes/Admin/views/plans/tab-products.php:212
 msgid "No offer"
 msgstr ""
 
@@ -1759,13 +1865,13 @@ msgid "In pixels, 0 to 40. Empty keeps the default."
 msgstr ""
 
 #: includes/Admin/ProductPageSettings.php:290
-#: includes/Admin/views/onboarding-wizard.php:44
-#: includes/Admin/views/onboarding-wizard.php:46
+#: includes/Admin/views/onboarding-wizard.php:45
+#: includes/Admin/views/onboarding-wizard.php:47
 msgid "Subscribe & Save"
 msgstr ""
 
 #: includes/Admin/ProductPageSettings.php:294
-#: includes/Frontend/PlanGroups.php:274
+#: includes/Frontend/PlanGroups.php:272
 msgid "Deliver every"
 msgstr ""
 
@@ -2021,7 +2127,7 @@ msgid "Copy and use this endpoint for all API actions."
 msgstr ""
 
 #: includes/Admin/ProSettingsFields.php:430
-#: includes/Admin/views/health-preview.php:131
+#: includes/Admin/views/health-preview.php:132
 msgid "Subscription Health"
 msgstr ""
 
@@ -2034,7 +2140,7 @@ msgid "How often to send the admin health queue reminder email. The email is onl
 msgstr ""
 
 #: includes/Admin/ProSettingsFields.php:445
-#: includes/Admin/views/plans/modal-term.php:40
+#: includes/Admin/views/plans/modal-term.php:41
 msgid "Never"
 msgstr ""
 
@@ -2333,15 +2439,15 @@ msgstr ""
 msgid "If a subscriber's subscription is manually cancelled or expires, they will be assigned this role."
 msgstr ""
 
-#: includes/Admin/Settings.php:245
+#: includes/Admin/Settings.php:246
 msgid "Activating…"
 msgstr ""
 
-#: includes/Admin/Settings.php:247
+#: includes/Admin/Settings.php:248
 msgid "Install & Activate"
 msgstr ""
 
-#: includes/Admin/Settings.php:248
+#: includes/Admin/Settings.php:249
 #: assets/js/integration_settings.js:29
 msgid "Installing…"
 msgstr ""
@@ -2410,10 +2516,10 @@ msgid "Start Date"
 msgstr ""
 
 #: includes/Admin/Subscriptions.php:129
-#: includes/Admin/views/boxes-preview.php:188
-#: includes/Admin/views/delivery-preview.php:225
-#: includes/Admin/views/health-preview.php:279
-#: includes/Admin/views/subscription-list.php:233
+#: includes/Admin/views/boxes-preview.php:189
+#: includes/Admin/views/delivery-preview.php:226
+#: includes/Admin/views/health-preview.php:280
+#: includes/Admin/views/subscription-list.php:234
 msgid "Customer"
 msgstr ""
 
@@ -2423,19 +2529,19 @@ msgstr ""
 
 #: includes/Admin/Subscriptions.php:131
 #: includes/Admin/Subscriptions.php:248
-#: includes/Admin/views/boxes-preview.php:191
-#: includes/Admin/views/delivery-preview.php:226
-#: includes/Admin/views/integrations.php:201
-#: includes/Admin/views/plans/tab-products.php:68
-#: includes/Admin/views/related-subscriptions.php:28
-#: includes/Admin/views/subscription-details.php:527
-#: includes/Admin/views/subscription-list.php:231
+#: includes/Admin/views/boxes-preview.php:192
+#: includes/Admin/views/delivery-preview.php:227
+#: includes/Admin/views/integrations.php:202
+#: includes/Admin/views/plans/tab-products.php:69
+#: includes/Admin/views/related-subscriptions.php:29
+#: includes/Admin/views/subscription-details.php:533
+#: includes/Admin/views/subscription-list.php:232
 #: includes/Frontend/Order.php:82
-#: includes/Illuminate/views/subscription-table.php:56
-#: templates/myaccount/single.php:68
-#: templates/myaccount/single.php:424
-#: templates/myaccount/subscriptions.php:26
-#: templates/myaccount/subscriptions.php:91
+#: includes/Illuminate/views/subscription-table.php:57
+#: templates/myaccount/single.php:70
+#: templates/myaccount/single.php:427
+#: templates/myaccount/subscriptions.php:27
+#: templates/myaccount/subscriptions.php:92
 msgid "Status"
 msgstr ""
 
@@ -2444,20 +2550,20 @@ msgid "Order not found !!"
 msgstr ""
 
 #: includes/Admin/Subscriptions.php:217
-#: includes/Admin/views/boxes-preview.php:261
-#: includes/Admin/views/onboarding-wizard.php:123
-#: includes/Admin/views/onboarding-wizard.php:527
-#: includes/Admin/views/onboarding-wizard.php:534
-#: includes/Admin/views/related-subscriptions.php:24
-#: includes/Admin/views/subscription-details.php:409
-#: templates/emails/renew-reminder-html.php:44
-#: templates/emails/status-changed-admin-html.php:39
-#: templates/emails/subscription-cancelled-html.php:37
-#: templates/emails/subscription-expired-html.php:37
-#: templates/emails/subscription-stock-paused-html.php:38
-#: templates/myaccount/single.php:316
-#: templates/myaccount/subscriptions.php:27
-#: templates/myaccount/subscriptions.php:114
+#: includes/Admin/views/boxes-preview.php:262
+#: includes/Admin/views/onboarding-wizard.php:124
+#: includes/Admin/views/onboarding-wizard.php:528
+#: includes/Admin/views/onboarding-wizard.php:535
+#: includes/Admin/views/related-subscriptions.php:25
+#: includes/Admin/views/subscription-details.php:415
+#: templates/emails/renew-reminder-html.php:45
+#: templates/emails/status-changed-admin-html.php:42
+#: templates/emails/subscription-cancelled-html.php:38
+#: templates/emails/subscription-expired-html.php:38
+#: templates/emails/subscription-stock-paused-html.php:39
+#: templates/myaccount/single.php:319
+#: templates/myaccount/subscriptions.php:28
+#: templates/myaccount/subscriptions.php:115
 #: assets/js/admin/onboarding-wizard.js:848
 #: assets/js/admin/onboarding-wizard.js:949
 msgid "Product"
@@ -2468,17 +2574,17 @@ msgid "Cost"
 msgstr ""
 
 #: includes/Admin/Subscriptions.php:225
-#: templates/emails/renew-reminder-html.php:48
-#: templates/emails/status-changed-admin-html.php:43
-#: templates/emails/subscription-cancelled-html.php:41
-#: templates/emails/subscription-expired-html.php:41
-#: templates/emails/subscription-stock-paused-html.php:42
+#: templates/emails/renew-reminder-html.php:49
+#: templates/emails/status-changed-admin-html.php:46
+#: templates/emails/subscription-cancelled-html.php:42
+#: templates/emails/subscription-expired-html.php:42
+#: templates/emails/subscription-stock-paused-html.php:43
 msgid "Qty"
 msgstr ""
 
 #: includes/Admin/Subscriptions.php:233
-#: includes/Admin/views/subscription-details.php:153
-#: templates/myaccount/single.php:194
+#: includes/Admin/views/subscription-details.php:159
+#: templates/myaccount/single.php:197
 msgid "Total Payments"
 msgstr ""
 
@@ -2491,7 +2597,7 @@ msgid "Payment due date"
 msgstr ""
 
 #: includes/Admin/Subscriptions.php:252
-#: includes/Admin/views/subscription-details.php:456
+#: includes/Admin/views/subscription-details.php:462
 msgid "Payment Method"
 msgstr ""
 
@@ -2513,8 +2619,8 @@ msgstr ""
 
 #: includes/Admin/Subscriptions.php:267
 #: includes/Frontend/Order.php:128
-#: includes/Illuminate/views/subscription-table.php:76
-#: templates/myaccount/single.php:102
+#: includes/Illuminate/views/subscription-table.php:77
+#: templates/myaccount/single.php:104
 msgid "Trial"
 msgstr ""
 
@@ -2601,7 +2707,7 @@ msgid "Unlock the full power of subscriptions for WooCommerce. Get advanced feat
 msgstr ""
 
 #: includes/Admin/Subscriptions.php:479
-#: includes/Admin/views/integrations.php:149
+#: includes/Admin/views/integrations.php:150
 msgid "Free"
 msgstr ""
 
@@ -2634,123 +2740,123 @@ msgid "Variable product support"
 msgstr ""
 
 #. translators: %s: date the box contents stop being editable, e.g. "12 Oct".
-#: includes/Admin/views/boxes-preview.php:75
+#: includes/Admin/views/boxes-preview.php:76
 #, php-format
 msgid "Open until %s"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:79
+#: includes/Admin/views/boxes-preview.php:80
 msgid "Locked — packing"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:142
+#: includes/Admin/views/boxes-preview.php:143
 msgid "Published"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:156
+#: includes/Admin/views/boxes-preview.php:157
 msgid "Monday 12 October"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:166
-#: includes/Admin/views/delivery-preview.php:116
-#: includes/Admin/views/health-preview.php:117
-#: includes/Admin/views/reports-preview.php:184
+#: includes/Admin/views/boxes-preview.php:167
+#: includes/Admin/views/delivery-preview.php:117
+#: includes/Admin/views/health-preview.php:118
+#: includes/Admin/views/reports-preview.php:185
 msgid "Preview with sample data."
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:167
+#: includes/Admin/views/boxes-preview.php:168
 msgid "Subscription Boxes is on its way. Every box, product and date below is an example, so you can see how the screen will work before it ships."
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:181
+#: includes/Admin/views/boxes-preview.php:182
 msgid "Upcoming boxes"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:182
+#: includes/Admin/views/boxes-preview.php:183
 msgid "Box subscriptions renewing within the next 14 days, soonest first."
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:189
+#: includes/Admin/views/boxes-preview.php:190
 msgid "Box"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:190
+#: includes/Admin/views/boxes-preview.php:191
 msgid "Contents"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:192
+#: includes/Admin/views/boxes-preview.php:193
 msgid "Renewal date"
 msgstr ""
 
 #. translators: %d: number of further items in the box.
-#: includes/Admin/views/boxes-preview.php:234
+#: includes/Admin/views/boxes-preview.php:235
 #, php-format
 msgid "+%d more item"
 msgid_plural "+%d more items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/views/boxes-preview.php:254
+#: includes/Admin/views/boxes-preview.php:255
 msgid "Pick list"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:255
+#: includes/Admin/views/boxes-preview.php:256
 msgid "Everything the boxes above add up to, against what is on the shelf."
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:262
+#: includes/Admin/views/boxes-preview.php:263
 msgid "Units to pack"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:263
+#: includes/Admin/views/boxes-preview.php:264
 msgid "In stock"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:264
+#: includes/Admin/views/boxes-preview.php:265
 msgid "Short by"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:274
+#: includes/Admin/views/boxes-preview.php:275
 msgid "Reorder before packing day"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:297
+#: includes/Admin/views/boxes-preview.php:298
 msgid "Edition planner"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:298
+#: includes/Admin/views/boxes-preview.php:299
 msgid "Three cycles of the Curated Box, planned ahead. A draft edition applies from the renewal date it names, so next month can be built while this month ships."
 msgstr ""
 
 #. translators: %s: renewal date the edition first applies to, e.g. "2026-10-15".
-#: includes/Admin/views/boxes-preview.php:319
+#: includes/Admin/views/boxes-preview.php:320
 #, php-format
 msgid "Applies from renewals on %s"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:329
+#: includes/Admin/views/boxes-preview.php:330
 msgid "Your next box, as the customer sees it"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:330
+#: includes/Admin/views/boxes-preview.php:331
 msgid "The same box on the customer's account page, while the contents can still be changed."
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:334
+#: includes/Admin/views/boxes-preview.php:335
 msgid "Your next box"
 msgstr ""
 
 #. translators: %s: day the box contents stop being editable, e.g. "Monday 12 October".
-#: includes/Admin/views/boxes-preview.php:349
+#: includes/Admin/views/boxes-preview.php:350
 #, php-format
 msgid "Changes lock on %s"
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:360
+#: includes/Admin/views/boxes-preview.php:361
 msgid "Subscription Boxes come with WPSubscription Pro."
 msgstr ""
 
-#: includes/Admin/views/boxes-preview.php:362
+#: includes/Admin/views/boxes-preview.php:363
 msgid "Build-a-box and curated box products, a lock window before each renewal, the pick list your warehouse packs from, and editions planned months ahead — all of it arrives with Pro."
 msgstr ""
 
@@ -2771,7 +2877,7 @@ msgid "View All Documentation"
 msgstr ""
 
 #: includes/Admin/views/cancellation-flow.php:49
-#: includes/Admin/views/support.php:212
+#: includes/Admin/views/support.php:213
 msgid "Get Support"
 msgstr ""
 
@@ -2780,8 +2886,8 @@ msgid "No reasons of your own yet - customers are offered the default reasons un
 msgstr ""
 
 #: includes/Admin/views/cancellation-flow.php:91
-#: includes/Admin/views/integrations.php:140
-#: includes/Admin/views/integrations.php:405
+#: includes/Admin/views/integrations.php:141
+#: includes/Admin/views/integrations.php:406
 #: includes/Illuminate/Cancellation.php:729
 msgid "Other"
 msgstr ""
@@ -2806,687 +2912,688 @@ msgstr ""
 msgid "The dashboard needs JavaScript. Use the menu on the left to reach your subscriptions."
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:74
-#: includes/Admin/views/delivery-preview.php:148
+#: includes/Admin/views/delivery-preview.php:75
+#: includes/Admin/views/delivery-preview.php:149
 msgid "Waiting"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:78
-#: includes/Admin/views/delivery-preview.php:152
+#: includes/Admin/views/delivery-preview.php:79
+#: includes/Admin/views/delivery-preview.php:153
 msgid "In Process"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:82
-#: includes/Admin/views/delivery-preview.php:156
+#: includes/Admin/views/delivery-preview.php:83
+#: includes/Admin/views/delivery-preview.php:157
 msgid "Shipped"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:86
-#: includes/Admin/views/delivery-preview.php:160
-#: includes/Admin/views/reports-preview.php:364
-#: includes/Admin/views/reports-preview.php:594
-#: includes/Admin/views/subscription-list.php:79
-#: includes/Illuminate/Helper.php:79
+#: includes/Admin/views/delivery-preview.php:87
+#: includes/Admin/views/delivery-preview.php:161
+#: includes/Admin/views/reports-preview.php:365
+#: includes/Admin/views/reports-preview.php:595
+#: includes/Admin/views/subscription-list.php:80
+#: includes/Illuminate/Helper.php:80
 msgid "Cancelled"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:93
-#: includes/Admin/views/delivery-preview.php:169
-#: includes/Admin/views/subscription-details.php:296
-#: includes/Admin/views/subscription-details.php:303
-#: includes/Admin/views/subscription-list.php:109
+#: includes/Admin/views/delivery-preview.php:94
+#: includes/Admin/views/delivery-preview.php:170
+#: includes/Admin/views/subscription-details.php:302
+#: includes/Admin/views/subscription-details.php:309
+#: includes/Admin/views/subscription-list.php:110
 msgid "All Dates"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:117
-#: includes/Admin/views/health-preview.php:118
-#: includes/Admin/views/reports-preview.php:185
+#: includes/Admin/views/delivery-preview.php:118
+#: includes/Admin/views/health-preview.php:119
+#: includes/Admin/views/reports-preview.php:186
 msgid "This page shows example data to illustrate the feature."
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:119
+#: includes/Admin/views/delivery-preview.php:120
 msgid "to manage real delivery schedules."
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:139
-#: includes/Admin/views/delivery-preview.php:144
+#: includes/Admin/views/delivery-preview.php:140
+#: includes/Admin/views/delivery-preview.php:145
 msgid "All Statuses"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:178
+#: includes/Admin/views/delivery-preview.php:179
 msgid "Search by subscription ID..."
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:181
-#: includes/Admin/views/health-preview.php:207
-#: includes/Admin/views/subscription-list.php:148
+#: includes/Admin/views/delivery-preview.php:182
+#: includes/Admin/views/health-preview.php:208
+#: includes/Admin/views/subscription-list.php:149
 msgid "Filter"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:193
-#: includes/Admin/views/health-preview.php:219
+#: includes/Admin/views/delivery-preview.php:194
+#: includes/Admin/views/health-preview.php:220
 msgid "10 per page"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:197
-#: includes/Admin/views/health-preview.php:223
+#: includes/Admin/views/delivery-preview.php:198
+#: includes/Admin/views/health-preview.php:224
 msgid "20 per page"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:201
-#: includes/Admin/views/health-preview.php:227
+#: includes/Admin/views/delivery-preview.php:202
+#: includes/Admin/views/health-preview.php:228
 msgid "50 per page"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:205
-#: includes/Admin/views/health-preview.php:231
+#: includes/Admin/views/delivery-preview.php:206
+#: includes/Admin/views/health-preview.php:232
 msgid "100 per page"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:213
+#: includes/Admin/views/delivery-preview.php:214
 msgid "Print Addresses"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:227
+#: includes/Admin/views/delivery-preview.php:228
 msgid "Shipping On"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:228
+#: includes/Admin/views/delivery-preview.php:229
 msgid "Shipped On"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:229
+#: includes/Admin/views/delivery-preview.php:230
 msgid "Delivery Info"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:288
+#: includes/Admin/views/delivery-preview.php:289
 msgid "Unlock Delivery Schedules"
 msgstr ""
 
-#: includes/Admin/views/delivery-preview.php:289
+#: includes/Admin/views/delivery-preview.php:290
 msgid "Delivery Schedules requires WPSubscription Pro. Unlock advanced features, priority support, and more with WPSubscription Pro."
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:90
+#: includes/Admin/views/health-preview.php:91
 msgid "Payment failed"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:91
+#: includes/Admin/views/health-preview.php:92
 msgid "The last payment attempt was declined."
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:95
+#: includes/Admin/views/health-preview.php:96
 msgid "Overdue renewal"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:96
+#: includes/Admin/views/health-preview.php:97
 msgid "The renewal date passed with no order created."
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:100
+#: includes/Admin/views/health-preview.php:101
 msgid "Retry needed"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:101
+#: includes/Admin/views/health-preview.php:102
 msgid "A payment failed and still needs a retry."
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:105
+#: includes/Admin/views/health-preview.php:106
 msgid "Stalled renewal"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:106
+#: includes/Admin/views/health-preview.php:107
 msgid "A renewal order has stayed pending too long."
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:120
+#: includes/Admin/views/health-preview.php:121
 msgid "to monitor and recover real subscriptions."
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:132
+#: includes/Admin/views/health-preview.php:133
 msgid "Monitor and recover subscriptions that need attention."
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:133
-#: includes/Admin/views/reports-preview.php:199
+#: includes/Admin/views/health-preview.php:134
+#: includes/Admin/views/reports-preview.php:200
 msgid "Refresh"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:148
+#: includes/Admin/views/health-preview.php:149
 msgid "are at risk zone"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:157
-#: includes/Admin/views/reports-preview.php:249
+#: includes/Admin/views/health-preview.php:158
+#: includes/Admin/views/reports-preview.php:250
 msgid "Revenue at Risk"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:158
+#: includes/Admin/views/health-preview.php:159
 msgid "Across active issues"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:170
-#: includes/Admin/views/health-preview.php:175
+#: includes/Admin/views/health-preview.php:171
+#: includes/Admin/views/health-preview.php:176
 msgid "All issues"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:179
+#: includes/Admin/views/health-preview.php:180
 msgid "Overdue Renewal"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:183
+#: includes/Admin/views/health-preview.php:184
 msgid "Failed Payment"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:187
+#: includes/Admin/views/health-preview.php:188
 msgid "Retry Needed"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:191
+#: includes/Admin/views/health-preview.php:192
 msgid "Stalled Renewal"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:195
+#: includes/Admin/views/health-preview.php:196
 msgid "Skipped"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:204
+#: includes/Admin/views/health-preview.php:205
 msgid "Search ID, product, customer..."
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:240
-#: includes/Admin/views/plans/list.php:67
+#: includes/Admin/views/health-preview.php:241
+#: includes/Admin/views/plans/list.php:68
 msgid "Bulk actions"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:245
+#: includes/Admin/views/health-preview.php:246
 msgid "Create Renewal"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:249
+#: includes/Admin/views/health-preview.php:250
 msgid "Retry Payment"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:253
+#: includes/Admin/views/health-preview.php:254
 msgid "Send Email"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:258
+#: includes/Admin/views/health-preview.php:259
 msgid "Skip"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:267
+#: includes/Admin/views/health-preview.php:268
 msgid "Export CSV"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:280
-#: includes/Admin/views/subscription-list.php:234
-#: templates/emails/renew-reminder-html.php:52
-#: templates/emails/status-changed-admin-html.php:47
-#: templates/emails/subscription-cancelled-html.php:45
-#: templates/emails/subscription-expired-html.php:45
-#: templates/emails/subscription-stock-paused-html.php:46
+#: includes/Admin/views/health-preview.php:281
+#: includes/Admin/views/subscription-list.php:235
+#: templates/emails/renew-reminder-html.php:53
+#: templates/emails/status-changed-admin-html.php:50
+#: templates/emails/subscription-cancelled-html.php:46
+#: templates/emails/subscription-expired-html.php:46
+#: templates/emails/subscription-stock-paused-html.php:47
 msgid "Amount"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:281
+#: includes/Admin/views/health-preview.php:282
 msgid "Renew Date"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:282
-#: includes/functions.php:724
-#: includes/Illuminate/Helper.php:465
+#: includes/Admin/views/health-preview.php:283
+#: includes/functions.php:902
+#: includes/Illuminate/Helper.php:506
 msgid "Renewal Order"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:283
+#: includes/Admin/views/health-preview.php:284
 msgid "Issue"
 msgstr ""
 
 #. translators: %d: days overdue
-#: includes/Admin/views/health-preview.php:332
+#: includes/Admin/views/health-preview.php:333
 #, php-format
 msgid "%d days overdue"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:340
+#: includes/Admin/views/health-preview.php:341
 msgid "Not created"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:361
+#: includes/Admin/views/health-preview.php:362
 msgid "Unlock Subscription Health"
 msgstr ""
 
-#: includes/Admin/views/health-preview.php:362
+#: includes/Admin/views/health-preview.php:363
 msgid "Subscription Health requires WPSubscription Pro. Unlock advanced features, priority support, and more with WPSubscription Pro."
 msgstr ""
 
-#: includes/Admin/views/integrations.php:32
+#: includes/Admin/views/integrations.php:33
 msgid "LMS"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:33
+#: includes/Admin/views/integrations.php:34
 msgid "Learning Management System"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:38
+#: includes/Admin/views/integrations.php:39
 msgid "CRM"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:39
+#: includes/Admin/views/integrations.php:40
 msgid "Customer Relationship Management"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:44
 #: includes/Admin/views/integrations.php:45
+#: includes/Admin/views/integrations.php:46
 msgid "Automation"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:50
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:241
+#: includes/Admin/views/integrations.php:51
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:242
 msgid "Email"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:51
+#: includes/Admin/views/integrations.php:52
 msgid "Email Marketing"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:56
+#: includes/Admin/views/integrations.php:57
 msgid "License"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:57
+#: includes/Admin/views/integrations.php:58
 msgid "License Management"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:136
-#: includes/Admin/views/integrations.php:278
-#: includes/Admin/views/support.php:176
+#: includes/Admin/views/integrations.php:137
+#: includes/Admin/views/integrations.php:279
+#: includes/Admin/views/support.php:177
 msgid "Payment Gateways"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:143
-#: includes/Admin/views/integrations.php:293
-#: includes/Admin/views/integrations.php:425
-#: includes/Admin/views/reports-preview.php:360
-#: includes/Admin/views/reports-preview.php:594
-#: includes/Admin/views/subscription-details.php:59
-#: includes/Admin/views/subscription-list.php:63
-#: includes/Admin/views/subscription-list.php:323
-#: includes/Illuminate/Helper.php:74
-#: templates/myaccount/subscriptions.php:94
+#: includes/Admin/views/integrations.php:144
+#: includes/Admin/views/integrations.php:294
+#: includes/Admin/views/integrations.php:426
+#: includes/Admin/views/reports-preview.php:361
+#: includes/Admin/views/reports-preview.php:595
+#: includes/Admin/views/subscription-details.php:60
+#: includes/Admin/views/subscription-list.php:64
+#: includes/Admin/views/subscription-list.php:324
+#: includes/Illuminate/Helper.php:75
+#: templates/myaccount/subscriptions.php:95
 msgid "Active"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:144
-#: includes/Admin/views/integrations.php:296
-#: includes/Admin/views/integrations.php:428
+#: includes/Admin/views/integrations.php:145
+#: includes/Admin/views/integrations.php:297
+#: includes/Admin/views/integrations.php:429
 msgid "Inactive"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:145
+#: includes/Admin/views/integrations.php:146
 msgid "Not installed"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:151
-#: includes/Admin/views/integrations.php:349
+#: includes/Admin/views/integrations.php:152
+#: includes/Admin/views/integrations.php:350
 msgid "Beta"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:161
+#: includes/Admin/views/integrations.php:162
 msgid "Connect your subscriptions with payment gateways and third-party plugins."
 msgstr ""
 
-#: includes/Admin/views/integrations.php:195
+#: includes/Admin/views/integrations.php:196
 msgid "Category"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:207
+#: includes/Admin/views/integrations.php:208
 msgid "Tags"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:232
+#: includes/Admin/views/integrations.php:233
 msgid "All"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:257
+#: includes/Admin/views/integrations.php:258
 msgid "Reset"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:264
+#: includes/Admin/views/integrations.php:265
 msgid "No integrations match these filters."
 msgstr ""
 
-#: includes/Admin/views/integrations.php:268
+#: includes/Admin/views/integrations.php:269
 msgid "Plugin installed and activated successfully."
 msgstr ""
 
-#: includes/Admin/views/integrations.php:272
+#: includes/Admin/views/integrations.php:273
 msgid "Plugin activated successfully."
 msgstr ""
 
-#: includes/Admin/views/integrations.php:299
-#: includes/Admin/views/integrations.php:431
+#: includes/Admin/views/integrations.php:300
+#: includes/Admin/views/integrations.php:432
 msgid "Not Installed"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:354
+#: includes/Admin/views/integrations.php:355
 msgid "Automatic recurring"
 msgstr ""
 
-#: includes/Admin/views/integrations.php:357
+#: includes/Admin/views/integrations.php:358
 msgid "Manual renewals only"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:36
-#: includes/Admin/views/onboarding-wizard.php:498
-#: includes/Admin/views/related-subscriptions.php:25
-#: includes/Admin/views/subscription-details.php:135
-#: includes/Illuminate/Order.php:191
-#: templates/myaccount/single.php:206
+#: includes/Admin/views/onboarding-wizard.php:37
+#: includes/Admin/views/onboarding-wizard.php:499
+#: includes/Admin/views/related-subscriptions.php:26
+#: includes/functions.php:668
+#: includes/Illuminate/Order.php:194
+#: templates/myaccount/single.php:209
 #: assets/js/admin/onboarding-wizard.js:296
 msgid "Recurring"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:37
+#: includes/Admin/views/onboarding-wizard.php:38
 msgid "Charge on a repeating schedule."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:38
-#: includes/Admin/views/onboarding-wizard.php:201
-#: includes/Admin/views/onboarding-wizard.php:497
+#: includes/Admin/views/onboarding-wizard.php:39
+#: includes/Admin/views/onboarding-wizard.php:202
+#: includes/Admin/views/onboarding-wizard.php:498
 msgid "Recurring Subscription"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:45
+#: includes/Admin/views/onboarding-wizard.php:46
 msgid "Recurring with a discount."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:52
-#: includes/Admin/views/plans/modal-create.php:32
+#: includes/Admin/views/onboarding-wizard.php:53
+#: includes/Admin/views/plans/modal-create.php:33
 msgid "Installments"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:53
+#: includes/Admin/views/onboarding-wizard.php:54
 msgid "Split a price into payments."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:54
+#: includes/Admin/views/onboarding-wizard.php:55
 msgid "Installment Plan"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:63
-#: includes/Admin/views/plans/modal-term.php:21
+#: includes/Admin/views/onboarding-wizard.php:64
+#: includes/Admin/views/plans/modal-term.php:22
 msgid "Day(s)"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:67
-#: includes/Admin/views/plans/modal-term.php:25
+#: includes/Admin/views/onboarding-wizard.php:68
+#: includes/Admin/views/plans/modal-term.php:26
 msgid "Week(s)"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:71
-#: includes/Admin/views/plans/modal-term.php:29
+#: includes/Admin/views/onboarding-wizard.php:72
+#: includes/Admin/views/plans/modal-term.php:30
 msgid "Month(s)"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:75
-#: includes/Admin/views/plans/modal-term.php:33
+#: includes/Admin/views/onboarding-wizard.php:76
+#: includes/Admin/views/plans/modal-term.php:34
 msgid "Year(s)"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:118
-#: includes/Admin/views/plans/detail.php:82
-#: includes/Admin/views/plans/list.php:88
+#: includes/Admin/views/onboarding-wizard.php:119
+#: includes/Admin/views/plans/detail.php:83
+#: includes/Admin/views/plans/list.php:89
 #: includes/Admin/views/plans/modal-bulk-price.php:145
 msgid "Durations"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:128
-#: includes/Admin/views/onboarding-wizard.php:579
+#: includes/Admin/views/onboarding-wizard.php:129
+#: includes/Admin/views/onboarding-wizard.php:580
 msgid "Finish"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:148
+#: includes/Admin/views/onboarding-wizard.php:149
 msgid "Thank you for installing WPSubscription!"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:149
+#: includes/Admin/views/onboarding-wizard.php:150
 msgid "Let's set up your first subscription plan. A plan decides how customers are billed and connects to a product they can subscribe to."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:151
+#: includes/Admin/views/onboarding-wizard.php:152
 msgid "Create a plan and choose how customers are billed"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:152
+#: includes/Admin/views/onboarding-wizard.php:153
 msgid "Add one or more billing durations"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:153
+#: includes/Admin/views/onboarding-wizard.php:154
 msgid "Connect it to a product"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:157
+#: includes/Admin/views/onboarding-wizard.php:158
 msgid "Let's go"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:160
+#: includes/Admin/views/onboarding-wizard.php:161
 msgid "Skip setup"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:170
+#: includes/Admin/views/onboarding-wizard.php:171
 msgid "Choose how customers are billed, then name your plan."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:173
+#: includes/Admin/views/onboarding-wizard.php:174
 msgid "1. Plan type"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:199
+#: includes/Admin/views/onboarding-wizard.php:200
 msgid "2. Plan name"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:201
+#: includes/Admin/views/onboarding-wizard.php:202
 msgid "e.g. Monthly Box"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:211
+#: includes/Admin/views/onboarding-wizard.php:212
 msgid "How often a customer is charged. Add one or more to offer a choice."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:217
+#: includes/Admin/views/onboarding-wizard.php:218
 msgid "Add another duration"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:225
+#: includes/Admin/views/onboarding-wizard.php:226
 msgid "Remove duration"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:230
-#: includes/Admin/views/plans/modal-term.php:116
+#: includes/Admin/views/onboarding-wizard.php:231
+#: includes/Admin/views/plans/modal-term.php:117
 msgid "Billing every"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:233
-#: includes/Admin/views/plans/modal-term.php:118
+#: includes/Admin/views/onboarding-wizard.php:234
+#: includes/Admin/views/plans/modal-term.php:119
 msgid "Upgrade to Pro to bill every few periods."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:248
-#: includes/Admin/views/plans/modal-create.php:53
+#: includes/Admin/views/onboarding-wizard.php:249
+#: includes/Admin/views/plans/modal-create.php:54
 msgid "Name"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:249
+#: includes/Admin/views/onboarding-wizard.php:250
 msgid "e.g. Every Month"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:260
+#: includes/Admin/views/onboarding-wizard.php:261
 msgid "Connect the plan to a product"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:261
+#: includes/Admin/views/onboarding-wizard.php:262
 msgid "Connect this plan to a product to make it subscribable."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:265
+#: includes/Admin/views/onboarding-wizard.php:266
 msgid "1. Select a product"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:269
+#: includes/Admin/views/onboarding-wizard.php:270
 msgid "Use an existing product"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:273
+#: includes/Admin/views/onboarding-wizard.php:274
 msgid "Create a new product"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:278
+#: includes/Admin/views/onboarding-wizard.php:279
 msgid "Pick a product to attach this plan to."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:285
+#: includes/Admin/views/onboarding-wizard.php:286
 msgid "Search products by name or SKU..."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:301
+#: includes/Admin/views/onboarding-wizard.php:302
 msgid "product"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:337
+#: includes/Admin/views/onboarding-wizard.php:338
 msgid "Added to another plan"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:347
+#: includes/Admin/views/onboarding-wizard.php:348
 msgid "No products found."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:359
+#: includes/Admin/views/onboarding-wizard.php:360
 msgid "Clear selection"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:366
+#: includes/Admin/views/onboarding-wizard.php:367
 msgid "1. Create a product"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:367
+#: includes/Admin/views/onboarding-wizard.php:368
 msgid "You don't have any products yet. Create one to connect this plan."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:370
+#: includes/Admin/views/onboarding-wizard.php:371
 msgid "Product name"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:371
+#: includes/Admin/views/onboarding-wizard.php:372
 msgid "e.g. Monthly Subscription Box"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:372
+#: includes/Admin/views/onboarding-wizard.php:373
 msgid "Shown on your store and in emails."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:381
+#: includes/Admin/views/onboarding-wizard.php:382
 msgid "2. Set pricing"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:382
+#: includes/Admin/views/onboarding-wizard.php:383
 msgid "Set a price for each duration. Turn off any you don't want."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:413
+#: includes/Admin/views/onboarding-wizard.php:414
 msgid "Setting things up…"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:414
+#: includes/Admin/views/onboarding-wizard.php:415
 msgid "Creating your plan, durations and product. This takes a moment."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:416
+#: includes/Admin/views/onboarding-wizard.php:417
 msgid "Create the plan"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:418
+#: includes/Admin/views/onboarding-wizard.php:419
 msgid "Connect the product"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:427
+#: includes/Admin/views/onboarding-wizard.php:428
 msgid "Something didn't go through."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:429
+#: includes/Admin/views/onboarding-wizard.php:430
 msgid "Try again"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:440
+#: includes/Admin/views/onboarding-wizard.php:441
 msgid "Your plan is live."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:441
+#: includes/Admin/views/onboarding-wizard.php:442
 msgid "Your product is now subscribable. When a customer buys it, a subscription is created automatically."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:443
+#: includes/Admin/views/onboarding-wizard.php:444
 msgid "WHAT NOW?"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:451
+#: includes/Admin/views/onboarding-wizard.php:452
 msgid "Create another plan"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:452
+#: includes/Admin/views/onboarding-wizard.php:453
 msgid "Set up another subscription plan now."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:459
+#: includes/Admin/views/onboarding-wizard.php:460
 msgid "Need help? Check the"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:460
+#: includes/Admin/views/onboarding-wizard.php:461
 msgid "setup guide"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:461
+#: includes/Admin/views/onboarding-wizard.php:462
 msgid "or"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:462
+#: includes/Admin/views/onboarding-wizard.php:463
 msgid "contact support"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:473
+#: includes/Admin/views/onboarding-wizard.php:474
 msgid "Live preview"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:506
-#: includes/Admin/views/onboarding-wizard.php:513
-#: includes/Admin/views/onboarding-wizard.php:520
-#: includes/Admin/views/onboarding-wizard.php:535
+#: includes/Admin/views/onboarding-wizard.php:507
+#: includes/Admin/views/onboarding-wizard.php:514
+#: includes/Admin/views/onboarding-wizard.php:521
+#: includes/Admin/views/onboarding-wizard.php:536
 #: assets/js/admin/onboarding-wizard.js:314
 #: assets/js/admin/onboarding-wizard.js:956
 msgid "Add more"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:528
+#: includes/Admin/views/onboarding-wizard.php:529
+#: templates/myaccount/single.php:392
 #: assets/js/admin/onboarding-wizard.js:280
 msgid "Price"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:539
+#: includes/Admin/views/onboarding-wizard.php:540
 msgid "A plan holds billing durations and connects to a product."
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:572
+#: includes/Admin/views/onboarding-wizard.php:573
 msgid "Go to Plans"
 msgstr ""
 
-#: includes/Admin/views/onboarding-wizard.php:575
+#: includes/Admin/views/onboarding-wizard.php:576
 msgid "Go to products"
 msgstr ""
 
 #. translators: %d: number of durations.
-#: includes/Admin/views/plans/detail.php:33
-#: includes/Admin/views/plans/list.php:131
+#: includes/Admin/views/plans/detail.php:34
+#: includes/Admin/views/plans/list.php:132
 #, php-format
 msgid "%d duration"
 msgid_plural "%d durations"
@@ -3494,98 +3601,98 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of connected products.
-#: includes/Admin/views/plans/detail.php:35
-#: includes/Admin/views/plans/list.php:139
+#: includes/Admin/views/plans/detail.php:36
+#: includes/Admin/views/plans/list.php:140
 #, php-format
 msgid "%d product"
 msgid_plural "%d products"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/views/plans/detail.php:48
+#: includes/Admin/views/plans/detail.php:49
 msgid "Rename plan"
 msgstr ""
 
-#: includes/Admin/views/plans/detail.php:53
+#: includes/Admin/views/plans/detail.php:54
 msgid "Plan name"
 msgstr ""
 
-#: includes/Admin/views/plans/detail.php:73
+#: includes/Admin/views/plans/detail.php:74
 #: includes/Admin/views/plans/modal-add-product.php:21
 msgid "Manage Products"
 msgstr ""
 
-#: includes/Admin/views/plans/detail.php:85
-#: includes/Admin/views/plans/list.php:89
+#: includes/Admin/views/plans/detail.php:86
+#: includes/Admin/views/plans/list.php:90
 #: includes/Admin/views/plans/modal-bulk-price.php:174
-#: includes/Admin/views/reports-preview.php:372
+#: includes/Admin/views/reports-preview.php:373
 msgid "Products"
 msgstr ""
 
-#: includes/Admin/views/plans/detail.php:88
+#: includes/Admin/views/plans/detail.php:89
 msgid "On the product page"
 msgstr ""
 
-#: includes/Admin/views/plans/list.php:23
-#: includes/Admin/views/plans/list.php:37
+#: includes/Admin/views/plans/list.php:24
+#: includes/Admin/views/plans/list.php:38
 msgid "Set up a plan and connect it to your products. Manage billing from one place."
 msgstr ""
 
-#: includes/Admin/views/plans/list.php:26
-#: includes/Admin/views/plans/modal-create.php:44
-#: includes/Admin/views/plans/modal-create.php:100
+#: includes/Admin/views/plans/list.php:27
+#: includes/Admin/views/plans/modal-create.php:45
+#: includes/Admin/views/plans/modal-create.php:104
 msgid "Create Plan"
 msgstr ""
 
-#: includes/Admin/views/plans/list.php:39
+#: includes/Admin/views/plans/list.php:40
 msgid "Create your first plan"
 msgstr ""
 
-#: includes/Admin/views/plans/list.php:52
+#: includes/Admin/views/plans/list.php:53
 msgid "Search plans..."
 msgstr ""
 
-#: includes/Admin/views/plans/list.php:71
-#: includes/Admin/views/plans/tab-selling-plans.php:73
+#: includes/Admin/views/plans/list.php:72
+#: includes/Admin/views/plans/tab-selling-plans.php:74
 msgid "Delete"
 msgstr ""
 
-#: includes/Admin/views/plans/list.php:85
+#: includes/Admin/views/plans/list.php:86
 msgid "Select all plans"
 msgstr ""
 
-#: includes/Admin/views/plans/list.php:87
-#: includes/Admin/views/subscription-details.php:525
-#: templates/myaccount/single.php:422
+#: includes/Admin/views/plans/list.php:88
+#: includes/Admin/views/subscription-details.php:531
+#: templates/myaccount/single.php:425
 msgid "Type"
 msgstr ""
 
-#: includes/Admin/views/plans/list.php:90
+#: includes/Admin/views/plans/list.php:91
 msgid "Last Edited"
 msgstr ""
 
 #. translators: %s: plan name.
-#: includes/Admin/views/plans/list.php:109
+#: includes/Admin/views/plans/list.php:110
 #, php-format
 msgid "Select %s"
 msgstr ""
 
-#: includes/Admin/views/plans/list.php:132
-#: includes/Admin/views/plans/list.php:140
+#: includes/Admin/views/plans/list.php:133
+#: includes/Admin/views/plans/list.php:141
 msgid "None"
 msgstr ""
 
-#: includes/Admin/views/plans/list.php:146
+#: includes/Admin/views/plans/list.php:147
 msgid "Delete plan"
 msgstr ""
 
 #. translators: %s: plan name.
-#: includes/Admin/views/plans/list.php:146
+#: includes/Admin/views/plans/list.php:147
 #, php-format
 msgid "Delete %s"
 msgstr ""
 
-#: includes/Admin/views/plans/list.php:156
+#: includes/Admin/views/plans/list.php:157
 msgid "No plans match your search."
 msgstr ""
 
@@ -3610,7 +3717,7 @@ msgid "Save products"
 msgstr ""
 
 #: includes/Admin/views/plans/modal-bulk-price.php:106
-#: includes/Admin/views/plans/tab-products.php:269
+#: includes/Admin/views/plans/tab-products.php:270
 msgid "Quick price update"
 msgstr ""
 
@@ -3631,8 +3738,8 @@ msgid "Sale price"
 msgstr ""
 
 #: includes/Admin/views/plans/modal-bulk-price.php:128
-#: includes/Admin/views/plans/modal-term.php:158
-#: includes/Admin/views/plans/modal-term.php:179
+#: includes/Admin/views/plans/modal-term.php:159
+#: includes/Admin/views/plans/modal-term.php:180
 msgid "optional"
 msgstr ""
 
@@ -3653,252 +3760,256 @@ msgstr ""
 msgid "Apply price"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-create.php:18
+#: includes/Admin/views/plans/modal-create.php:19
 msgid "Digital products"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-create.php:20
+#: includes/Admin/views/plans/modal-create.php:21
 msgid "Automatically charge recurring payments (best for virtual & downloadable products)."
 msgstr ""
 
-#: includes/Admin/views/plans/modal-create.php:25
+#: includes/Admin/views/plans/modal-create.php:26
 msgid "Physical products"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-create.php:27
+#: includes/Admin/views/plans/modal-create.php:28
 msgid "Charge and deliver physical products on a schedule."
 msgstr ""
 
-#: includes/Admin/views/plans/modal-create.php:34
+#: includes/Admin/views/plans/modal-create.php:35
 msgid "Split a price into a fixed number of payments."
 msgstr ""
 
-#: includes/Admin/views/plans/modal-create.php:46
+#: includes/Admin/views/plans/modal-create.php:47
 msgid "A plan bundles the billing terms you attach to products. Name it, pick a type, then add billing terms."
 msgstr ""
 
-#: includes/Admin/views/plans/modal-create.php:54
+#: includes/Admin/views/plans/modal-create.php:55
 msgid "e.g. Premium Membership"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-create.php:56
+#: includes/Admin/views/plans/modal-create.php:57
+msgid "Customers see this name on the product page, so write it in your store's language."
+msgstr ""
+
+#: includes/Admin/views/plans/modal-create.php:60
 msgid "Plan Type"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-create.php:94
+#: includes/Admin/views/plans/modal-create.php:98
 msgid "Recurring Delivery and Split Payment plans are available in Subscription Pro."
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:44
+#: includes/Admin/views/plans/modal-term.php:45
 msgid "After full duration"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:48
+#: includes/Admin/views/plans/modal-term.php:49
 msgid "Custom"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:107
+#: includes/Admin/views/plans/modal-term.php:108
 msgid "Duration Name"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:107
+#: includes/Admin/views/plans/modal-term.php:108
 msgid "Shown to customers when they pick this plan."
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:108
+#: includes/Admin/views/plans/modal-term.php:109
 msgid "e.g. Monthly"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:116
+#: includes/Admin/views/plans/modal-term.php:117
 msgid "How often the customer is charged, for example every 1 month."
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:118
+#: includes/Admin/views/plans/modal-term.php:119
 msgid "Frequency"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:143
+#: includes/Admin/views/plans/modal-term.php:144
 msgid "Total payments to collect (minimum 2)."
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:146
+#: includes/Admin/views/plans/modal-term.php:147
 msgid "times"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:146
+#: includes/Admin/views/plans/modal-term.php:147
 msgid "Number of payments"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:158
+#: includes/Admin/views/plans/modal-term.php:159
 msgid "Free trial"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:158
+#: includes/Admin/views/plans/modal-term.php:159
 msgid "Charge nothing until the trial ends."
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:160
+#: includes/Admin/views/plans/modal-term.php:161
 msgid "Trial length"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:179
+#: includes/Admin/views/plans/modal-term.php:180
 msgid "Signup fee"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:183
+#: includes/Admin/views/plans/modal-term.php:184
 msgid "One-time fee on the first payment."
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:195
+#: includes/Admin/views/plans/modal-term.php:196
 msgid "Delivery schedule"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:195
+#: includes/Admin/views/plans/modal-term.php:196
 msgid "How often the product ships. Leave empty to match the billing schedule."
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:197
+#: includes/Admin/views/plans/modal-term.php:198
 msgid "Same as billing"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:197
+#: includes/Admin/views/plans/modal-term.php:198
 msgid "Delivery frequency"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:216
+#: includes/Admin/views/plans/modal-term.php:217
 msgid "Synchronize schedule"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:216
+#: includes/Admin/views/plans/modal-term.php:217
 msgid "Deliver everyone on the same weekday."
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:223
+#: includes/Admin/views/plans/modal-term.php:224
 msgid "Delivery day"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:245
+#: includes/Admin/views/plans/modal-term.php:246
 msgid "Access ends"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:245
+#: includes/Admin/views/plans/modal-term.php:246
 msgid "When the customer loses access after the payments finish."
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:262
+#: includes/Admin/views/plans/modal-term.php:263
 msgid "Custom access duration"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:262
+#: includes/Admin/views/plans/modal-term.php:263
 msgid "How long access should continue after the last payment is completed."
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:264
+#: includes/Admin/views/plans/modal-term.php:265
 msgid "Access length"
 msgstr ""
 
-#: includes/Admin/views/plans/modal-term.php:286
+#: includes/Admin/views/plans/modal-term.php:287
 msgid "Save Duration"
 msgstr ""
 
-#: includes/Admin/views/plans/tab-products.php:27
+#: includes/Admin/views/plans/tab-products.php:28
 msgid "No products connected"
 msgstr ""
 
-#: includes/Admin/views/plans/tab-products.php:29
+#: includes/Admin/views/plans/tab-products.php:30
 msgid "Add at least one duration on the Durations tab before attaching products."
 msgstr ""
 
-#: includes/Admin/views/plans/tab-products.php:31
+#: includes/Admin/views/plans/tab-products.php:32
 msgid "Add products to this plan and set their prices here, or connect a product from its own Subscription tab."
 msgstr ""
 
-#: includes/Admin/views/plans/tab-products.php:34
+#: includes/Admin/views/plans/tab-products.php:35
 msgid "Add Products"
 msgstr ""
 
-#: includes/Admin/views/plans/tab-products.php:87
-#: includes/Admin/views/plans/tab-products.php:144
+#: includes/Admin/views/plans/tab-products.php:88
+#: includes/Admin/views/plans/tab-products.php:145
 msgid "Disabled"
 msgstr ""
 
-#: includes/Admin/views/plans/tab-products.php:89
-#: includes/Admin/views/plans/tab-products.php:142
+#: includes/Admin/views/plans/tab-products.php:90
+#: includes/Admin/views/plans/tab-products.php:143
 msgid "Enabled"
 msgstr ""
 
-#: includes/Admin/views/plans/tab-products.php:192
+#: includes/Admin/views/plans/tab-products.php:193
 msgid "This is the product’s regular WooCommerce price, charged when a customer buys it once instead of subscribing."
 msgstr ""
 
-#: includes/Admin/views/plans/tab-products.php:233
+#: includes/Admin/views/plans/tab-products.php:234
 msgid "User cancellation"
 msgstr ""
 
-#: includes/Admin/views/plans/tab-products.php:234
+#: includes/Admin/views/plans/tab-products.php:235
 msgid "Allow subscribers to cancel their subscription manually from their account dashboard. Applies to subscriptions bought after the change."
 msgstr ""
 
-#: includes/Admin/views/plans/tab-products.php:252
+#: includes/Admin/views/plans/tab-products.php:253
 msgid "Search products..."
 msgstr ""
 
-#: includes/Admin/views/plans/tab-products.php:280
-#: includes/Admin/views/plans/tab-selling-plans.php:31
+#: includes/Admin/views/plans/tab-products.php:281
+#: includes/Admin/views/plans/tab-selling-plans.php:32
 msgid "Drag to reorder"
 msgstr ""
 
 #. translators: %d: product ID.
-#: includes/Admin/views/plans/tab-products.php:298
+#: includes/Admin/views/plans/tab-products.php:299
 #, php-format
 msgid "ID: %d"
 msgstr ""
 
 #. translators: %d: number of variations.
-#: includes/Admin/views/plans/tab-products.php:302
+#: includes/Admin/views/plans/tab-products.php:303
 #, php-format
 msgid "%d variation"
 msgid_plural "%d variations"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/views/plans/tab-products.php:314
+#: includes/Admin/views/plans/tab-products.php:315
 msgid "Edit on WooCommerce"
 msgstr ""
 
-#: includes/Admin/views/plans/tab-products.php:320
+#: includes/Admin/views/plans/tab-products.php:321
 msgid "Preview product"
 msgstr ""
 
-#: includes/Admin/views/plans/tab-products.php:363
+#: includes/Admin/views/plans/tab-products.php:364
 msgid "Pricing"
 msgstr ""
 
-#: includes/Admin/views/plans/tab-products.php:379
+#: includes/Admin/views/plans/tab-products.php:380
 msgid "No products match your search."
 msgstr ""
 
-#: includes/Admin/views/plans/tab-selling-plans.php:20
+#: includes/Admin/views/plans/tab-selling-plans.php:21
 msgid "No durations yet"
 msgstr ""
 
-#: includes/Admin/views/plans/tab-selling-plans.php:21
+#: includes/Admin/views/plans/tab-selling-plans.php:22
 msgid "A duration sets how often the customer is charged, like every month or every year. Add at least one so this plan can be sold."
 msgstr ""
 
-#: includes/Admin/views/plans/tab-selling-plans.php:23
+#: includes/Admin/views/plans/tab-selling-plans.php:24
 msgid "Add your first duration"
 msgstr ""
 
-#: includes/Admin/views/plans/tab-selling-plans.php:47
+#: includes/Admin/views/plans/tab-selling-plans.php:48
 msgid "Plan ID"
 msgstr ""
 
-#: includes/Admin/views/plans/tab-selling-plans.php:66
+#: includes/Admin/views/plans/tab-selling-plans.php:67
 msgid "Toggle active status"
 msgstr ""
 
-#: includes/Admin/views/plans/tab-selling-plans.php:70
+#: includes/Admin/views/plans/tab-selling-plans.php:71
 msgid "Edit"
 msgstr ""
 
@@ -3976,328 +4087,328 @@ msgstr ""
 msgid "How shoppers pick how often, when this plan has more than one interval."
 msgstr ""
 
-#: includes/Admin/views/pro-upgrade-modal.php:19
+#: includes/Admin/views/pro-upgrade-modal.php:20
 msgid "Unlock this feature"
 msgstr ""
 
-#: includes/Admin/views/pro-upgrade-modal.php:20
+#: includes/Admin/views/pro-upgrade-modal.php:21
 msgid "This feature requires WPSubscription Pro. Unlock advanced features, priority support, and more with WPSubscription Pro."
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:23
+#: includes/Admin/views/product-classic-fields.php:24
 msgid "Subscription Settings"
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:30
+#: includes/Admin/views/product-classic-fields.php:31
 msgid "Users will pay"
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:33
+#: includes/Admin/views/product-classic-fields.php:34
 msgid "Set the length of each recurring subscription period to daily, weekly, monthly or annually."
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:39
+#: includes/Admin/views/product-classic-fields.php:40
 msgid "Free Trial Duration"
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:48
+#: includes/Admin/views/product-classic-fields.php:49
 msgid "Let users try the subscription for free before the first payment is collected."
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:54
+#: includes/Admin/views/product-classic-fields.php:55
 msgid "Button Text (Custom)"
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:57
+#: includes/Admin/views/product-classic-fields.php:58
 msgid "Customize the button label shown on the product or shop page. Default is \"Subscribe\""
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:65
+#: includes/Admin/views/product-classic-fields.php:66
 #: includes/Frontend/Cart.php:612
 msgid "Allow User Cancellation?"
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:68
+#: includes/Admin/views/product-classic-fields.php:69
 msgid "Yes"
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:69
+#: includes/Admin/views/product-classic-fields.php:70
 msgid "No"
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:79
+#: includes/Admin/views/product-classic-fields.php:80
 msgid "Limit subscription"
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:81
+#: includes/Admin/views/product-classic-fields.php:82
 msgid "Do not limit"
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:82
+#: includes/Admin/views/product-classic-fields.php:83
 msgid "allow only one active subscription"
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:83
+#: includes/Admin/views/product-classic-fields.php:84
 msgid "allow only one subscription of any status"
 msgstr ""
 
-#: includes/Admin/views/product-classic-fields.php:86
+#: includes/Admin/views/product-classic-fields.php:87
 msgid "Set optional limits for this product subscription."
 msgstr ""
 
-#: includes/Admin/views/related-subscriptions.php:23
+#: includes/Admin/views/related-subscriptions.php:24
 msgid "ID"
 msgstr ""
 
-#: includes/Admin/views/related-subscriptions.php:26
+#: includes/Admin/views/related-subscriptions.php:27
 msgid "Started on"
 msgstr ""
 
-#: includes/Admin/views/related-subscriptions.php:27
+#: includes/Admin/views/related-subscriptions.php:28
 msgid "Expiry date"
 msgstr ""
 
 #. translators: Number of days remaining in grace period.
-#: includes/Admin/views/related-subscriptions.php:81
+#: includes/Admin/views/related-subscriptions.php:82
 #: includes/Frontend/Order.php:92
-#: templates/myaccount/single.php:77
-#: templates/myaccount/subscriptions.php:99
+#: templates/myaccount/single.php:79
+#: templates/myaccount/subscriptions.php:100
 #, php-format
 msgid "%d days remaining!"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:147
+#: includes/Admin/views/reports-preview.php:148
 #: includes/Illuminate/Cancellation.php:656
 msgid "Too expensive"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:152
+#: includes/Admin/views/reports-preview.php:153
 msgid "Missing features I need"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:157
+#: includes/Admin/views/reports-preview.php:158
 msgid "Found a better alternative"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:162
+#: includes/Admin/views/reports-preview.php:163
 msgid "No longer needed"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:167
+#: includes/Admin/views/reports-preview.php:168
 msgid "Technical issues"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:187
+#: includes/Admin/views/reports-preview.php:188
 msgid "to unlock real subscription analytics."
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:197
+#: includes/Admin/views/reports-preview.php:198
 msgid "Subscription Reports"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:198
+#: includes/Admin/views/reports-preview.php:199
 msgid "Data-driven insights for your subscription business."
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:211
+#: includes/Admin/views/reports-preview.php:212
 msgid "Cancellation"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:227
-#: includes/Admin/views/reports-preview.php:536
+#: includes/Admin/views/reports-preview.php:228
+#: includes/Admin/views/reports-preview.php:537
 msgid "Active Subscriptions"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:228
+#: includes/Admin/views/reports-preview.php:229
 msgid "Recurring revenue base"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:238
+#: includes/Admin/views/reports-preview.php:239
 msgid "Monthly Recurring Revenue"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:239
+#: includes/Admin/views/reports-preview.php:240
 msgid "Predictable monthly income"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:250
+#: includes/Admin/views/reports-preview.php:251
 msgid "Needs attention"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:260
+#: includes/Admin/views/reports-preview.php:261
 msgid "Churn Rate"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:261
+#: includes/Admin/views/reports-preview.php:262
 msgid "Customer retention indicator"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:271
+#: includes/Admin/views/reports-preview.php:272
 msgid "Trial Conversion"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:272
+#: includes/Admin/views/reports-preview.php:273
 msgid "Trial to paid success"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:280
+#: includes/Admin/views/reports-preview.php:281
 msgid "Revenue & Subscription Trends"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:287
+#: includes/Admin/views/reports-preview.php:288
 msgid "Quick Insights"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:290
+#: includes/Admin/views/reports-preview.php:291
 msgid "Revenue Growth"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:291
+#: includes/Admin/views/reports-preview.php:292
 msgid "MRR is growing steadily — great foundation!"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:294
+#: includes/Admin/views/reports-preview.php:295
 msgid "Pro Tip"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:295
+#: includes/Admin/views/reports-preview.php:296
 msgid "Focus on top-performing products and optimise trial conversions."
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:307
+#: includes/Admin/views/reports-preview.php:308
 msgid "Revenue Performance"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:312
+#: includes/Admin/views/reports-preview.php:313
 msgid "Total Revenue"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:316
+#: includes/Admin/views/reports-preview.php:317
 msgid "Annual Recurring"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:320
+#: includes/Admin/views/reports-preview.php:321
 msgid "Net Revenue"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:324
+#: includes/Admin/views/reports-preview.php:325
 msgid "Avg. Value"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:331
+#: includes/Admin/views/reports-preview.php:332
 msgid "Trial Performance"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:336
+#: includes/Admin/views/reports-preview.php:337
 msgid "Total Trials"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:340
+#: includes/Admin/views/reports-preview.php:341
 msgid "Converted"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:344
+#: includes/Admin/views/reports-preview.php:345
 msgid "Active Trials"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:348
+#: includes/Admin/views/reports-preview.php:349
 msgid "Trial Revenue"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:355
+#: includes/Admin/views/reports-preview.php:356
 msgid "Subscription Breakdown"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:368
+#: includes/Admin/views/reports-preview.php:369
 msgid "Trials"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:384
+#: includes/Admin/views/reports-preview.php:385
 msgid "Top Performing Products"
 msgstr ""
 
 #. translators: %s: number of subscriptions
-#: includes/Admin/views/reports-preview.php:398
+#: includes/Admin/views/reports-preview.php:399
 #, php-format
 msgid "%s subscriptions"
 msgstr ""
 
 #. translators: %s: average revenue
-#: includes/Admin/views/reports-preview.php:411
+#: includes/Admin/views/reports-preview.php:412
 #, php-format
 msgid "%s avg"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:423
+#: includes/Admin/views/reports-preview.php:424
 msgid "Action Items"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:427
+#: includes/Admin/views/reports-preview.php:428
 msgid "Best Performers"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:434
+#: includes/Admin/views/reports-preview.php:435
 msgid "Recommended Next Steps"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:436
+#: includes/Admin/views/reports-preview.php:437
 msgid "Analyse customer feedback"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:437
+#: includes/Admin/views/reports-preview.php:438
 msgid "Optimise pricing strategy"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:438
+#: includes/Admin/views/reports-preview.php:439
 msgid "Expand product offerings"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:449
+#: includes/Admin/views/reports-preview.php:450
 msgid "Detailed Analytics"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:463
+#: includes/Admin/views/reports-preview.php:464
 msgid "Why customers cancelled, based on submitted feedback."
 msgstr ""
 
 #. translators: %s: number of subscriptions.
-#: includes/Admin/views/reports-preview.php:478
+#: includes/Admin/views/reports-preview.php:479
 #, php-format
 msgid "%s subs"
 msgstr ""
 
 #. translators: %s: total number of cancellations with feedback.
-#: includes/Admin/views/reports-preview.php:491
+#: includes/Admin/views/reports-preview.php:492
 #, php-format
 msgid "Total cancellations with feedback: %s"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:499
+#: includes/Admin/views/reports-preview.php:500
 msgid "Sample data. Pro reports the reasons your own customers gave."
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:525
+#: includes/Admin/views/reports-preview.php:526
 msgid "Revenue"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:579
+#: includes/Admin/views/reports-preview.php:580
 msgid "Subscription Performance"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:594
-#: includes/Admin/views/subscription-details.php:529
-#: templates/myaccount/single.php:317
-#: templates/myaccount/single.php:425
-#: templates/myaccount/subscriptions.php:29
-#: templates/myaccount/subscriptions.php:122
+#: includes/Admin/views/reports-preview.php:595
+#: includes/Admin/views/subscription-details.php:535
+#: templates/myaccount/single.php:320
+#: templates/myaccount/single.php:428
+#: templates/myaccount/subscriptions.php:30
+#: templates/myaccount/subscriptions.php:123
 msgid "Total"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:609
+#: includes/Admin/views/reports-preview.php:610
 msgid "Unlock Reports"
 msgstr ""
 
-#: includes/Admin/views/reports-preview.php:610
+#: includes/Admin/views/reports-preview.php:611
 msgid "Reports requires WPSubscription Pro. Unlock advanced features, priority support, and more with WPSubscription Pro."
 msgstr ""
 
@@ -4332,7 +4443,7 @@ msgid "All Settings"
 msgstr ""
 
 #. translators: %s: Subscription ID
-#: includes/Admin/views/subscription-details.php:72
+#: includes/Admin/views/subscription-details.php:73
 #: includes/Frontend/MyAccount.php:298
 #, php-format
 msgid "Subscription #%s"
@@ -4340,49 +4451,57 @@ msgstr ""
 
 #. translators: %d: days remaining
 #. translators: %d: number of days left in the grace period.
-#: includes/Admin/views/subscription-details.php:82
-#: includes/Admin/views/subscription-list.php:337
+#: includes/Admin/views/subscription-details.php:83
+#: includes/Admin/views/subscription-list.php:338
 #, php-format
 msgid "%d days remaining in grace period"
 msgstr ""
 
+#. translators: %s: date the subscription ends
+#. translators: %s: date the subscription ends.
+#: includes/Admin/views/subscription-details.php:99
+#: includes/functions.php:610
+#, php-format
+msgid "Ends on %s"
+msgstr ""
+
 #. translators: %s: next payment date
-#: includes/Admin/views/subscription-details.php:96
+#: includes/Admin/views/subscription-details.php:101
 #, php-format
 msgid "Next payment on %s"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:141
-#: includes/Admin/views/subscription-list.php:235
+#: includes/Admin/views/subscription-details.php:147
+#: includes/Admin/views/subscription-list.php:236
 msgid "Started"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:147
-#: templates/myaccount/subscriptions.php:28
-#: templates/myaccount/subscriptions.php:117
-#: templates/myaccount/subscriptions.php:119
+#: includes/Admin/views/subscription-details.php:153
+#: templates/myaccount/subscriptions.php:29
+#: templates/myaccount/subscriptions.php:118
+#: templates/myaccount/subscriptions.php:120
 msgid "Next Payment"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:247
+#: includes/Admin/views/subscription-details.php:253
 msgid "Billing & Shipping"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:258
+#: includes/Admin/views/subscription-details.php:264
 msgid "Additional Details"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:380
+#: includes/Admin/views/subscription-details.php:386
 msgid "Grace Period"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:385
+#: includes/Admin/views/subscription-details.php:391
 msgid "Remaining"
 msgstr ""
 
 #. translators: %d: days
 #. translators: %d: number of days.
-#: includes/Admin/views/subscription-details.php:386
+#: includes/Admin/views/subscription-details.php:392
 #: assets/js/admin/onboarding-wizard.js:354
 #, php-format,js-format
 msgid "%d day"
@@ -4390,464 +4509,460 @@ msgid_plural "%d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/views/subscription-details.php:390
+#: includes/Admin/views/subscription-details.php:396
 msgid "End Date"
 msgstr ""
 
 #. translators: %s: plan name
 #. translators: %s: plan name.
-#: includes/Admin/views/subscription-details.php:425
-#: templates/myaccount/single.php:337
+#: includes/Admin/views/subscription-details.php:431
+#: templates/myaccount/single.php:340
 #, php-format
 msgid "Plan: %s"
 msgstr ""
 
 #. translators: %s: quantity
-#: includes/Admin/views/subscription-details.php:432
+#: includes/Admin/views/subscription-details.php:438
 #, php-format
 msgid "Quantity: %s"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:475
+#: includes/Admin/views/subscription-details.php:481
 msgid "No payment method."
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:506
+#: includes/Admin/views/subscription-details.php:512
 msgid "No subscription details available."
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:514
-#: templates/myaccount/single.php:417
+#: includes/Admin/views/subscription-details.php:520
+#: templates/myaccount/single.php:420
 msgid "Related Orders"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:523
-#: templates/myaccount/single.php:421
+#: includes/Admin/views/subscription-details.php:529
+#: templates/myaccount/single.php:424
 msgid "#"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:524
-#: templates/myaccount/single.php:64
+#: includes/Admin/views/subscription-details.php:530
+#: templates/myaccount/single.php:66
 msgid "Order"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:526
-#: templates/myaccount/single.php:423
+#: includes/Admin/views/subscription-details.php:532
+#: templates/myaccount/single.php:426
 msgid "Date"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:528
-#: templates/myaccount/single.php:286
+#: includes/Admin/views/subscription-details.php:534
+#: templates/myaccount/single.php:289
 msgid "Payment"
 msgstr ""
 
 #. translators: %s: WooCommerce order number.
-#: includes/Admin/views/subscription-details.php:556
+#: includes/Admin/views/subscription-details.php:562
 #, php-format
 msgid "Order ID: #%s"
 msgstr ""
 
 #. translators: %1$s: first item number, %2$s: last item number, %3$s: total items
-#: includes/Admin/views/subscription-details.php:582
+#: includes/Admin/views/subscription-details.php:588
 #, php-format
 msgid "Showing %1$s–%2$s of %3$s related orders"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:588
-#: templates/myaccount/single.php:432
+#: includes/Admin/views/subscription-details.php:594
+#: templates/myaccount/single.php:435
 msgid "No related orders found."
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:596
+#: includes/Admin/views/subscription-details.php:602
 msgid "Subscription Activities"
 msgstr ""
 
 #. translators: %1$s: first item number, %2$s: last item number, %3$s: total items
-#: includes/Admin/views/subscription-details.php:627
+#: includes/Admin/views/subscription-details.php:633
 #, php-format
 msgid "Showing %1$s–%2$s of %3$s activities"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:637
+#: includes/Admin/views/subscription-details.php:643
 msgid "Track subscription activity history, automation, and more."
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:676
+#: includes/Admin/views/subscription-details.php:682
 msgid "Subscription Action"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:694
+#: includes/Admin/views/subscription-details.php:700
 msgid "Choose Action"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:702
+#: includes/Admin/views/subscription-details.php:708
 msgid "Process"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:706
+#: includes/Admin/views/subscription-details.php:712
 msgid "No actions available for this status."
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:713
+#: includes/Admin/views/subscription-details.php:719
 msgid "Next Payment Date"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:718
-#: templates/myaccount/single.php:126
+#: includes/Admin/views/subscription-details.php:724
+#: templates/myaccount/single.php:128
 msgid "Next payment date"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:720
-msgid "Later renewals follow from the new date."
-msgstr ""
-
-#: includes/Admin/views/subscription-details.php:722
+#: includes/Admin/views/subscription-details.php:728
 msgid "Update Date"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:733
+#: includes/Admin/views/subscription-details.php:739
 msgid "Customer Details"
 msgstr ""
 
-#: includes/Admin/views/subscription-details.php:751
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:2233
+#: includes/Admin/views/subscription-details.php:757
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:2242
 msgid "Order not found."
 msgstr ""
 
-#: includes/Admin/views/subscription-gsc.php:189
+#: includes/Admin/views/subscription-gsc.php:190
 msgid "Dismiss"
 msgstr ""
 
-#: includes/Admin/views/subscription-gsc.php:191
+#: includes/Admin/views/subscription-gsc.php:192
 msgid "Welcome to WPSubscription"
 msgstr ""
 
-#: includes/Admin/views/subscription-gsc.php:192
+#: includes/Admin/views/subscription-gsc.php:193
 msgid "You're three short steps from your first recurring product. We'll walk you through creating it, setting the billing cadence, and going live."
 msgstr ""
 
-#: includes/Admin/views/subscription-gsc.php:202
+#: includes/Admin/views/subscription-gsc.php:203
 msgid "Create a product"
 msgstr ""
 
-#: includes/Admin/views/subscription-gsc.php:203
+#: includes/Admin/views/subscription-gsc.php:204
 msgid "Start fresh or convert an existing product into a subscription."
 msgstr ""
 
-#: includes/Admin/views/subscription-gsc.php:212
+#: includes/Admin/views/subscription-gsc.php:213
 msgid "Set the cadence"
 msgstr ""
 
-#: includes/Admin/views/subscription-gsc.php:213
+#: includes/Admin/views/subscription-gsc.php:214
 msgid "Choose billing period, length, free trial and any signup fee."
 msgstr ""
 
-#: includes/Admin/views/subscription-gsc.php:222
+#: includes/Admin/views/subscription-gsc.php:223
 msgid "Go live"
 msgstr ""
 
-#: includes/Admin/views/subscription-gsc.php:223
+#: includes/Admin/views/subscription-gsc.php:224
 msgid "Publish and your subscription is ready for customers to buy."
 msgstr ""
 
-#: includes/Admin/views/subscription-gsc.php:230
+#: includes/Admin/views/subscription-gsc.php:231
 msgid "Create my first subscription"
 msgstr ""
 
-#: includes/Admin/views/subscription-gsc.php:233
+#: includes/Admin/views/subscription-gsc.php:234
 msgid "Skip for now"
 msgstr ""
 
-#: includes/Admin/views/subscription-gsc.php:236
+#: includes/Admin/views/subscription-gsc.php:237
 msgid "about 2 min"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:42
+#: includes/Admin/views/subscription-list.php:43
 msgid "Manage all your WooCommerce subscriptions."
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:58
+#: includes/Admin/views/subscription-list.php:59
 msgid "All Status"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:67
-#: includes/Illuminate/Helper.php:75
+#: includes/Admin/views/subscription-list.php:68
+#: includes/Illuminate/Helper.php:76
 msgid "On Hold"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:71
-#: includes/Illuminate/Helper.php:73
+#: includes/Admin/views/subscription-list.php:72
+#: includes/Illuminate/Helper.php:74
 msgid "Pending"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:75
-#: includes/Illuminate/Helper.php:78
+#: includes/Admin/views/subscription-list.php:76
+#: includes/Illuminate/Helper.php:79
 msgid "Pending Cancellation"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:83
-#: includes/Illuminate/Helper.php:76
+#: includes/Admin/views/subscription-list.php:84
+#: includes/Illuminate/Helper.php:77
 msgid "Expired"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:87
-#: includes/Illuminate/Helper.php:77
+#: includes/Admin/views/subscription-list.php:88
+#: includes/Illuminate/Helper.php:78
 msgid "Completed"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:91
-#: includes/Admin/views/subscription-list.php:413
-#: includes/Illuminate/Helper.php:81
+#: includes/Admin/views/subscription-list.php:92
+#: includes/Admin/views/subscription-list.php:414
+#: includes/Illuminate/Helper.php:82
 msgid "Trash"
 msgstr ""
 
 #. translators: %d: number of days ahead.
-#: includes/Admin/views/subscription-list.php:127
+#: includes/Admin/views/subscription-list.php:128
 #, php-format
 msgid "Due in %d day"
 msgid_plural "Due in %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/views/subscription-list.php:133
+#: includes/Admin/views/subscription-list.php:134
 msgid "All Renewals"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:143
+#: includes/Admin/views/subscription-list.php:144
 msgid "Search subscriptions..."
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:153
+#: includes/Admin/views/subscription-list.php:154
 msgid "Clear"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:179
+#: includes/Admin/views/subscription-list.php:180
 msgid "Restore selected"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:183
+#: includes/Admin/views/subscription-list.php:184
 msgid "Delete permanently"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:185
+#: includes/Admin/views/subscription-list.php:186
 msgid "Delete selected subscriptions permanently? This cannot be undone."
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:191
+#: includes/Admin/views/subscription-list.php:192
 msgid "Move to trash"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:193
+#: includes/Admin/views/subscription-list.php:194
 msgid "Move selected subscriptions to trash?"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:200
+#: includes/Admin/views/subscription-list.php:201
 msgid "Select Action"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:214
+#: includes/Admin/views/subscription-list.php:215
 msgid "Permanently delete all trash items? This cannot be undone."
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:215
+#: includes/Admin/views/subscription-list.php:216
 msgid "Empty Trash"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:223
+#: includes/Admin/views/subscription-list.php:224
 msgid "Subscriptions list"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:236
+#: includes/Admin/views/subscription-list.php:237
 msgid "Next Renewal"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:408
+#: includes/Admin/views/subscription-list.php:409
 msgid "Row actions"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:410
+#: includes/Admin/views/subscription-list.php:411
 msgid "View / Edit"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:413
+#: includes/Admin/views/subscription-list.php:414
 msgid "Move this subscription to trash?"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:415
+#: includes/Admin/views/subscription-list.php:416
 msgid "Restore"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:416
+#: includes/Admin/views/subscription-list.php:417
 msgid "Delete permanently? This cannot be undone."
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:416
+#: includes/Admin/views/subscription-list.php:417
 msgid "Delete Permanently"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:429
+#: includes/Admin/views/subscription-list.php:430
 msgid "No subscriptions found"
 msgstr ""
 
-#: includes/Admin/views/subscription-list.php:430
+#: includes/Admin/views/subscription-list.php:431
 msgid "Subscriptions will appear here once customers complete checkout."
 msgstr ""
 
 #. translators: %1$s = first item number, %2$s = last item number, %3$s = total items.
-#: includes/Admin/views/subscription-list.php:451
+#: includes/Admin/views/subscription-list.php:452
 #, php-format
 msgid "Showing %1$s–%2$s of %3$s subscriptions"
 msgstr ""
 
-#: includes/Admin/views/support.php:14
-#: includes/Admin/views/support.php:22
+#: includes/Admin/views/support.php:15
+#: includes/Admin/views/support.php:23
 msgid "Payments & checkout"
 msgstr ""
 
-#: includes/Admin/views/support.php:15
+#: includes/Admin/views/support.php:16
 msgid "Looking to boost your sales of themes, plugins, or designs with the power of WooCommerce? Streamline your checkout process with Paddle’s WooCommerce integration."
 msgstr ""
 
-#: includes/Admin/views/support.php:17
-#: includes/Admin/views/support.php:25
-#: includes/Admin/views/support.php:33
+#: includes/Admin/views/support.php:18
+#: includes/Admin/views/support.php:26
+#: includes/Admin/views/support.php:34
 #: includes/Frontend/PlanSelectorView.php:135
 msgid "Learn more"
 msgstr ""
 
-#: includes/Admin/views/support.php:23
+#: includes/Admin/views/support.php:24
 msgid "Sell Digital Products & Accept Payment with WordPress. WPSmartPay is the perfect plugin for selling digital products, accepting one-time and recurring payments on your WordPress site without setting up a shopping cart."
 msgstr ""
 
-#: includes/Admin/views/support.php:30
+#: includes/Admin/views/support.php:31
 msgid "Agentic Helpdesk"
 msgstr ""
 
-#: includes/Admin/views/support.php:31
+#: includes/Admin/views/support.php:32
 msgid "ThriveDesk unifies email, live chat, and knowledge base into one AI-powered helpdesk trained on your own data to handle repetitive tickets automatically, so your team gets back to building the business."
 msgstr ""
 
-#: includes/Admin/views/support.php:56
+#: includes/Admin/views/support.php:57
 msgid "Unlock the full power of WPSubscription"
 msgstr ""
 
-#: includes/Admin/views/support.php:57
+#: includes/Admin/views/support.php:58
 msgid "Upgrade to Pro for advanced features, more payment gateways, third-party integrations, and priority support."
 msgstr ""
 
-#: includes/Admin/views/support.php:66
+#: includes/Admin/views/support.php:67
 msgid "Community"
 msgstr ""
 
-#: includes/Admin/views/support.php:76
+#: includes/Admin/views/support.php:77
 msgid "Support Forum"
 msgstr ""
 
-#: includes/Admin/views/support.php:77
+#: includes/Admin/views/support.php:78
 msgid "wordpress.org/support"
 msgstr ""
 
-#: includes/Admin/views/support.php:80
+#: includes/Admin/views/support.php:81
 msgid "Browse existing threads or post a new question in the free WPSubscription support forum on WordPress.org."
 msgstr ""
 
-#: includes/Admin/views/support.php:83
+#: includes/Admin/views/support.php:84
 msgid "Visit Forum"
 msgstr ""
 
-#: includes/Admin/views/support.php:94
+#: includes/Admin/views/support.php:95
 msgid "Request a Feature"
 msgstr ""
 
-#: includes/Admin/views/support.php:95
+#: includes/Admin/views/support.php:96
 msgid "Share your ideas"
 msgstr ""
 
-#: includes/Admin/views/support.php:98
+#: includes/Admin/views/support.php:99
 msgid "Have a feature idea? We read every request. Your feedback directly shapes the plugin roadmap."
 msgstr ""
 
-#: includes/Admin/views/support.php:101
+#: includes/Admin/views/support.php:102
 msgid "Send a Request"
 msgstr ""
 
-#: includes/Admin/views/support.php:112
+#: includes/Admin/views/support.php:113
 msgid "Leave a Review"
 msgstr ""
 
-#: includes/Admin/views/support.php:113
-#: includes/Admin/views/support.php:131
+#: includes/Admin/views/support.php:114
+#: includes/Admin/views/support.php:132
 msgid "wordpress.org/plugins"
 msgstr ""
 
-#: includes/Admin/views/support.php:116
+#: includes/Admin/views/support.php:117
 msgid "Enjoying WPSubscription? A short review on WordPress.org helps others discover the plugin and means a lot to our small team."
 msgstr ""
 
-#: includes/Admin/views/support.php:119
+#: includes/Admin/views/support.php:120
 msgid "Write a Review"
 msgstr ""
 
-#: includes/Admin/views/support.php:130
+#: includes/Admin/views/support.php:131
 msgid "Changelog"
 msgstr ""
 
-#: includes/Admin/views/support.php:134
+#: includes/Admin/views/support.php:135
 msgid "See what's new in each release — bug fixes, new features, and improvements listed on the plugin page."
 msgstr ""
 
-#: includes/Admin/views/support.php:137
+#: includes/Admin/views/support.php:138
 msgid "View Changelog"
 msgstr ""
 
-#: includes/Admin/views/support.php:148
+#: includes/Admin/views/support.php:149
 msgid "Resources"
 msgstr ""
 
-#: includes/Admin/views/support.php:159
-#: includes/Admin/views/support.php:177
-#: includes/Admin/views/support.php:195
+#: includes/Admin/views/support.php:160
+#: includes/Admin/views/support.php:178
+#: includes/Admin/views/support.php:196
 msgid "docs.wpsubscription.co"
 msgstr ""
 
-#: includes/Admin/views/support.php:162
+#: includes/Admin/views/support.php:163
 msgid "Step-by-step setup guides, configuration references, shortcode docs, and migration instructions."
 msgstr ""
 
-#: includes/Admin/views/support.php:165
+#: includes/Admin/views/support.php:166
 msgid "Browse Docs"
 msgstr ""
 
-#: includes/Admin/views/support.php:180
+#: includes/Admin/views/support.php:181
 msgid "Setup guides for Stripe, PayPal, Mollie, Razorpay, Xendit, and other supported payment gateways."
 msgstr ""
 
-#: includes/Admin/views/support.php:183
-#: includes/Admin/views/support.php:201
+#: includes/Admin/views/support.php:184
+#: includes/Admin/views/support.php:202
 msgid "View Guides"
 msgstr ""
 
-#: includes/Admin/views/support.php:194
+#: includes/Admin/views/support.php:195
 msgid "3rd Party Integrations"
 msgstr ""
 
-#: includes/Admin/views/support.php:198
+#: includes/Admin/views/support.php:199
 msgid "Integration guides for LMS, CRM, automation, email marketing, and license management plugins."
 msgstr ""
 
-#: includes/Admin/views/support.php:213
+#: includes/Admin/views/support.php:214
 msgid "wpsubscription.co/contact"
 msgstr ""
 
-#: includes/Admin/views/support.php:216
+#: includes/Admin/views/support.php:217
 msgid "Open a support ticket and our team will respond within 48 hours. Please include your site URL and a description of the issue."
 msgstr ""
 
-#: includes/Admin/views/support.php:219
+#: includes/Admin/views/support.php:220
 msgid "Open a Ticket"
 msgstr ""
 
-#: includes/Admin/views/support.php:230
+#: includes/Admin/views/support.php:231
 msgid "Our Other Products"
 msgstr ""
 
@@ -5052,7 +5167,7 @@ msgstr ""
 #: includes/Frontend/Cart.php:659
 #: includes/Frontend/Cart.php:871
 #: includes/Frontend/Order.php:136
-#: includes/Illuminate/views/subscription-table.php:80
+#: includes/Illuminate/views/subscription-table.php:81
 msgid "First billing on"
 msgstr ""
 
@@ -5113,13 +5228,18 @@ msgstr ""
 msgid "This subscription will be billed in %1$s installments, for a total of %2$s."
 msgstr ""
 
+#: includes/Frontend/MyAccount.php:148
+msgctxt "end a subscription"
+msgid "Cancel"
+msgstr ""
+
 #: includes/Frontend/MyAccount.php:157
 msgid "Reactivate"
 msgstr ""
 
 #: includes/Frontend/MyAccount.php:167
 #: includes/Frontend/Product.php:263
-#: templates/myaccount/single.php:389
+#: templates/myaccount/single.php:392
 msgid "Renew"
 msgstr ""
 
@@ -5144,39 +5264,41 @@ msgid "Subscription ID"
 msgstr ""
 
 #: includes/Frontend/Order.php:109
-#: includes/Illuminate/views/subscription-table.php:60
+#: includes/Illuminate/views/subscription-table.php:61
 msgid "Recurring amount"
 msgstr ""
 
 #. translators: %d: discount percentage.
 #: includes/Frontend/PlanGroups.php:117
-#: includes/functions.php:179
+#: includes/functions.php:188
 #, php-format
 msgid "Save %d%%"
 msgstr ""
 
 #. translators: 1: number of payments, 2: per-payment price, 3: billing interval, 4: total price.
-#: includes/Frontend/PlanGroups.php:248
+#: includes/Frontend/PlanGroups.php:246
 #, php-format
 msgid "Pay %4$s in %1$d installments of %2$s, billed every %3$s."
 msgstr ""
 
-#. translators: 1: price, 2: billing interval.
-#: includes/Frontend/PlanGroups.php:258
+#. translators: 1: price, 2: billing interval, e.g. "month" or "2 months". The form follows the number of intervals, so a language can word "every month" and "every 2 months" differently.
+#: includes/Frontend/PlanGroups.php:256
 #, php-format
 msgid "Billed %1$s / %2$s"
-msgstr ""
+msgid_plural "Billed %1$s / %2$s"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/Frontend/PlanGroups.php:276
+#: includes/Frontend/PlanGroups.php:274
 msgid "Pay every"
 msgstr ""
 
-#: includes/Frontend/PlanGroups.php:278
+#: includes/Frontend/PlanGroups.php:276
 msgid "Billed every"
 msgstr ""
 
 #. translators: 1: billing interval, e.g. "1 month", 2: number of payments.
-#: includes/Frontend/PlanGroups.php:328
+#: includes/Frontend/PlanGroups.php:324
 #, php-format
 msgid "%1$s · %2$d payment"
 msgid_plural "%1$s · %2$d payments"
@@ -5190,7 +5312,7 @@ msgstr ""
 #. translators: %d: the largest discount among the group's terms, in percent.
 #. translators: %d: discount percentage.
 #: includes/Frontend/PlanSelectorView.php:138
-#: includes/functions.php:177
+#: includes/functions.php:186
 #, php-format
 msgid "Save up to %d%%"
 msgstr ""
@@ -5229,71 +5351,95 @@ msgstr ""
 msgid "On a variable product that sells a plan, show each attribute as buttons instead of a dropdown. Options that are out of stock or unavailable are disabled, with the reason. A theme that already replaces the dropdown is left alone."
 msgstr ""
 
-#: includes/functions.php:51
-#: includes/Illuminate/Helper.php:37
+#: includes/functions.php:54
+#: includes/Illuminate/Helper.php:38
 msgid "day"
 msgid_plural "days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/functions.php:53
-#: includes/Illuminate/Helper.php:43
+#: includes/functions.php:57
+#: includes/Illuminate/Helper.php:44
 msgid "week"
 msgid_plural "weeks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/functions.php:55
-#: includes/Illuminate/Helper.php:49
+#: includes/functions.php:60
+#: includes/Illuminate/Helper.php:50
 msgid "month"
 msgid_plural "months"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/functions.php:57
-#: includes/Illuminate/Helper.php:55
+#: includes/functions.php:63
+#: includes/Illuminate/Helper.php:56
 msgid "year"
 msgid_plural "years"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/functions.php:181
+#: includes/functions.php:190
 msgid "Sale"
 msgstr ""
 
-#: includes/functions.php:233
+#: includes/functions.php:242
 msgid "One Time Purchase"
 msgstr ""
 
-#: includes/functions.php:723
+#: includes/functions.php:591
+msgid "Ends on"
+msgstr ""
+
+#: includes/functions.php:627
+msgid "Changing the date moves when the subscription ends."
+msgstr ""
+
+#: includes/functions.php:630
+msgid "Later renewals follow from the new date."
+msgstr ""
+
+#: includes/functions.php:644
+msgid "End Date Changed"
+msgstr ""
+
+#: includes/functions.php:665
+msgid "Recurring with an End"
+msgstr ""
+
+#: includes/functions.php:901
 msgid "New Subscription Order"
 msgstr ""
 
-#: includes/Illuminate/Action.php:100
+#: includes/Illuminate/Action.php:102
 msgid "Subscription completed. All payments made."
 msgstr ""
 
-#: includes/Illuminate/Action.php:120
+#: includes/Illuminate/Action.php:122
 msgid "Subscription is Expired"
 msgstr ""
 
-#: includes/Illuminate/Action.php:140
+#: includes/Illuminate/Action.php:143
+msgid "Subscription activated. This was its last payment, so it ends when this period ends."
+msgstr ""
+
+#: includes/Illuminate/Action.php:144
 msgid "Subscription activated. Next payment due date set."
 msgstr ""
 
-#: includes/Illuminate/Action.php:160
+#: includes/Illuminate/Action.php:164
 msgid "Subscription is pending."
 msgstr ""
 
-#: includes/Illuminate/Action.php:180
+#: includes/Illuminate/Action.php:184
 msgid "Subscription is Cancelled."
 msgstr ""
 
-#: includes/Illuminate/Action.php:205
+#: includes/Illuminate/Action.php:209
 msgid "Subscription is On Hold. Access suspended after payment failure."
 msgstr ""
 
-#: includes/Illuminate/Action.php:225
+#: includes/Illuminate/Action.php:229
 msgid "Subscription is Pending Cancellation."
 msgstr ""
 
@@ -5302,9 +5448,15 @@ msgstr ""
 msgid "Subscription early renewal order creation failed due to product deletion !"
 msgstr ""
 
-#: includes/Illuminate/AutoRenewal.php:111
-#: includes/Illuminate/Helper.php:1080
+#: includes/Illuminate/AutoRenewal.php:118
+#: includes/Illuminate/Helper.php:1129
 msgid "The subscription reached its maximum number of payments, so it was not renewed."
+msgstr ""
+
+#. translators: %d: number of payments in the billing length.
+#: includes/Illuminate/AutoRenewal.php:145
+#, php-format
+msgid "Subscription ended after its billing length of %d payments. It will not renew."
 msgstr ""
 
 #: includes/Illuminate/Cancellation.php:126
@@ -5382,12 +5534,12 @@ msgid "Just taking a break"
 msgstr ""
 
 #. translators: %s: cancellation date and time.
-#: includes/Illuminate/Cancellation.php:903
+#: includes/Illuminate/Cancellation.php:904
 #, php-format
 msgid "This subscription is scheduled to be cancelled on %s. You can continue accessing it until then."
 msgstr ""
 
-#: includes/Illuminate/Cancellation.php:907
+#: includes/Illuminate/Cancellation.php:908
 msgid "This subscription is scheduled to be cancelled at the end of the current billing period. You can continue accessing it until then."
 msgstr ""
 
@@ -5495,295 +5647,295 @@ msgstr ""
 msgid "Accept wp subscription recurring payments through PayPal. Only WPSubscription is supported."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:183
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:184
 msgid "Enable/Disable"
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:185
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:186
 msgid "Enable PayPal for WPSubscription"
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:187
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:188
 msgid "Enable or Disable PayPal for WPSubscription payment gateway"
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:192
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:193
 msgid "Test Mode"
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:194
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:195
 msgid "Enable PayPal Sandbox"
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:196
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:197
 msgid "PayPal sandbox can be used to test payments without using real money."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:202
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:203
 msgid "Title"
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:204
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:205
 msgid "This controls the title which the user sees during checkout."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:205
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:206
 #: assets/js/wp_subscription_paypal-block.js:27
 msgid "PayPal"
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:209
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:210
 msgid "Description"
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:211
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:212
 msgid "This controls the description which the user sees during checkout."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:212
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:213
 msgid "Pay via PayPal; you can pay with your credit card if you do not have a PayPal account."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:218
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:219
 msgid "PayPal Credentials"
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:224
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:225
 msgid "PayPal Sandbox Credentials"
 msgstr ""
 
 #. Translators: %1$s is the link to PayPal developer account, %2$s is the link to My Apps & Credentials.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:235
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:236
 #, php-format
 msgid "Create a <a href=\"%1$s\" target=\"_blank\">PayPal developer account</a>, go to <a href=\"%2$s\" target=\"_blank\">My Apps & Credentials</a>, select the toggle ( Sandbox or Live ), create an app, and copy <b>Client ID</b> and <b>Secret</b>."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:243
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:244
 msgid "PayPal Email Address (used to receive payments)"
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:250
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:276
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:251
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:277
 msgid "Client ID"
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:252
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:278
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:253
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:279
 msgid "Enter your PayPal Client ID copied from PayPal Apps & Credentials."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:258
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:284
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:259
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:285
 msgid "Secret"
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:260
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:286
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:261
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:287
 msgid "Enter your PayPal Secret copied from PayPal Apps & Credentials."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:266
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:292
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:267
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:293
 msgid "Webhook ID"
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:268
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:294
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:269
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:295
 msgid "Enter your Webhook ID copied from PayPal Apps & Credentials for webhook validation."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:301
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:302
 msgid "Webhook URL"
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:303
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:304
 msgid "<p>In the <strong style=\"color:#1d4ed8\">Apps & Credentials</strong> page of PayPal developer account open the newly created application and click <strong style=\"color:#1d4ed8\">Add Webhook</strong> button.<br> On the <strong>Webhook URL</strong> field use this webhook link"
 msgstr ""
 
 #. Translators: %s is the title of the payment gateway.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:338
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:340
 #, php-format
 msgid "<strong>%s</strong> options are disabled. PayPal Standard does not support your store currency."
 msgstr ""
 
 #. Translators: %d is the order ID.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:383
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:385
 #, php-format
 msgid "Order %d was already completed. Skipping PayPal check."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:454
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:456
 msgid "PayPal payment completed successfully."
 msgstr ""
 
 #. translators: %s: event name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:671
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:675
 #, php-format
 msgid "PayPal webhook received [%s]. Order not found. Queuing for retry."
 msgstr ""
 
 #. translators: %1$s: alert name; %2$s: order id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:687
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:691
 #, php-format
 msgid "PayPal webhook received [%s]. No actions taken."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:954
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:958
 msgid "PayPal can only bill one subscription per order. Please check out each subscription separately."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1033
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1037
 msgid "PayPal cannot bill this order total. Please choose another payment method or check out the subscription separately."
 msgstr ""
 
 #. translators: %s: transaction id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1282
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1302
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1286
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1306
 #, php-format
 msgid "Transaction webhook [PAYMENT.SALE.COMPLETED] already processed for transaction #%s. Skipping."
 msgstr ""
 
 #. translators: %s: transaction id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1312
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1316
 #, php-format
 msgid "PayPal signup payment recorded by webhook. Transaction ID: %s"
 msgstr ""
 
 #. translators: %s: transaction id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1317
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1321
 #, php-format
 msgid "Transaction webhook [PAYMENT.SALE.COMPLETED] recorded signup transaction #%s on the subscription order."
 msgstr ""
 
 #. translators: %s: transaction id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1327
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1335
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1331
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1339
 #, php-format
 msgid "Renewal order created by PayPal webhook. Transaction ID: %s"
 msgstr ""
 
 #. translators: %1$s: event; %2$s: subscription id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1348
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1405
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1352
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1409
 #, php-format
 msgid "Transaction webhook received [%1$s]. No order found for subscription #%2$s."
 msgstr ""
 
 #. translators: %s: subscription id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1360
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1364
 #, php-format
 msgid "Transaction webhook received [PAYMENT.SALE.COMPLETED]. Failed to create renewal order for subscription #%s."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1373
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1377
 msgid "PayPal transaction ID recorded by webhook."
 msgstr ""
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1377
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1381
 #, php-format
 msgid "Transaction webhook received [%s]. Order already completed; transaction ID updated."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1383
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1387
 msgid "Payment completed by paypal webhook."
 msgstr ""
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1387
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1391
 #, php-format
 msgid "Transaction webhook received [%s]. Payment completed."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1391
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1395
 msgid "Failed to complete payment. Requested by paypal webhook."
 msgstr ""
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1395
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1399
 #, php-format
 msgid "Transaction webhook received [%s]. Payment completion failed."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1424
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1428
 msgid "Full payment refunded by PayPal webhook."
 msgstr ""
 
 #. translators: %s: refunded amount.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1427
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1431
 #, php-format
 msgid "Partial payment refunded by PayPal webhook. Amount: %s"
 msgstr ""
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1434
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1438
 #, php-format
 msgid "Transaction webhook received [%s]. Payment refunded."
 msgstr ""
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1442
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1446
 #, php-format
 msgid "Transaction webhook received [%s]. No actions taken."
 msgstr ""
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1472
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1476
 #, php-format
 msgid "Subscription webhook received [%s]. Subscription not found. Attempting to get from order item."
 msgstr ""
 
 #. translators: %s: subscription id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1488
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1492
 #, php-format
 msgid "Subscription found [ID: %s]. Processing webhook."
 msgstr ""
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1503
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1507
 #, php-format
 msgid "Subscription webhook received [%s]. Subscription not found. Stopping Process."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1523
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1527
 msgid "Subscription activated by PayPal webhook."
 msgstr ""
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1529
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1546
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1563
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1571
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1533
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1550
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1567
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1575
 #, php-format
 msgid "Subscription webhook received [%s]. No actions taken."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1540
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1544
 msgid "Subscription expired by PayPal webhook."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1557
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1561
 msgid "Subscription cancelled by PayPal webhook."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:2058
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:2067
 msgid "PayPal Product Creation Error: Product data is incomplete. Name and type are required."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:2238
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:2247
 msgid "PayPal capture ID not found on this order."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:2290
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:2299
 msgid "The refund is larger than what is left to refund on this order's PayPal payments."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:2308
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:2317
 msgid "Failed to get PayPal access token."
 msgstr ""
 
 #. translators: %s: PayPal refund ID.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:2345
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:2354
 #, php-format
 msgid "PayPal refund initiated. Refund ID: %s"
 msgstr ""
@@ -5830,12 +5982,12 @@ msgstr ""
 msgid "The subscription renewal payment could not be completed automatically. Customer authentication may be required."
 msgstr ""
 
-#: includes/Illuminate/Gateways/Stripe/Stripe.php:705
+#: includes/Illuminate/Gateways/Stripe/Stripe.php:708
 msgid "Stripe did not attach a customer to this payment, so no reusable payment method was stored. Automatic renewal will fail until the customer saves a payment method."
 msgstr ""
 
 #. translators: %1$s first name, %2$s last name, %3$s username.
-#: includes/Illuminate/Gateways/Stripe/Stripe.php:774
+#: includes/Illuminate/Gateways/Stripe/Stripe.php:777
 #, php-format
 msgid "Name: %1$s %2$s, Username: %3$s"
 msgstr ""
@@ -5923,164 +6075,165 @@ msgstr ""
 msgid "An account is already registered with your email address. Please <strong>log in</strong> to buy a subscription with it."
 msgstr ""
 
-#. translators: %s: trial period.
-#: includes/Illuminate/Helper.php:395
+#. translators: %s: trial length, e.g. "30 days".
+#: includes/Illuminate/Helper.php:392
+#: includes/Illuminate/Order.php:254
 #, php-format
-msgid "+ %s free trial!"
+msgid "+ Got %s free trial!"
 msgstr ""
 
 #. translators: %1$s: order id, %2$d: payment number, %3$d: total payments
-#: includes/Illuminate/Helper.php:453
+#: includes/Illuminate/Helper.php:494
 #, php-format
 msgid "Split payment installment %2$d of %3$d. Order %1$s created for subscription."
 msgstr ""
 
-#: includes/Illuminate/Helper.php:458
+#: includes/Illuminate/Helper.php:499
 msgid "Split Payment - Renewal"
 msgstr ""
 
 #. translators: order id.
-#: includes/Illuminate/Helper.php:462
+#: includes/Illuminate/Helper.php:503
 #, php-format
 msgid "The order %s has been created for the subscription"
 msgstr ""
 
 #. translators: %1$s: order id, %2$d: max payments
-#: includes/Illuminate/Helper.php:548
+#: includes/Illuminate/Helper.php:590
 #, php-format
 msgid "Split payment subscription created successfully. Order: %1$s. Total installments: %2$d."
 msgstr ""
 
-#: includes/Illuminate/Helper.php:552
+#: includes/Illuminate/Helper.php:594
 msgid "Split Payment - New Subscription"
 msgstr ""
 
 #. translators: Order Id.
-#: includes/Illuminate/Helper.php:556
+#: includes/Illuminate/Helper.php:598
 #, php-format
 msgid "Subscription successfully created. Order is %s"
 msgstr ""
 
-#: includes/Illuminate/Helper.php:559
+#: includes/Illuminate/Helper.php:601
 #: includes/Illuminate/Post.php:90
 msgid "New Subscription"
 msgstr ""
 
 #. translators: 1: discounted recurring amount, 2: original amount before the discount.
-#: includes/Illuminate/Helper.php:990
+#: includes/Illuminate/Helper.php:1033
 #, php-format
 msgid "%1$s (discounted from %2$s)"
 msgstr ""
 
 #. translators: %d: order ID.
-#: includes/Illuminate/Helper.php:1107
+#: includes/Illuminate/Helper.php:1156
 #, php-format
 msgid "Its order #%d is in the trash, and no other completed order is linked to it."
 msgstr ""
 
 #. translators: 1: order ID, 2: order status.
-#: includes/Illuminate/Helper.php:1110
+#: includes/Illuminate/Helper.php:1159
 #, php-format
 msgid "Its order #%1$d is %2$s, not completed, and no other completed order is linked to it."
 msgstr ""
 
 #. translators: %d: order ID.
-#: includes/Illuminate/Helper.php:1113
+#: includes/Illuminate/Helper.php:1162
 #, php-format
 msgid "Its order #%d no longer exists, and no other completed order is linked to it."
 msgstr ""
 
 #. translators: 1: order item ID, 2: order ID.
-#: includes/Illuminate/Helper.php:1122
+#: includes/Illuminate/Helper.php:1171
 #, php-format
 msgid "Item #%1$d is no longer on order #%2$d."
 msgstr ""
 
 #. translators: 1: renewal order ID, 2: error message.
-#: includes/Illuminate/Helper.php:1171
+#: includes/Illuminate/Helper.php:1220
 #, php-format
 msgid "Renewal order #%1$d was created but could not be completed: %2$s"
 msgstr ""
 
 #. translators: %d: renewal order ID.
-#: includes/Illuminate/Helper.php:1181
+#: includes/Illuminate/Helper.php:1230
 #, php-format
 msgid "Renewal order #%d created."
 msgstr ""
 
 #. translators: %s: URL of the order payment page.
-#: includes/Illuminate/Helper.php:1184
+#: includes/Illuminate/Helper.php:1233
 #, php-format
 msgid "Please <a href=\"%s\">pay now</a>."
 msgstr ""
 
 #. translators: %s: why the renewal order was not created.
-#: includes/Illuminate/Helper.php:1490
+#: includes/Illuminate/Helper.php:1540
 #, php-format
 msgid "Renewal failed. %s"
 msgstr ""
 
-#: includes/Illuminate/Helper.php:1701
+#: includes/Illuminate/Helper.php:1751
 msgid "The renewal price could not be set. The product's default renewal variation may have been deleted."
 msgstr ""
 
-#: includes/Illuminate/Helper.php:1702
+#: includes/Illuminate/Helper.php:1752
 msgid "The subscribed product no longer exists."
 msgstr ""
 
 #. translators: 1: order item ID, 2: order ID.
-#: includes/Illuminate/Helper.php:1709
+#: includes/Illuminate/Helper.php:1759
 #, php-format
 msgid "Item #%1$d on order #%2$d has no billing interval saved."
 msgstr ""
 
 #. translators: %s: WooCommerce error message.
-#: includes/Illuminate/Helper.php:1723
+#: includes/Illuminate/Helper.php:1773
 #, php-format
 msgid "WooCommerce could not create the order: %s"
 msgstr ""
 
-#: includes/Illuminate/Helper.php:1728
+#: includes/Illuminate/Helper.php:1778
 msgid "WooCommerce could not save the new order. The WooCommerce log has the error."
 msgstr ""
 
 #. translators: %s: error message.
-#: includes/Illuminate/Helper.php:1751
+#: includes/Illuminate/Helper.php:1801
 #, php-format
 msgid "An error stopped the order being created: %s"
 msgstr ""
 
-#: includes/Illuminate/Helper.php:1775
+#: includes/Illuminate/Helper.php:1825
 msgid "Subscription renewal isn't possible due to previous order not completed or deletion."
 msgstr ""
 
 #. translators: %1$d: payment number, %2$d: total payments, %3$s: amount, %4$s: currency
-#: includes/Illuminate/Order.php:404
+#: includes/Illuminate/Order.php:411
 #, php-format
 msgid "Split payment %1$d of %2$d received (%3$s %4$s). Initial access granted."
 msgstr ""
 
-#: includes/Illuminate/Order.php:410
+#: includes/Illuminate/Order.php:417
 msgid "Split Payment - Initial"
 msgstr ""
 
 #. translators: %1$d: payment number, %2$d: total payments, %3$s: amount, %4$s: currency, %5$d: remaining
-#: includes/Illuminate/Order.php:414
+#: includes/Illuminate/Order.php:421
 #, php-format
 msgid "Split payment %1$d of %2$d received (%3$s %4$s). %5$d payments remaining."
 msgstr ""
 
-#: includes/Illuminate/Order.php:421
+#: includes/Illuminate/Order.php:428
 msgid "Split Payment - Installment"
 msgstr ""
 
 #. translators: %1$d: payment number, %2$d: total payments, %3$d: subscription id
-#: includes/Illuminate/Order.php:440
+#: includes/Illuminate/Order.php:447
 #, php-format
 msgid "Split payment %1$d of %2$d received for subscription #%3$d"
 msgstr ""
 
-#: includes/Illuminate/Order.php:495
+#: includes/Illuminate/Order.php:502
 msgid "Subscription order with trial."
 msgstr ""
 
@@ -6242,11 +6395,11 @@ msgstr ""
 msgid "Subscription resumed because the product is back in stock."
 msgstr ""
 
-#: includes/Illuminate/views/subscription-table.php:25
+#: includes/Illuminate/views/subscription-table.php:26
 msgid "Your subscription will be activated when order status is completed."
 msgstr ""
 
-#: includes/Illuminate/views/subscription-table.php:49
+#: includes/Illuminate/views/subscription-table.php:50
 msgid "Item"
 msgstr ""
 
@@ -6254,45 +6407,45 @@ msgstr ""
 msgid "Subscription: #{subscription_id}"
 msgstr ""
 
-#: templates/emails/cancellation-admin-html.php:32
+#: templates/emails/cancellation-admin-html.php:33
 msgid "Reason given"
 msgstr ""
 
-#: templates/emails/cancellation-admin-html.php:34
+#: templates/emails/cancellation-admin-html.php:35
 #: templates/emails/plains/cancellation-admin-plain.php:19
 msgid "No reason given"
 msgstr ""
 
-#: templates/emails/cancellation-admin-html.php:38
-#: templates/emails/cancellation-saved-admin-html.php:38
+#: templates/emails/cancellation-admin-html.php:39
+#: templates/emails/cancellation-saved-admin-html.php:39
 msgid "Reported"
 msgstr ""
 
-#: templates/emails/cancellation-admin-html.php:45
+#: templates/emails/cancellation-admin-html.php:46
 #: templates/emails/plains/cancellation-admin-plain.php:21
 msgid "Which customer cancelled, what they wrote, and your full churn history are shown in WPSubscription Pro."
 msgstr ""
 
-#: templates/emails/cancellation-admin-html.php:53
-#: templates/emails/cancellation-saved-admin-html.php:53
+#: templates/emails/cancellation-admin-html.php:54
+#: templates/emails/cancellation-saved-admin-html.php:54
 msgid "See it in Pro"
 msgstr ""
 
-#: templates/emails/cancellation-admin-html.php:60
-#: templates/emails/cancellation-saved-admin-html.php:60
+#: templates/emails/cancellation-admin-html.php:61
+#: templates/emails/cancellation-saved-admin-html.php:61
 msgid "Open the Reports page"
 msgstr ""
 
-#: templates/emails/cancellation-saved-admin-html.php:32
+#: templates/emails/cancellation-saved-admin-html.php:33
 msgid "Reason they had selected"
 msgstr ""
 
-#: templates/emails/cancellation-saved-admin-html.php:34
+#: templates/emails/cancellation-saved-admin-html.php:35
 #: templates/emails/plains/cancellation-saved-admin-plain.php:19
 msgid "None selected"
 msgstr ""
 
-#: templates/emails/cancellation-saved-admin-html.php:45
+#: templates/emails/cancellation-saved-admin-html.php:46
 #: templates/emails/plains/cancellation-saved-admin-plain.php:21
 msgid "Which customer this was, and your full retention history, are shown in WPSubscription Pro."
 msgstr ""
@@ -6321,215 +6474,215 @@ msgid "Reason they had selected:"
 msgstr ""
 
 #. translators: Number of days before & day|days.
-#: templates/emails/plains/renew-reminder-plain.php:24
-#: templates/emails/renew-reminder-html.php:29
+#: templates/emails/plains/renew-reminder-plain.php:25
+#: templates/emails/renew-reminder-html.php:30
 #, php-format
 msgid "You have only %1$s %2$s left! Please renew the subscription before expired"
 msgstr ""
 
 #. translators: Subscription id.
-#: templates/emails/plains/renew-reminder-plain.php:31
-#: templates/emails/plains/status-changed-admin-plain.php:33
-#: templates/emails/plains/subscription-cancelled-plain.php:30
-#: templates/emails/plains/subscription-expired-plain.php:30
-#: templates/emails/plains/subscription-stock-paused-plain.php:30
+#: templates/emails/plains/renew-reminder-plain.php:32
+#: templates/emails/plains/status-changed-admin-plain.php:34
+#: templates/emails/plains/subscription-cancelled-plain.php:31
+#: templates/emails/plains/subscription-expired-plain.php:31
+#: templates/emails/plains/subscription-stock-paused-plain.php:31
 #, php-format
 msgid "Subscription Id: %s"
 msgstr ""
 
 #. translators: Product name.
-#: templates/emails/plains/renew-reminder-plain.php:34
-#: templates/emails/plains/status-changed-admin-plain.php:36
-#: templates/emails/plains/subscription-cancelled-plain.php:33
-#: templates/emails/plains/subscription-expired-plain.php:33
-#: templates/emails/plains/subscription-stock-paused-plain.php:33
+#: templates/emails/plains/renew-reminder-plain.php:35
+#: templates/emails/plains/status-changed-admin-plain.php:37
+#: templates/emails/plains/subscription-cancelled-plain.php:34
+#: templates/emails/plains/subscription-expired-plain.php:34
+#: templates/emails/plains/subscription-stock-paused-plain.php:34
 #, php-format
 msgid "Product: %s"
 msgstr ""
 
 #. translators: Subscription quantity.
-#: templates/emails/plains/renew-reminder-plain.php:37
-#: templates/emails/plains/status-changed-admin-plain.php:39
-#: templates/emails/plains/subscription-cancelled-plain.php:36
-#: templates/emails/plains/subscription-expired-plain.php:36
-#: templates/emails/plains/subscription-stock-paused-plain.php:36
+#: templates/emails/plains/renew-reminder-plain.php:38
+#: templates/emails/plains/status-changed-admin-plain.php:40
+#: templates/emails/plains/subscription-cancelled-plain.php:37
+#: templates/emails/plains/subscription-expired-plain.php:37
+#: templates/emails/plains/subscription-stock-paused-plain.php:37
 #, php-format
 msgid "Qty: %s"
 msgstr ""
 
 #. translators: Subscription amount.
-#: templates/emails/plains/renew-reminder-plain.php:40
-#: templates/emails/plains/status-changed-admin-plain.php:42
-#: templates/emails/plains/subscription-cancelled-plain.php:39
-#: templates/emails/plains/subscription-expired-plain.php:39
-#: templates/emails/plains/subscription-stock-paused-plain.php:39
+#: templates/emails/plains/renew-reminder-plain.php:41
+#: templates/emails/plains/status-changed-admin-plain.php:43
+#: templates/emails/plains/subscription-cancelled-plain.php:40
+#: templates/emails/plains/subscription-expired-plain.php:40
+#: templates/emails/plains/subscription-stock-paused-plain.php:40
 #, php-format
 msgid "Amount: %s"
 msgstr ""
 
-#: templates/emails/plains/renew-reminder-plain.php:45
-#: templates/emails/plains/subscription-cancelled-plain.php:44
-#: templates/emails/plains/subscription-expired-plain.php:44
-#: templates/emails/plains/subscription-stock-paused-plain.php:44
+#: templates/emails/plains/renew-reminder-plain.php:46
+#: templates/emails/plains/subscription-cancelled-plain.php:45
+#: templates/emails/plains/subscription-expired-plain.php:45
+#: templates/emails/plains/subscription-stock-paused-plain.php:45
 msgid "View subscription:"
 msgstr ""
 
 #. translators: first is older status and last is newly updated status.
-#: templates/emails/plains/status-changed-admin-plain.php:26
-#: templates/emails/status-changed-admin-html.php:24
+#: templates/emails/plains/status-changed-admin-plain.php:27
+#: templates/emails/status-changed-admin-html.php:27
 #, php-format
 msgid "Subscription status changed from %1$s to %2$s"
 msgstr ""
 
-#: templates/emails/plains/status-changed-admin-plain.php:47
+#: templates/emails/plains/status-changed-admin-plain.php:48
 msgid "Open subscription:"
 msgstr ""
 
 #. translators: <b></b> tag.
-#: templates/emails/plains/subscription-cancelled-plain.php:23
-#: templates/emails/subscription-cancelled-html.php:26
+#: templates/emails/plains/subscription-cancelled-plain.php:24
+#: templates/emails/subscription-cancelled-html.php:27
 #, php-format
 msgid "Your subscription is %1$s Cancelled! %2$s"
 msgstr ""
 
 #. translators: <b></b> tag.
-#: templates/emails/plains/subscription-expired-plain.php:23
-#: templates/emails/subscription-expired-html.php:26
+#: templates/emails/plains/subscription-expired-plain.php:24
+#: templates/emails/subscription-expired-html.php:27
 #, php-format
 msgid "Your subscription is %1$s Expired! %2$s"
 msgstr ""
 
 #. translators: <b></b> tag.
-#: templates/emails/plains/subscription-stock-paused-plain.php:23
+#: templates/emails/plains/subscription-stock-paused-plain.php:24
 #, php-format
 msgid "Your subscription is %1$s paused %2$s because the product is temporarily low on stock. No renewal will be charged while it is paused; it resumes automatically once the product is back in stock."
 msgstr ""
 
-#: templates/emails/renew-reminder-html.php:40
-#: templates/emails/status-changed-admin-html.php:35
-#: templates/emails/subscription-cancelled-html.php:33
-#: templates/emails/subscription-expired-html.php:33
-#: templates/emails/subscription-stock-paused-html.php:34
+#: templates/emails/renew-reminder-html.php:41
+#: templates/emails/status-changed-admin-html.php:38
+#: templates/emails/subscription-cancelled-html.php:34
+#: templates/emails/subscription-expired-html.php:34
+#: templates/emails/subscription-stock-paused-html.php:35
 msgid "Subscription Id"
 msgstr ""
 
-#: templates/emails/renew-reminder-html.php:63
-#: templates/emails/subscription-cancelled-html.php:56
-#: templates/emails/subscription-expired-html.php:56
-#: templates/emails/subscription-stock-paused-html.php:57
+#: templates/emails/renew-reminder-html.php:64
+#: templates/emails/subscription-cancelled-html.php:57
+#: templates/emails/subscription-expired-html.php:57
+#: templates/emails/subscription-stock-paused-html.php:58
 msgid "View subscription"
 msgstr ""
 
-#: templates/emails/status-changed-admin-html.php:58
+#: templates/emails/status-changed-admin-html.php:61
 msgid "Open subscription"
 msgstr ""
 
 #. translators: <b></b> tag.
-#: templates/emails/subscription-stock-paused-html.php:26
+#: templates/emails/subscription-stock-paused-html.php:27
 #, php-format
 msgid "Your subscription is %1$s paused %2$s because the product is temporarily low on stock."
 msgstr ""
 
-#: templates/emails/subscription-stock-paused-html.php:29
+#: templates/emails/subscription-stock-paused-html.php:30
 msgid "No renewal will be charged while it is paused. It resumes automatically once the product is back in stock."
 msgstr ""
 
-#: templates/myaccount/single.php:95
+#: templates/myaccount/single.php:97
 msgid "Grace Period Ends On"
 msgstr ""
 
-#: templates/myaccount/single.php:110
+#: templates/myaccount/single.php:112
 msgid "Start date"
 msgstr ""
 
-#: templates/myaccount/single.php:112
+#: templates/myaccount/single.php:114
 msgid "Trial End & Subscription Start"
 msgstr ""
 
-#: templates/myaccount/single.php:114
+#: templates/myaccount/single.php:116
 msgid "Trial End"
 msgstr ""
 
-#: templates/myaccount/single.php:116
+#: templates/myaccount/single.php:118
 msgid "Trial End & First Billing"
 msgstr ""
 
-#: templates/myaccount/single.php:200
+#: templates/myaccount/single.php:203
 msgid "Payment Type"
 msgstr ""
 
-#: templates/myaccount/single.php:249
+#: templates/myaccount/single.php:252
 msgid "Access Duration"
 msgstr ""
 
-#: templates/myaccount/single.php:254
+#: templates/myaccount/single.php:257
 msgid "Lifetime access after completion"
 msgstr ""
 
-#: templates/myaccount/single.php:257
-#: templates/myaccount/single.php:268
+#: templates/myaccount/single.php:260
+#: templates/myaccount/single.php:271
 msgid "Full subscription duration"
 msgstr ""
 
 #. translators: %1$s: duration time, %2$s: duration type
-#: templates/myaccount/single.php:262
+#: templates/myaccount/single.php:265
 #, php-format
 msgid "%1$s %2$s after first payment"
 msgstr ""
 
-#: templates/myaccount/single.php:278
+#: templates/myaccount/single.php:281
 msgid "Access Ends On"
 msgstr ""
 
-#: templates/myaccount/single.php:312
+#: templates/myaccount/single.php:315
 msgid "Subscription Totals"
 msgstr ""
 
-#: templates/myaccount/single.php:353
+#: templates/myaccount/single.php:356
 msgid "Subtotal"
 msgstr ""
 
-#: templates/myaccount/single.php:379
+#: templates/myaccount/single.php:382
 msgid "Tax"
 msgstr ""
 
 #. translators: %s: WooCommerce order number.
-#: templates/myaccount/single.php:461
+#: templates/myaccount/single.php:464
 #, php-format
 msgid "Order #%s"
 msgstr ""
 
-#: templates/myaccount/single.php:487
+#: templates/myaccount/single.php:490
 msgid "Billing address"
 msgstr ""
 
-#: templates/myaccount/subscriptions.php:119
+#: templates/myaccount/subscriptions.php:120
 msgid "First Billing:"
 msgstr ""
 
-#: templates/myaccount/subscriptions.php:126
+#: templates/myaccount/subscriptions.php:127
 msgid "View"
 msgstr ""
 
-#: templates/myaccount/subscriptions.php:138
+#: templates/myaccount/subscriptions.php:139
 msgid "No subscriptions available yet."
 msgstr ""
 
-#: templates/myaccount/subscriptions.php:151
+#: templates/myaccount/subscriptions.php:152
 msgid "Previous"
 msgstr ""
 
-#: templates/myaccount/subscriptions.php:155
+#: templates/myaccount/subscriptions.php:156
 msgid "Next"
 msgstr ""
 
-#: templates/product/plan-selector/buttons.php:38
-#: templates/product/plan-selector/dropdown.php:38
+#: templates/product/plan-selector/buttons.php:39
+#: templates/product/plan-selector/dropdown.php:39
 msgid "Purchase option"
 msgstr ""
 
 #. translators: %s: plan group name.
-#: templates/product/plan-selector/parts/terms.php:31
+#: templates/product/plan-selector/parts/terms.php:32
 #, php-format
 msgid "%s: billing period"
 msgstr ""
