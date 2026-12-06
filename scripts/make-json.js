@@ -53,8 +53,13 @@ for (const file of poFiles) {
 const map = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "subscription-make-json-")), "map.json");
 fs.writeFileSync(map, JSON.stringify(Object.fromEntries([...scripts].map((script) => [script, script]))));
 
+// WP-CLI 2 removes the strings it extracts from the .po files unless told not
+// to. WP-CLI 3 never removes them and rejects the flag, so it is passed only
+// where the command still documents it.
+const purges = execFileSync("wp", ["help", "i18n", "make-json"], { cwd: root, encoding: "utf8" }).includes("purge");
+
 try {
-  execFileSync("wp", ["i18n", "make-json", languages, "--no-purge", `--use-map=${map}`], {
+  execFileSync("wp", ["i18n", "make-json", languages, ...(purges ? ["--no-purge"] : []), `--use-map=${map}`], {
     cwd: root,
     stdio: "inherit",
   });
