@@ -137,7 +137,9 @@ class PlanCheckout {
 	public static function resolve_request_plan_id( $product_id ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WooCommerce verifies the add-to-cart request; we only read a plan id.
 		$plan_id = isset( $_REQUEST['subscrpt_plan_id'] ) ? absint( wp_unslash( $_REQUEST['subscrpt_plan_id'] ) ) : 0;
-		if ( ! $plan_id ) {
+
+		// A plan id that is not one of this product's is treated as no plan chosen.
+		if ( ! $plan_id || ! self::resolve_chosen( $product_id, $plan_id ) ) {
 			$plan_id = self::fallback_plan_id( $product_id );
 		}
 
@@ -161,18 +163,16 @@ class PlanCheckout {
 		// checkout links (`?add-to-cart=ID&subscrpt_plan_id=TERM`, GET) select a plan.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WooCommerce verifies the add-to-cart request; we only read a plan id.
 		$plan_id = isset( $_REQUEST['subscrpt_plan_id'] ) ? absint( wp_unslash( $_REQUEST['subscrpt_plan_id'] ) ) : 0;
-		if ( ! $plan_id ) {
-			// Bare add-to-cart (direct link, no plan chosen): fall back to one-time
-			// when enabled, otherwise the product's first plan.
+		$row = $plan_id ? self::resolve_chosen( $product_id, $plan_id ) : null;
+		if ( ! $row ) {
+			// No plan chosen (a bare direct link), or a plan id that is not one of
+			// this product's: fall back to one-time when enabled, otherwise the
+			// product's first plan.
 			$plan_id = self::fallback_plan_id( $product_id );
-			if ( ! $plan_id ) {
+			$row     = $plan_id ? self::resolve_chosen( $product_id, $plan_id ) : null;
+			if ( ! $row ) {
 				return $cart_item_data;
 			}
-		}
-
-		$row = self::resolve_chosen( $product_id, $plan_id );
-		if ( ! $row ) {
-			return $cart_item_data;
 		}
 
 		$terms = $this->term_terms( $row );
