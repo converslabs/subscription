@@ -882,6 +882,11 @@ class Helper {
 		$discounted_subtotal = $order_item ? (float) $order_item->get_subtotal() : 0.0;
 		$recurring_subtotal  = $order_item ? (float) self::get_subscription_total( $subscription_id ) * max( 1, (int) $order_item->get_quantity() ) : 0.0;
 
+		// A price entered with tax already includes it, and the item subtotal does not. Compare like with like.
+		if ( $discounted_subtotal > 0 && wc_prices_include_tax() ) {
+			$recurring_subtotal = $recurring_subtotal / ( 1 + (float) $order_item->get_subtotal_tax() / $discounted_subtotal );
+		}
+
 		if ( $result['amount'] > 0 && $discounted_subtotal > 0 && abs( $discounted_subtotal - $recurring_subtotal ) > 0.01 ) {
 			$result['amount'] = $result['amount'] * ( $recurring_subtotal / $discounted_subtotal );
 		}
