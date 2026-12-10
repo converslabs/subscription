@@ -187,6 +187,7 @@ $scenarios = [
 	'missing_flag_auto'     => [ 'stripe', $stripe_ids, null, 'auto' ],
 	'missing_flag_manual'   => [ 'stripe', $stripe_ids, null, 'manual' ],
 	'stripe_prefix_no_meta' => [ 'stripe_link', [], null, 'auto' ],
+	'one_time_method'       => [ 'stripe_p24', $stripe_ids, null, 'auto' ],
 ];
 
 $results = [];

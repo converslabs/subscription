@@ -100,6 +100,17 @@ class StripeRenewalGatewayTest extends TestCase {
 	}
 
 	/**
+	 * A one-time Stripe method cannot be charged off-session, so its renewal is
+	 * left for the customer to pay, and no ids are copied to it.
+	 */
+	public function test_one_time_stripe_method_is_not_charged(): void {
+		$result = self::scenario( 'one_time_method' );
+
+		$this->assertFalse( $result['charged'] );
+		$this->assertSame( [], $result['written'] );
+	}
+
+	/**
 	 * The customer turning auto renewal off keeps the renewal uncharged.
 	 */
 	public function test_flag_off_is_not_charged(): void {
