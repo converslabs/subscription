@@ -30,6 +30,26 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 	public const WPSUBS_MANDATE_NEEDED_METHODS = [ 'stripe_ideal', 'stripe_sepa', 'sepa_debit', 'stripe_bancontact' ];
 
 	/**
+	 * WooCommerce Stripe methods that can be charged again off-session.
+	 *
+	 * The methods WooCommerce Stripe marks reusable, as gateway ids (`stripe_` and
+	 * the Stripe method id). One-time methods such as P24, EPS, Affirm or Alipay
+	 * are left out: Stripe refuses an off-session charge on them.
+	 */
+	public const WPSUBS_REUSABLE_METHODS = [
+		'stripe_sepa_debit',
+		'stripe_link',
+		'stripe_us_bank_account',
+		'stripe_bacs_debit',
+		'stripe_au_becs_debit',
+		'stripe_acss_debit',
+		'stripe_cashapp',
+		'stripe_amazon_pay',
+		'stripe_klarna',
+		'stripe_sofort',
+	];
+
+	/**
 	 * Initialize the class
 	 */
 	public function __construct() {
@@ -133,9 +153,9 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 	/**
 	 * Whether an order was paid through WooCommerce Stripe.
 	 *
-	 * A method in the supported list is Stripe. Any other method counts only when
-	 * WooCommerce Stripe named it (stripe_sepa_debit, stripe_link, …) and the order
-	 * carries its customer or source id. Other gateways store `_stripe_customer_id`
+	 * A method in the supported list is Stripe. A reusable WooCommerce Stripe
+	 * method (stripe_sepa_debit, stripe_link, …) counts only when the order carries
+	 * its customer or source id. A one-time Stripe method is never charged again. Other gateways store `_stripe_customer_id`
 	 * too (WooPayments does), and their renewals are theirs to charge, not this one's.
 	 *
 	 * Shared with Helper::clone_stripe_metadata_for_renewal(), so the renewal that is
@@ -152,7 +172,7 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 			return true;
 		}
 
-		if ( 0 !== strpos( $method, 'stripe' ) ) {
+		if ( ! in_array( $method, self::WPSUBS_REUSABLE_METHODS, true ) ) {
 			return false;
 		}
 
