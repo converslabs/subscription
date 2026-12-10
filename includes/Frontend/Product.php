@@ -351,9 +351,8 @@ class Product {
 
 			$trial = null;
 			if ( $product->has_trial() ) {
-				$meta_trial_time = $product->get_trial_timing_per();
-				$trial_type      = Helper::get_typos( $meta_trial_time, $product->get_trial_timing_option(), true );
-				$trial           = '<br/><small> + Get ' . $meta_trial_time . ' ' . ucfirst( $trial_type ) . ' free trial!</small>';
+				// translators: %s: trial period.
+				$trial = '<br/><small> ' . esc_html( sprintf( __( '+ %s free trial!', 'subscription' ), Helper::trial_phrase( $product->get_trial() ) ) ) . '</small>';
 			}
 
 			$timing_html = "<span class='wpsubs-subscription-timing'>&nbsp;/&nbsp;{$type}</span>";

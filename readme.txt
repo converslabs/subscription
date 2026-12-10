@@ -3,7 +3,7 @@ Contributors: converswp, shamsbd71, aushamim, parvezvai, jakariaistauk
 Tags: woocommerce subscriptions, subscriptions, recurring payments, stripe, payments
 Requires at least: 6.6
 Tested up to: 7.1
-Stable tag: 2.6.0
+Stable tag: 2.6.1
 Requires PHP: 7.4
 WC requires at least: 6.0
 WC tested up to: 11.3
@@ -323,6 +323,14 @@ Learn more: [WPSubscription Pro](https://wpsubscription.co/?utm_source=wporg&utm
 13. Subscription Health (Pro)
 
 == Changelog ==
+
+= 2.6.1 - Dec 6, 2026 =
+-   new: A German translation now ships with the plugin, so a German store shows the subscription screens in German instead of English.
+-   fix: Billing interval and free-trial text now reads correctly in the store's language, so a 2-month plan shows '2 Monate' in German instead of '2 monats'.
+-   fix: The billing-length messages, such as the end date and the last-payment notice, now also appear in German on a German store.
+-   fix: A recurring subscription no longer stops renewing and expires because of a leftover split-payment count on its product.
+-   fix: Saving a variable product with no plan connected no longer turns its variations into subscriptions that renew daily.
+-   fix: Cancelling a subscription in the admin no longer blanks the screen and loses the status change when an email customizer is active.
 
 = 2.6.0 - Nov 26, 2026 =
 -   new: Subscriptions paid with WooCommerce PayPal Payments now renew automatically with the payment method PayPal saved at checkout.

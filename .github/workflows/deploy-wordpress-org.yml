@@ -15,9 +15,14 @@ jobs:
 
       # release.sh builds the zip with `wp dist-archive` and the .pot with
       # `wp i18n make-pot`; it installs the dist-archive package itself.
+      # Pinned: the latest build changes under a release, and a new major has
+      # already failed one. Raise WP_CLI_VERSION on purpose, after a local
+      # `./scripts/release.sh` passes on that version.
       - name: Install WP-CLI
+        env:
+          WP_CLI_VERSION: 3.0.1
         run: |
-          curl -sSLo wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+          curl -fsSLo wp-cli.phar "https://github.com/wp-cli/wp-cli/releases/download/v${WP_CLI_VERSION}/wp-cli-${WP_CLI_VERSION}.phar"
           chmod +x wp-cli.phar
           sudo mv wp-cli.phar /usr/local/bin/wp
           wp --version

@@ -47,17 +47,26 @@ function subscrpt_get_action_url( $action, $nonce, $subscription_id ) {
  * @return string
  */
 function subscrpt_get_typos( $number, $typo ) {
-	if ( $number == 1 && $typo == 'days' ) {
-		return ucfirst( __( 'day', 'subscription' ) );
-	} elseif ( $number == 1 && $typo == 'weeks' ) {
-		return ucfirst( __( 'week', 'subscription' ) );
-	} elseif ( $number == 1 && $typo == 'months' ) {
-		return ucfirst( __( 'month', 'subscription' ) );
-	} elseif ( $number == 1 && $typo == 'years' ) {
-		return ucfirst( __( 'year', 'subscription' ) );
-	} else {
-		return ucfirst( $typo );
+	$number = (int) $number;
+
+	switch ( $typo ) {
+		case 'days':
+			$word = _n( 'day', 'days', $number, 'subscription' );
+			break;
+		case 'weeks':
+			$word = _n( 'week', 'weeks', $number, 'subscription' );
+			break;
+		case 'months':
+			$word = _n( 'month', 'months', $number, 'subscription' );
+			break;
+		case 'years':
+			$word = _n( 'year', 'years', $number, 'subscription' );
+			break;
+		default:
+			return ucfirst( $typo );
 	}
+
+	return ucfirst( $word );
 }
 
 /**
@@ -350,6 +359,9 @@ function subscrpt_split_amounts( $total, $count ) {
 /**
  * Get maximum payments for a subscription, checking variation, product, and subscription meta.
  *
+ * A split payment ends after its payment count. Any other payment type has no
+ * limit unless it has a billing length (see subscrpt_get_billing_length()).
+ *
  * @param int $subscription_id Subscription ID.
  * @return string|int Maximum payments or empty string if not set.
  */
@@ -359,31 +371,72 @@ function subscrpt_get_max_payments( $subscription_id ) {
 		return '';
 	}
 
-	// Plan subscriptions carry their own terms; the product's classic meta is not theirs.
-	if ( get_post_meta( $subscription_id, '_subscrpt_plan_id', true ) ) {
-		$max_payments = get_post_meta( $subscription_id, '_subscrpt_max_no_payment', true );
-		return $max_payments ? $max_payments : '';
+	// The payment count belongs to split payments. A recurring subscription renews
+	// until cancelled, even when an old split-payment count is still saved on its
+	// product, unless it has a billing length of its own.
+	if ( 'split_payment' !== subscrpt_get_payment_type( $subscription_id ) ) {
+		return subscrpt_get_billing_length( $subscription_id );
 	}
 
-	$max_payments = null;
+	return subscrpt_get_subscription_term( $subscription_id, '_subscrpt_max_no_payment' );
+}
+
+/**
+ * Get the billing length of a subscription: the number of payments after which
+ * a recurring subscription ends.
+ *
+ * Kept in `_subscrpt_billing_length`, apart from the split-payment count in
+ * `_subscrpt_max_no_payment`, so a recurring subscription can end after a
+ * number of cycles without being read as a split payment.
+ *
+ * @param int $subscription_id Subscription ID.
+ * @return string|int Number of payments, or empty string if it renews until cancelled.
+ */
+function subscrpt_get_billing_length( $subscription_id ) {
+	if ( ! get_post_meta( $subscription_id, '_subscrpt_product_id', true ) ) {
+		return '';
+	}
+
+	return subscrpt_get_subscription_term( $subscription_id, '_subscrpt_billing_length' );
+}
+
+/**
+ * Read one of a subscription's billing terms from its variation, product, or itself.
+ *
+ * @param int    $subscription_id Subscription ID.
+ * @param string $meta_key        Meta key of the term.
+ * @return string|int The term, or empty string if not set.
+ */
+function subscrpt_get_subscription_term( $subscription_id, $meta_key ) {
+	// Plan subscriptions carry their own terms; the product's classic meta is not theirs.
+	if ( get_post_meta( $subscription_id, '_subscrpt_plan_id', true ) ) {
+		$value = get_post_meta( $subscription_id, $meta_key, true );
+		return $value ? $value : '';
+	}
+
+	$value       = null;
+	$read_parent = true;
 
 	// Check for variation first
 	$variation_id = get_post_meta( $subscription_id, '_subscrpt_variation_id', true );
 	if ( $variation_id ) {
-		$max_payments = get_post_meta( $variation_id, '_subscrpt_max_no_payment', true );
+		$value = get_post_meta( $variation_id, $meta_key, true );
+
+		// A variation with its own payment type has its own terms; the parent's are not its.
+		$read_parent = ! get_post_meta( $variation_id, '_subscrpt_payment_type', true );
 	}
 
-	// Fallback to product if variation doesn't have max payments or no variation
-	if ( ! $max_payments ) {
-		$max_payments = get_post_meta( $product_id, '_subscrpt_max_no_payment', true );
+	// Fallback to product if variation doesn't have the term or no variation
+	if ( ! $value && $read_parent ) {
+		$value = get_post_meta( get_post_meta( $subscription_id, '_subscrpt_product_id', true ), $meta_key, true );
 	}
 
 	// Also check subscription's own meta data as final fallback
-	if ( ! $max_payments ) {
-		$max_payments = get_post_meta( $subscription_id, '_subscrpt_max_no_payment', true );
+	if ( ! $value ) {
+		$value = get_post_meta( $subscription_id, $meta_key, true );
 	}
 
-	return $max_payments ? $max_payments : '';
+	return $value ? $value : '';
 }
 
 /**
@@ -436,6 +489,10 @@ function subscrpt_count_payments_made( $subscription_id ) {
 /**
  * Check if subscription has reached its maximum payment limit.
  *
+ * The first time a split payment reaches it, the subscription is completed.
+ * A recurring subscription that reaches its billing length is left as it is;
+ * see subscrpt_is_billing_length_reached().
+ *
  * @param int $subscription_id Subscription ID.
  * @return bool True if limit reached, false otherwise.
  */
@@ -463,8 +520,14 @@ function subscrpt_is_max_payments_reached( $subscription_id ) {
 	// Enhanced completion logic considering failed payments
 	$is_reached = subscrpt_check_enhanced_completion( $subscription_id, $payments_made, $max_payments );
 
-	// Fire action when split payment plan is completed (first time only)
-	if ( $is_reached && ! get_post_meta( $subscription_id, '_subscrpt_split_payment_completed_fired', true ) ) {
+	// Fire action when split payment plan is completed (first time only). A
+	// recurring subscription that reaches its billing length is not completed:
+	// it keeps its next date and expires when its last paid period ends.
+	if (
+		$is_reached
+		&& 'split_payment' === subscrpt_get_payment_type( $subscription_id )
+		&& ! get_post_meta( $subscription_id, '_subscrpt_split_payment_completed_fired', true )
+	) {
 		// All installments paid: complete the subscription (no renewal / expiry / grace).
 		$expire_status = apply_filters( 'subscrpt_split_payment_expire_status', 'completed', $subscription_id, $payments_made, $max_payments );
 
@@ -494,6 +557,116 @@ function subscrpt_is_max_payments_reached( $subscription_id ) {
 	}
 
 	return $is_reached;
+}
+
+/**
+ * Check if a recurring subscription has made the last payment of its billing length.
+ *
+ * Unlike a split payment, which completes and keeps access after its last
+ * instalment, such a subscription stays active until its last paid period ends,
+ * then expires and is not renewed.
+ *
+ * @param int $subscription_id Subscription ID.
+ * @return bool True if it has no payments left, false otherwise.
+ */
+function subscrpt_is_billing_length_reached( $subscription_id ) {
+	if ( 'split_payment' === subscrpt_get_payment_type( $subscription_id ) ) {
+		return false;
+	}
+
+	return subscrpt_is_max_payments_reached( $subscription_id );
+}
+
+/**
+ * Label for a subscription's next date.
+ *
+ * Once a recurring subscription has paid its billing length, its next date is
+ * when it ends, not when it is next charged, so it reads "Ends on".
+ *
+ * @param int    $subscription_id Subscription ID.
+ * @param string $label           Label for a date when the subscription is next charged.
+ * @return string The label to show.
+ */
+function subscrpt_get_next_date_label( $subscription_id, $label ) {
+	if ( subscrpt_is_billing_length_reached( $subscription_id ) ) {
+		return __( 'Ends on', 'subscription' );
+	}
+
+	return $label;
+}
+
+/**
+ * A subscription's formatted next date, for a column headed as the next payment.
+ *
+ * Once a recurring subscription has paid its billing length, the date is
+ * prefixed "Ends on", because it is when it ends, not when it is next charged.
+ *
+ * @param int    $subscription_id Subscription ID.
+ * @param string $date            Formatted date.
+ * @return string The date to show.
+ */
+function subscrpt_format_next_date( $subscription_id, $date ) {
+	if ( subscrpt_is_billing_length_reached( $subscription_id ) ) {
+		/* translators: %s: date the subscription ends. */
+		return sprintf( __( 'Ends on %s', 'subscription' ), $date );
+	}
+
+	return $date;
+}
+
+/**
+ * Hint under the admin editor for a subscription's next date.
+ *
+ * Once a recurring subscription has paid its billing length, no renewal follows
+ * that date: changing it moves when the subscription ends.
+ *
+ * @param int $subscription_id Subscription ID.
+ * @return string The hint to show.
+ */
+function subscrpt_get_next_date_hint( $subscription_id ) {
+	if ( subscrpt_is_billing_length_reached( $subscription_id ) ) {
+		return __( 'Changing the date moves when the subscription ends.', 'subscription' );
+	}
+
+	return __( 'Later renewals follow from the new date.', 'subscription' );
+}
+
+/**
+ * Activity label for an admin change to a subscription's next date.
+ *
+ * Once a recurring subscription has paid its billing length, the date is when
+ * it ends, so the change is recorded as an end date change.
+ *
+ * @param int $subscription_id Subscription ID.
+ * @return string The activity label.
+ */
+function subscrpt_get_next_date_change_activity( $subscription_id ) {
+	if ( subscrpt_is_billing_length_reached( $subscription_id ) ) {
+		return __( 'End Date Changed', 'subscription' );
+	}
+
+	return 'Next Payment Date Changed';
+}
+
+/**
+ * Label of a subscription's payment type.
+ *
+ * A recurring subscription with a billing length ends after that many
+ * payments, so it reads apart from one that renews until cancelled.
+ *
+ * @param int $subscription_id Subscription ID.
+ * @return string The label to show.
+ */
+function subscrpt_get_payment_type_label( $subscription_id ) {
+	if ( 'split_payment' === subscrpt_get_payment_type( $subscription_id ) ) {
+		return __( 'Split Payment', 'subscription' );
+	}
+
+	if ( (int) subscrpt_get_billing_length( $subscription_id ) > 0 ) {
+		return __( 'Recurring with an End', 'subscription' );
+	}
+
+	return __( 'Recurring', 'subscription' );
 }
 
 /**
@@ -538,11 +711,12 @@ function subscrpt_get_payment_type( $subscription_id ) {
 		return $subscription_payment_type ? $subscription_payment_type : $payment_type;
 	}
 
-	// Check variation first if it exists
+	// A variation saved with its own payment type carries its own terms, even
+	// `recurring` under a split-payment parent.
 	if ( $variation_id ) {
 		$variation_payment_type = get_post_meta( $variation_id, '_subscrpt_payment_type', true );
 		if ( $variation_payment_type ) {
-			$payment_type = $variation_payment_type;
+			return $variation_payment_type;
 		}
 	}
 

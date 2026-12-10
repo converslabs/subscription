@@ -377,12 +377,7 @@ class PlanPresenter {
 		$trial_days = (int) ( $plan['free_trial'] ?? 0 );
 		if ( $trial_days > 0 ) {
 			$trial_unit = isset( $plan['data']['free_trial_interval'] ) ? (string) $plan['data']['free_trial_interval'] : 'day';
-			$chips[]    = sprintf(
-				/* translators: 1: number, 2: unit (day/week/month/year). */
-				__( '%1$d-%2$s free trial', 'subscription' ),
-				$trial_days,
-				$trial_unit
-			);
+			$chips[]    = self::trial_chip( $trial_days, $trial_unit );
 		}
 
 		$signup_fee = isset( $plan['signup_fee']['amount'] ) ? (float) $plan['signup_fee']['amount'] : 0.0;
@@ -415,12 +410,85 @@ class PlanPresenter {
 			return $plan['data']['pricing_breakdown'];
 		}
 
-		$freq     = max( 1, (int) $plan['billing_frequency'] );
-		$interval = self::interval_label( (int) $plan['billing_interval'] );
-		$every    = 1 === $freq ? strtolower( $interval ) : $freq . ' ' . strtolower( $interval ) . 's';
+		$freq  = max( 1, (int) $plan['billing_frequency'] );
+		$every = self::interval_phrase( $freq, (int) $plan['billing_interval'] );
 
-		/* translators: %s: billing interval, e.g. "month" or "2 weeks". */
-		return sprintf( __( 'Billed every %s', 'subscription' ), $every );
+		/* translators: %s: billing interval, e.g. "month" or "2 weeks". The form follows the number of intervals, so a language can word "every month" and "every 2 weeks" differently. */
+		return sprintf( _n( 'Billed every %s', 'Billed every %s', $freq, 'subscription' ), $every );
+	}
+
+	/**
+	 * A plan's free trial as a chip: "30-day free trial".
+	 *
+	 * One whole translatable phrase per unit; the stored unit is an English key
+	 * and is never shown as it is.
+	 *
+	 * @param int    $count How many units.
+	 * @param string $unit  Stored trial interval: day, week, month or year (a trailing "s" is ignored).
+	 *
+	 * @return string
+	 */
+	private static function trial_chip( int $count, string $unit ): string {
+		switch ( rtrim( strtolower( $unit ), 's' ) ) {
+			case 'week':
+				/* translators: %d: number of weeks. */
+				$phrase = _n( '%d-week free trial', '%d-week free trial', $count, 'subscription' );
+				break;
+			case 'month':
+				/* translators: %d: number of months. */
+				$phrase = _n( '%d-month free trial', '%d-month free trial', $count, 'subscription' );
+				break;
+			case 'year':
+				/* translators: %d: number of years. */
+				$phrase = _n( '%d-year free trial', '%d-year free trial', $count, 'subscription' );
+				break;
+			default:
+				/* translators: %d: number of days. */
+				$phrase = _n( '%d-day free trial', '%d-day free trial', $count, 'subscription' );
+		}
+
+		return sprintf( $phrase, $count );
+	}
+
+	/**
+	 * A billing interval as a phrase: "month", "2 weeks", or "1 month" when the
+	 * count of one is wanted.
+	 *
+	 * Each unit is a whole translatable phrase with its own plural forms, so no
+	 * language is forced into English pluralisation or English letter case.
+	 *
+	 * @param int  $freq      How many units, at least 1.
+	 * @param int  $interval  1=day, 2=week, 3=month, 4=year; anything else is month.
+	 * @param bool $count_one Whether a single unit reads "1 month" rather than "month".
+	 *
+	 * @return string
+	 */
+	public static function interval_phrase( int $freq, int $interval, bool $count_one = false ): string {
+		$freq = max( 1, $freq );
+
+		switch ( $interval ) {
+			case 1:
+				$single = _x( 'day', 'billing interval', 'subscription' );
+				/* translators: %s: number of days, formatted for the site's locale. */
+				$counted = _n( '%s day', '%s days', $freq, 'subscription' );
+				break;
+			case 2:
+				$single = _x( 'week', 'billing interval', 'subscription' );
+				/* translators: %s: number of weeks, formatted for the site's locale. */
+				$counted = _n( '%s week', '%s weeks', $freq, 'subscription' );
+				break;
+			case 4:
+				$single = _x( 'year', 'billing interval', 'subscription' );
+				/* translators: %s: number of years, formatted for the site's locale. */
+				$counted = _n( '%s year', '%s years', $freq, 'subscription' );
+				break;
+			default:
+				$single = _x( 'month', 'billing interval', 'subscription' );
+				/* translators: %s: number of months, formatted for the site's locale. */
+				$counted = _n( '%s month', '%s months', $freq, 'subscription' );
+		}
+
+		return ( 1 === $freq && ! $count_one ) ? $single : sprintf( $counted, number_format_i18n( $freq ) );
 	}
 
 	/**
