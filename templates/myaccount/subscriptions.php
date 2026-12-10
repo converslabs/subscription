@@ -65,7 +65,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				$start_date = ! empty( $start_date ) ? wp_date( 'F j, Y', strtotime( $start_date ) ) : '-';
 
 				$next_date = $subscription_data['next_date'] ?? '';
-				$next_date = ! empty( $next_date ) && SpringDevs\Subscription\Illuminate\Helper::has_next_payment( $subscrpt_status ) ? wp_date( 'F j, Y', strtotime( $next_date ) ) : '-';
+				$next_date = ! empty( $next_date ) && SpringDevs\Subscription\Illuminate\Helper::has_next_payment( $subscrpt_status ) ? subscrpt_format_next_date( $subscription_id, wp_date( 'F j, Y', strtotime( $next_date ) ) ) : '-';
 
 				$trial      = get_post_meta( get_the_ID(), '_subscrpt_trial', true );
 				$trial_mode = get_post_meta( get_the_ID(), '_subscrpt_trial_mode', true );

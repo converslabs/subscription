@@ -3,6 +3,7 @@
  * Mail template for Subscription renewal reminder (Customer).
  *
  * @var string $email_heading Email Heading.
+ * @var \WC_Email $email Email instance.
  * @var int $id Subscription id.
  * @var string $product_name Product name.
  * @var int $qty Subscription Quantity.
@@ -19,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 
-<?php do_action( 'woocommerce_email_header', $email_heading ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook, not ours to rename. ?>
+<?php do_action( 'woocommerce_email_header', $email_heading, $email ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook, not ours to rename. ?>
 
 <p>
 	<?php
@@ -66,4 +67,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</tr>
 </table>
 
-<?php do_action( 'woocommerce_email_footer' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook, not ours to rename. ?>
+<?php do_action( 'woocommerce_email_footer', $email ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook, not ours to rename. ?>

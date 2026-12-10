@@ -2213,6 +2213,11 @@ class Paypal extends \WC_Payment_Gateway {
 		$wpsubs_product = Subscription::get_subs_product( $wc_product );
 		$meta_cycles    = $wc_product->get_meta( '_subscrpt_max_no_payment' );
 
+		// A recurring product that ends after a number of cycles keeps that length apart.
+		if ( ! $meta_cycles ) {
+			$meta_cycles = $wc_product->get_meta( '_subscrpt_billing_length' );
+		}
+
 		// Checkout records on the item the trial this customer was given (none when
 		// they had one before). Older items without that record use the product's trial.
 		$recorded_trial = $order_item instanceof WC_Order_Item_Product ? self::parse_recorded_trial( $order_item->get_meta( '_subscrpt_meta' ) ) : null;

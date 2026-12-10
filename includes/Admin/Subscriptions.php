@@ -164,7 +164,7 @@ class Subscriptions {
 				<?php
 			} elseif ( 'subscrpt_next_date' === $column ) {
 				$next_date = get_post_meta( $post_id, '_subscrpt_next_date', true );
-				echo ! empty( $next_date ) && Helper::has_next_payment( get_post_status( $post_id ) ) ? esc_html( wp_date( 'F d, Y', $next_date ) ) : '-';
+				echo ! empty( $next_date ) && Helper::has_next_payment( get_post_status( $post_id ) ) ? esc_html( subscrpt_format_next_date( $post_id, wp_date( 'F d, Y', $next_date ) ) ) : '-';
 			} elseif ( 'subscrpt_status' === $column ) {
 				$status_obj = get_post_status_object( get_post_status( $post_id ) );
 				?>
@@ -241,7 +241,7 @@ class Subscriptions {
 				'value' => ! empty( $start_date ) ? wp_date( 'F d, Y', $trial && $trial_start_date ? $trial_start_date : $start_date ) : '-',
 			),
 			'next_date'        => array(
-				'label' => __( 'Payment due date', 'subscription' ),
+				'label' => $trial && 'on' === $trial_mode ? __( 'Payment due date', 'subscription' ) : subscrpt_get_next_date_label( $subscription_id, __( 'Payment due date', 'subscription' ) ),
 				'value' => ! empty( $next_date ) ? wp_date( 'F d, Y', $trial && $trial_end_date && 'on' === $trial_mode ? $trial_end_date : ( $next_date ?? '-' ) ) : '-',
 			),
 			'status'           => array(
@@ -265,7 +265,7 @@ class Subscriptions {
 			$rows = array_slice( $rows, 0, 3, true ) + array(
 				'trial'        => array(
 					'label' => __( 'Trial', 'subscription' ),
-					'value' => $trial,
+					'value' => Helper::trial_phrase( $trial ),
 				),
 				'trial_period' => array(
 					'label' => __( 'Trial Period', 'subscription' ),

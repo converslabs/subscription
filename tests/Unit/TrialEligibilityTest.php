@@ -44,6 +44,13 @@ namespace SpringDevs\Subscription\Tests\Unit {
 
 	/**
 	 * A trial is offered once per customer and product.
+	 *
+	 * Runs in its own process: the get_posts() stub above filters by product, and
+	 * another test file defines a get_posts() that does not. Whichever loads first
+	 * would otherwise win.
+	 *
+	 * @runTestsInSeparateProcesses
+	 * @preserveGlobalState disabled
 	 */
 	class TrialEligibilityTest extends TestCase {
 

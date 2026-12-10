@@ -491,7 +491,7 @@ class Cart {
 			if ( $cart_item['subscription']['trial'] ) {
 				$cart_item_data[] = array(
 					'key'    => __( 'Free Trial', 'subscription' ),
-					'value'  => $cart_item['subscription']['trial'],
+					'value'  => Helper::trial_phrase( $cart_item['subscription']['trial'] ),
 					'hidden' => true,
 					'__experimental_woocommerce_blocks_hidden' => false,
 				);
