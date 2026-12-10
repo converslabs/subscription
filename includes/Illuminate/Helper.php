@@ -1465,13 +1465,8 @@ class Helper {
 			return;
 		}
 
-		$stripe_supported_methods = Stripe::WPSUBS_SUPPORTED_METHODS;
-		$old_method               = $old_order->get_payment_method();
-		$is_stripe_pm             = ! empty( $old_method ) && in_array( $old_method, $stripe_supported_methods, true );
-
-		$has_stripe_meta = ! empty( $old_order->get_meta( '_stripe_customer_id' ) ) || ! empty( $old_order->get_meta( '_stripe_source_id' ) );
-
-		$stripe_enabled = ( ( $is_stripe_pm || $has_stripe_meta ) && $is_auto_renew && $is_global_auto_renew && subscrpt_is_auto_renew_enabled() );
+		// Stripe ids alone do not make an order Stripe's: WooPayments stores them too.
+		$stripe_enabled = ( Stripe::is_stripe_order( $old_order ) && $is_auto_renew && $is_global_auto_renew && subscrpt_is_auto_renew_enabled() );
 
 		if ( $stripe_enabled ) {
 			$new_order->update_meta_data( '_stripe_customer_id', $old_order->get_meta( '_stripe_customer_id' ) );
