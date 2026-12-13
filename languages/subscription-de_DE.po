@@ -6949,3 +6949,23 @@ msgstr "Abonnement aktiviert. Dies war seine letzte Zahlung, daher endet es mit 
 #, php-format
 msgid "Subscription ended after its billing length of %d payments. It will not renew."
 msgstr "Abonnement nach Ablauf seiner Laufzeit von %d Zahlungen beendet. Es wird nicht verlängert."
+
+#: includes/Frontend/Downloadable.php:84
+msgid "This download is no longer available because the subscription has ended."
+msgstr "Dieser Download ist nicht mehr verfügbar, da das Abonnement beendet ist."
+
+#: includes/Frontend/Downloadable.php:85
+msgid "Download unavailable"
+msgstr "Download nicht verfügbar"
+
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1000
+msgid "PayPal can only bill one unit of a subscription. Please set the subscription quantity to 1, or choose another payment method."
+msgstr "PayPal kann nur eine Einheit eines Abonnements abrechnen. Bitte setze die Menge des Abonnements auf 1 oder wähle eine andere Zahlungsmethode."
+
+#: includes/Admin/Integrations.php:469
+msgid "Renew subscriptions automatically with cards saved by WooPayments."
+msgstr "Verlängere Abonnements automatisch mit Karten, die in WooPayments gespeichert sind."
+
+#: includes/Frontend/ActionController.php:80
+msgid "The billing period of this subscription has ended, so it can no longer be reactivated. Please purchase the subscription again to continue."
+msgstr "Der Abrechnungszeitraum dieses Abonnements ist beendet, daher kann es nicht mehr reaktiviert werden. Bitte kaufe das Abonnement erneut, um fortzufahren."
