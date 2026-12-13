@@ -3,7 +3,7 @@ Contributors: converswp, shamsbd71, aushamim, parvezvai, jakariaistauk
 Tags: woocommerce subscriptions, subscriptions, recurring payments, stripe, payments
 Requires at least: 6.6
 Tested up to: 7.1
-Stable tag: 2.6.1
+Stable tag: 2.6.2
 Requires PHP: 7.4
 WC requires at least: 6.0
 WC tested up to: 11.3
@@ -323,6 +323,15 @@ Learn more: [WPSubscription Pro](https://wpsubscription.co/?utm_source=wporg&utm
 13. Subscription Health (Pro)
 
 == Changelog ==
+
+= 2.6.2 - Dec 13, 2026 =
+-   Fix: Recurring coupon discount inflated when prices include tax.
+-   Fix: Stripe renewals stuck in Pending payment.
+-   Fix: PayPal charges now match the order's trial, discount and coupon.
+-   Fix: Reactivating a subscription changed its payment dates.
+-   Fix: Add-to-cart links with an unknown plan used the plain price.
+-   Fix: Split-payment counting and trial pricing on variations.
+-   Fix: Missing German strings added.
 
 = 2.6.1 - Dec 6, 2026 =
 -   new: A German translation now ships with the plugin, so a German store shows the subscription screens in German instead of English.

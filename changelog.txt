@@ -1,5 +1,14 @@
 *** WPSubscription Changelog ***
 
+2026-12-13 - version 2.6.2
+* Fix: Recurring coupon discount inflated when prices include tax.
+* Fix: Stripe renewals stuck in Pending payment.
+* Fix: PayPal charges now match the order's trial, discount and coupon.
+* Fix: Reactivating a subscription changed its payment dates.
+* Fix: Add-to-cart links with an unknown plan used the plain price.
+* Fix: Split-payment counting and trial pricing on variations.
+* Fix: Missing German strings added.
+
 2026-12-06 - version 2.6.1
 * new: A German translation now ships with the plugin, so a German store shows the subscription screens in German instead of English.
 * fix: Billing interval and free-trial text now reads correctly in the store's language, so a 2-month plan shows '2 Monate' in German instead of '2 monats'.

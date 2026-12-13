@@ -507,21 +507,21 @@ msgstr "Mein Konto"
 #: includes/Admin/Integrations.php:66
 #: includes/Admin/Integrations.php:67
 #: includes/Admin/Integrations.php:83
-#: includes/Admin/Integrations.php:832
+#: includes/Admin/Integrations.php:858
 #: includes/Admin/views/integrations.php:161
 msgid "Integrations"
 msgstr "Integrationen"
 
 #: includes/Admin/Integrations.php:241
-#: includes/Admin/Integrations.php:496
-#: includes/Admin/Integrations.php:525
-#: includes/Admin/Integrations.php:554
-#: includes/Admin/Integrations.php:584
-#: includes/Admin/Integrations.php:614
-#: includes/Admin/Integrations.php:643
-#: includes/Admin/Integrations.php:673
-#: includes/Admin/Integrations.php:703
-#: includes/Admin/Integrations.php:732
+#: includes/Admin/Integrations.php:522
+#: includes/Admin/Integrations.php:551
+#: includes/Admin/Integrations.php:580
+#: includes/Admin/Integrations.php:610
+#: includes/Admin/Integrations.php:640
+#: includes/Admin/Integrations.php:669
+#: includes/Admin/Integrations.php:699
+#: includes/Admin/Integrations.php:729
+#: includes/Admin/Integrations.php:758
 #: includes/Admin/Settings.php:245
 msgid "Activate"
 msgstr "Aktivieren"
@@ -537,6 +537,7 @@ msgstr "Akzeptiere wiederkehrende Abonnementzahlungen direkt über PayPal."
 #: includes/Admin/Integrations.php:401
 #: includes/Admin/Integrations.php:431
 #: includes/Admin/Integrations.php:461
+#: includes/Admin/Integrations.php:486
 #: includes/Admin/Settings.php:51
 #: includes/Admin/Settings.php:52
 #: includes/Admin/Settings.php:374
@@ -553,12 +554,13 @@ msgstr "Wickle Abonnementzahlungen sicher mit Stripe ab."
 #: includes/Admin/Integrations.php:395
 #: includes/Admin/Integrations.php:425
 #: includes/Admin/Integrations.php:455
-#: includes/Admin/Integrations.php:490
-#: includes/Admin/Integrations.php:519
-#: includes/Admin/Integrations.php:578
-#: includes/Admin/Integrations.php:608
-#: includes/Admin/Integrations.php:667
-#: includes/Admin/Integrations.php:726
+#: includes/Admin/Integrations.php:480
+#: includes/Admin/Integrations.php:516
+#: includes/Admin/Integrations.php:545
+#: includes/Admin/Integrations.php:604
+#: includes/Admin/Integrations.php:634
+#: includes/Admin/Integrations.php:693
+#: includes/Admin/Integrations.php:752
 msgid "Install Now"
 msgstr "Jetzt installieren"
 
@@ -597,59 +599,59 @@ msgstr "Bezahle Abonnements sicher mit Xendit for WooCommerce."
 msgid "Pay for subscriptions securely with Paystack for WooCommerce."
 msgstr "Bezahle Abonnements sicher mit Paystack for WooCommerce."
 
-#: includes/Admin/Integrations.php:480
+#: includes/Admin/Integrations.php:506
 msgid "Restrict course access based on subscription status. Enroll and unenroll students automatically."
 msgstr "Beschränke den Kurszugang anhand des Abonnementstatus. Schreibe Teilnehmer automatisch ein und aus."
 
-#: includes/Admin/Integrations.php:501
-#: includes/Admin/Integrations.php:530
-#: includes/Admin/Integrations.php:559
-#: includes/Admin/Integrations.php:589
-#: includes/Admin/Integrations.php:678
+#: includes/Admin/Integrations.php:527
+#: includes/Admin/Integrations.php:556
+#: includes/Admin/Integrations.php:585
+#: includes/Admin/Integrations.php:615
+#: includes/Admin/Integrations.php:704
 msgid "Learn More"
 msgstr "Mehr erfahren"
 
-#: includes/Admin/Integrations.php:509
+#: includes/Admin/Integrations.php:535
 msgid "Connect subscriptions with LearnPress courses. Enroll users automatically when subscriptions are active."
 msgstr "Verbinde Abonnements mit LearnPress-Kursen. Benutzer werden automatisch eingeschrieben, wenn ihr Abonnement aktiv ist."
 
-#: includes/Admin/Integrations.php:538
+#: includes/Admin/Integrations.php:564
 msgid "Sync subscription status with LearnDash group enrollment and course access."
 msgstr "Synchronisiere den Abonnementstatus mit LearnDash-Gruppeneinschreibungen und Kurszugang."
 
-#: includes/Admin/Integrations.php:548
+#: includes/Admin/Integrations.php:574
 msgid "Get LearnDash"
 msgstr "LearnDash holen"
 
-#: includes/Admin/Integrations.php:568
+#: includes/Admin/Integrations.php:594
 msgid "Trigger email sequences and manage contacts based on subscription events and status changes."
 msgstr "Löse E-Mail-Sequenzen aus und verwalte Kontakte anhand von Abonnement-Ereignissen und Statusänderungen."
 
-#: includes/Admin/Integrations.php:598
+#: includes/Admin/Integrations.php:624
 msgid "Build powerful automations triggered by subscription events without writing any code."
 msgstr "Erstelle leistungsstarke Automatisierungen, die durch Abonnement-Ereignisse ausgelöst werden – ganz ohne Code."
 
-#: includes/Admin/Integrations.php:627
+#: includes/Admin/Integrations.php:653
 msgid "Sync subscription data with your CRM and marketing platforms through WP Fusion."
 msgstr "Synchronisiere Abonnementdaten über WP Fusion mit deinem CRM und deinen Marketing-Plattformen."
 
-#: includes/Admin/Integrations.php:637
+#: includes/Admin/Integrations.php:663
 msgid "Get WP Fusion"
 msgstr "WP Fusion holen"
 
-#: includes/Admin/Integrations.php:657
+#: includes/Admin/Integrations.php:683
 msgid "Add subscribers to MailPoet lists and trigger email automations based on subscription lifecycle events."
 msgstr "Füge Abonnenten zu MailPoet-Listen hinzu und löse E-Mail-Automatisierungen anhand von Ereignissen im Abonnement-Lebenszyklus aus."
 
-#: includes/Admin/Integrations.php:687
+#: includes/Admin/Integrations.php:713
 msgid "Issue and validate software licenses for subscription-based digital products."
 msgstr "Erstelle und prüfe Softwarelizenzen für digitale Produkte im Abonnement."
 
-#: includes/Admin/Integrations.php:697
+#: includes/Admin/Integrations.php:723
 msgid "Get Plugin"
 msgstr "Plugin holen"
 
-#: includes/Admin/Integrations.php:716
+#: includes/Admin/Integrations.php:742
 msgid "Generate and manage software license keys that are automatically tied to active subscriptions."
 msgstr "Erzeuge und verwalte Software-Lizenzschlüssel, die automatisch an aktive Abonnements gebunden sind."
 
@@ -1037,24 +1039,24 @@ msgstr[0] "Abrechnung pro %s"
 msgstr[1] "Abrechnung alle %s"
 
 #: includes/Admin/PlanPresenter.php:503
-#: includes/functions.php:1014
+#: includes/functions.php:1036
 msgid "Day"
 msgstr "Tag"
 
 #: includes/Admin/PlanPresenter.php:504
-#: includes/functions.php:1018
+#: includes/functions.php:1040
 msgid "Week"
 msgstr "Woche"
 
 #: includes/Admin/PlanPresenter.php:505
 #: includes/Admin/PlanPresenter.php:509
 #: includes/Admin/ProductPageSettings.php:305
-#: includes/functions.php:1022
+#: includes/functions.php:1044
 msgid "Month"
 msgstr "Monat"
 
 #: includes/Admin/PlanPresenter.php:506
-#: includes/functions.php:1026
+#: includes/functions.php:1048
 msgid "Year"
 msgstr "Jahr"
 
@@ -1241,7 +1243,7 @@ msgstr "Wiederkehrende Lieferung"
 
 #: includes/Admin/Plans.php:230
 #: includes/Admin/views/plans/modal-create.php:32
-#: includes/functions.php:661
+#: includes/functions.php:682
 #: templates/myaccount/single.php:207
 msgid "Split Payment"
 msgstr "Ratenzahlung"
@@ -3029,8 +3031,8 @@ msgid "Renew Date"
 msgstr "Verlängerungsdatum"
 
 #: includes/Admin/views/health-preview.php:283
-#: includes/functions.php:902
-#: includes/Illuminate/Helper.php:506
+#: includes/functions.php:924
+#: includes/Illuminate/Helper.php:508
 msgid "Renewal Order"
 msgstr "Verlängerungsbestellung"
 
@@ -3176,8 +3178,8 @@ msgstr "Nur manuelle Verlängerungen"
 #: includes/Admin/views/onboarding-wizard.php:37
 #: includes/Admin/views/onboarding-wizard.php:499
 #: includes/Admin/views/related-subscriptions.php:26
-#: includes/functions.php:668
-#: includes/Illuminate/Order.php:194
+#: includes/functions.php:689
+#: includes/Illuminate/Order.php:208
 #: templates/myaccount/single.php:209
 #: assets/js/admin/onboarding-wizard.js:296
 msgid "Recurring"
@@ -4013,7 +4015,7 @@ msgid "Customize the button label shown on the product or shop page. Default is 
 msgstr "Passe die Button-Beschriftung auf der Produkt- oder Shopseite an. Standard ist \"Abonnieren\""
 
 #: includes/Admin/views/product-classic-fields.php:66
-#: includes/Frontend/Cart.php:612
+#: includes/Frontend/Cart.php:636
 msgid "Allow User Cancellation?"
 msgstr "Kündigung durch Benutzer erlauben?"
 
@@ -4497,7 +4499,7 @@ msgstr "Nächstes Zahlungsdatum"
 msgid "Next payment date"
 msgstr "Nächstes Zahlungsdatum"
 
-#: includes/functions.php:630
+#: includes/functions.php:651
 msgid "Later renewals follow from the new date."
 msgstr "Spätere Verlängerungen richten sich nach dem neuen Datum."
 
@@ -4510,7 +4512,7 @@ msgid "Customer Details"
 msgstr "Kundendetails"
 
 #: includes/Admin/views/subscription-details.php:757
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:2242
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:2610
 msgid "Order not found."
 msgstr "Bestellung nicht gefunden."
 
@@ -4918,173 +4920,173 @@ msgstr "Das Zuordnen von Plänen zu Produktvarianten erfordert Subscription Pro.
 msgid "Not found."
 msgstr "Nicht gefunden."
 
-#: includes/Frontend/ActionController.php:42
-#: includes/Frontend/ActionController.php:58
+#: includes/Frontend/ActionController.php:43
+#: includes/Frontend/ActionController.php:59
 msgid "You don't have permission to modify this subscription. If you believe this is an error, please contact support."
 msgstr "Du hast keine Berechtigung, dieses Abonnement zu ändern. Wenn du glaubst, dass dies ein Fehler ist, wende dich bitte an den Support."
 
-#: includes/Frontend/ActionController.php:72
-#: includes/Frontend/ActionController.php:108
+#: includes/Frontend/ActionController.php:73
+#: includes/Frontend/ActionController.php:116
 msgid "This action is not available for this subscription."
 msgstr "Diese Aktion ist für dieses Abonnement nicht verfügbar."
 
-#: includes/Frontend/ActionController.php:80
-#: includes/Frontend/ActionController.php:116
-#: includes/Frontend/Cart.php:952
+#: includes/Frontend/ActionController.php:88
+#: includes/Frontend/ActionController.php:124
+#: includes/Frontend/Cart.php:976
 msgid "This subscription has reached its maximum payment limit and cannot be renewed further."
 msgstr "Dieses Abonnement hat die maximale Anzahl an Zahlungen erreicht und kann nicht weiter verlängert werden."
 
-#: includes/Frontend/Cart.php:89
-#: includes/Frontend/Cart.php:124
+#: includes/Frontend/Cart.php:96
+#: includes/Frontend/Cart.php:131
 msgid "This product cannot be added to the cart."
 msgstr "Dieses Produkt kann nicht in den Warenkorb gelegt werden."
 
-#: includes/Frontend/Cart.php:120
+#: includes/Frontend/Cart.php:127
 msgid "You cannot purchase multiple different subscriptions at once. Remove the subscription already in your cart to switch plans."
 msgstr "Du kannst nicht mehrere verschiedene Abonnements gleichzeitig kaufen. Entferne das Abonnement, das bereits in deinem Warenkorb liegt, um den Plan zu wechseln."
 
-#: includes/Frontend/Cart.php:192
+#: includes/Frontend/Cart.php:199
 msgid "You cannot purchase a subscription and a non-subscription product at the same time."
 msgstr "Du kannst nicht gleichzeitig ein Abonnement und ein Produkt ohne Abonnement kaufen."
 
-#: includes/Frontend/Cart.php:202
-#: includes/Frontend/Cart.php:286
+#: includes/Frontend/Cart.php:209
+#: includes/Frontend/Cart.php:293
 msgid "You cannot purchase multiple subscriptions at the same time."
 msgstr "Du kannst nicht mehrere Abonnements gleichzeitig kaufen."
 
-#: includes/Frontend/Cart.php:206
+#: includes/Frontend/Cart.php:213
 msgid "You cannot purchase a subscription along with other products. Please remove other products from your cart first."
 msgstr "Du kannst kein Abonnement zusammen mit anderen Produkten kaufen. Bitte entferne zuerst die anderen Produkte aus deinem Warenkorb."
 
-#: includes/Frontend/Cart.php:302
+#: includes/Frontend/Cart.php:309
 msgid "You cannot purchase multiple different subscriptions at once. Would you like to switch your current subscription?"
 msgstr "Du kannst nicht mehrere verschiedene Abonnements gleichzeitig kaufen. Möchtest du dein aktuelles Abonnement wechseln?"
 
-#: includes/Frontend/Cart.php:304
+#: includes/Frontend/Cart.php:311
 msgid "Yes, switch"
 msgstr "Ja, wechseln"
 
-#: includes/Frontend/Cart.php:306
+#: includes/Frontend/Cart.php:313
 msgid "No, keep my cart"
 msgstr "Nein, Warenkorb behalten"
 
-#: includes/Frontend/Cart.php:327
+#: includes/Frontend/Cart.php:334
 msgid "That subscription switch link has expired. Please try adding the subscription again."
 msgstr "Dieser Link zum Wechseln des Abonnements ist abgelaufen. Bitte versuche erneut, das Abonnement hinzuzufügen."
 
-#: includes/Frontend/Cart.php:340
+#: includes/Frontend/Cart.php:347
 msgid "Your cart was left unchanged."
 msgstr "Dein Warenkorb wurde nicht verändert."
 
-#: includes/Frontend/Cart.php:370
+#: includes/Frontend/Cart.php:377
 msgid "Your subscription was switched. The previous subscription was removed from your cart."
 msgstr "Dein Abonnement wurde gewechselt. Das vorherige Abonnement wurde aus deinem Warenkorb entfernt."
 
-#: includes/Frontend/Cart.php:416
+#: includes/Frontend/Cart.php:423
 msgid "That subscription is already in your cart — its quantity has been updated."
 msgstr "Dieses Abonnement liegt bereits in deinem Warenkorb – die Menge wurde aktualisiert."
 
-#: includes/Frontend/Cart.php:469
+#: includes/Frontend/Cart.php:493
 msgid "Free Trial"
 msgstr "Kostenlose Testphase"
 
-#: includes/Frontend/Cart.php:511
-#: includes/Frontend/Cart.php:516
-#: includes/Frontend/Cart.php:521
+#: includes/Frontend/Cart.php:535
+#: includes/Frontend/Cart.php:540
+#: includes/Frontend/Cart.php:545
 msgid "An item which is no longer available was removed from your cart."
 msgstr "Ein nicht mehr verfügbarer Artikel wurde aus deinem Warenkorb entfernt."
 
-#: includes/Frontend/Cart.php:562
+#: includes/Frontend/Cart.php:586
 msgid "List of recurring totals in cart."
 msgstr "Liste der wiederkehrenden Summen im Warenkorb."
 
-#: includes/Frontend/Cart.php:567
+#: includes/Frontend/Cart.php:591
 msgid "price of the subscription, after any discount that applies to renewals."
 msgstr "Preis des Abonnements nach allen Rabatten, die für Verlängerungen gelten."
 
-#: includes/Frontend/Cart.php:572
+#: includes/Frontend/Cart.php:596
 msgid "price of the subscription before any discount."
 msgstr "Preis des Abonnements vor Rabatten."
 
-#: includes/Frontend/Cart.php:577
+#: includes/Frontend/Cart.php:601
 msgid "amount charged today, after all discounts."
 msgstr "Heute berechneter Betrag nach allen Rabatten."
 
-#: includes/Frontend/Cart.php:582
+#: includes/Frontend/Cart.php:606
 msgid "Whether a discount applies to renewals."
 msgstr "Ob ein Rabatt für Verlängerungen gilt."
 
-#: includes/Frontend/Cart.php:587
+#: includes/Frontend/Cart.php:611
 msgid "Whether a discount applies to the first payment only."
 msgstr "Ob ein Rabatt nur für die erste Zahlung gilt."
 
-#: includes/Frontend/Cart.php:592
+#: includes/Frontend/Cart.php:616
 msgid "Number of payments the recurring discount covers. 0 means unlimited."
 msgstr "Anzahl der Zahlungen, für die der wiederkehrende Rabatt gilt. 0 bedeutet unbegrenzt."
 
-#: includes/Frontend/Cart.php:597
+#: includes/Frontend/Cart.php:621
 msgid "time of the subscription."
 msgstr "Zeitraum des Abonnements."
 
-#: includes/Frontend/Cart.php:602
+#: includes/Frontend/Cart.php:626
 msgid "type of the subscription."
 msgstr "Typ des Abonnements."
 
-#: includes/Frontend/Cart.php:607
+#: includes/Frontend/Cart.php:631
 msgid "price of the subscription description."
 msgstr "Preisbeschreibung des Abonnements."
 
-#: includes/Frontend/Cart.php:617
-#: includes/Frontend/Cart.php:719
+#: includes/Frontend/Cart.php:641
+#: includes/Frontend/Cart.php:743
 msgid "Maximum Total Payments"
 msgstr "Maximale Anzahl an Zahlungen"
 
-#: includes/Frontend/Cart.php:622
+#: includes/Frontend/Cart.php:646
 msgid "Total price for a split-payment plan (entered plan price)."
 msgstr "Gesamtpreis eines Ratenzahlungsplans (eingegebener Planpreis)."
 
-#: includes/Frontend/Cart.php:658
-#: includes/Frontend/Cart.php:872
+#: includes/Frontend/Cart.php:682
+#: includes/Frontend/Cart.php:896
 #: includes/Frontend/Order.php:119
 msgid "Next billing on"
 msgstr "Nächste Abrechnung am"
 
-#: includes/Frontend/Cart.php:659
-#: includes/Frontend/Cart.php:871
+#: includes/Frontend/Cart.php:683
+#: includes/Frontend/Cart.php:895
 #: includes/Frontend/Order.php:136
 #: includes/Illuminate/views/subscription-table.php:81
 msgid "First billing on"
 msgstr "Erste Abrechnung am"
 
-#: includes/Frontend/Cart.php:694
+#: includes/Frontend/Cart.php:718
 msgid "time of the subscription type."
 msgstr "Zeitraum des Abonnementtyps."
 
-#: includes/Frontend/Cart.php:699
+#: includes/Frontend/Cart.php:723
 msgid "the subscription type."
 msgstr "Typ des Abonnements."
 
-#: includes/Frontend/Cart.php:704
+#: includes/Frontend/Cart.php:728
 msgid "the subscription trial."
 msgstr "Testphase des Abonnements."
 
-#: includes/Frontend/Cart.php:709
+#: includes/Frontend/Cart.php:733
 msgid "Signup Fee amount."
 msgstr "Betrag der Anmeldegebühr."
 
-#: includes/Frontend/Cart.php:714
+#: includes/Frontend/Cart.php:738
 msgid "Recurring amount."
 msgstr "Wiederkehrender Betrag."
 
-#: includes/Frontend/Cart.php:858
-#: includes/Frontend/Cart.php:859
+#: includes/Frontend/Cart.php:882
+#: includes/Frontend/Cart.php:883
 #: build/index.js:7
 #: src/index.js:89
 msgid "Recurring totals"
 msgstr "Wiederkehrende Summen"
 
 #. translators: 1: amount paid today, 2: amount charged on each renewal.
-#: includes/Frontend/Cart.php:886
+#: includes/Frontend/Cart.php:910
 #: build/index.js:10
 #: src/index.js:142
 #, php-format,js-format
@@ -5092,21 +5094,21 @@ msgid "You pay %1$s today. %2$s will be charged from the next renewal."
 msgstr "Du zahlst heute %1$s. Ab der nächsten Verlängerung werden %2$s berechnet."
 
 #. translators: 1: number of discounted payments, 2: full price charged afterwards.
-#: includes/Frontend/Cart.php:902
+#: includes/Frontend/Cart.php:926
 #: build/index.js:13
 #: src/index.js:155
 #, php-format,js-format
 msgid "Discount applies to your first %1$s payments. After that, %2$s."
 msgstr "Der Rabatt gilt für deine ersten %1$s Zahlungen. Danach %2$s."
 
-#: includes/Frontend/Cart.php:913
+#: includes/Frontend/Cart.php:937
 #: build/index.js:13
 #: src/index.js:166
 msgid "You can cancel subscription at any time!"
 msgstr "Du kannst das Abonnement jederzeit kündigen!"
 
 #. translators: 1: number of installments, 2: total amount.
-#: includes/Frontend/Cart.php:924
+#: includes/Frontend/Cart.php:948
 #: build/index.js:16
 #: src/index.js:175
 #, php-format,js-format
@@ -5267,35 +5269,35 @@ msgstr "Angebot"
 msgid "One Time Purchase"
 msgstr "Einmalkauf"
 
-#: includes/functions.php:901
+#: includes/functions.php:923
 msgid "New Subscription Order"
 msgstr "Neue Abonnement-Bestellung"
 
-#: includes/Illuminate/Action.php:102
+#: includes/Illuminate/Action.php:103
 msgid "Subscription completed. All payments made."
 msgstr "Abonnement abgeschlossen. Alle Zahlungen geleistet."
 
-#: includes/Illuminate/Action.php:122
+#: includes/Illuminate/Action.php:123
 msgid "Subscription is Expired"
 msgstr "Abonnement ist abgelaufen"
 
-#: includes/Illuminate/Action.php:144
+#: includes/Illuminate/Action.php:146
 msgid "Subscription activated. Next payment due date set."
 msgstr "Abonnement aktiviert. Fälligkeitsdatum der nächsten Zahlung festgelegt."
 
-#: includes/Illuminate/Action.php:164
+#: includes/Illuminate/Action.php:172
 msgid "Subscription is pending."
 msgstr "Abonnement ist ausstehend."
 
-#: includes/Illuminate/Action.php:184
+#: includes/Illuminate/Action.php:192
 msgid "Subscription is Cancelled."
 msgstr "Abonnement ist gekündigt."
 
-#: includes/Illuminate/Action.php:209
+#: includes/Illuminate/Action.php:217
 msgid "Subscription is On Hold. Access suspended after payment failure."
 msgstr "Abonnement ist angehalten. Zugriff nach fehlgeschlagener Zahlung gesperrt."
 
-#: includes/Illuminate/Action.php:229
+#: includes/Illuminate/Action.php:237
 msgid "Subscription is Pending Cancellation."
 msgstr "Kündigung des Abonnements ausstehend."
 
@@ -5305,7 +5307,7 @@ msgid "Subscription early renewal order creation failed due to product deletion 
 msgstr "Die Bestellung zur vorzeitigen Verlängerung des Abonnements konnte nicht erstellt werden, da das Produkt gelöscht wurde!"
 
 #: includes/Illuminate/AutoRenewal.php:118
-#: includes/Illuminate/Helper.php:1129
+#: includes/Illuminate/Helper.php:1136
 msgid "The subscription reached its maximum number of payments, so it was not renewed."
 msgstr "Das Abonnement hat die maximale Anzahl an Zahlungen erreicht und wurde daher nicht verlängert."
 
@@ -5630,162 +5632,162 @@ msgstr "PayPal-Webhook empfangen [%s]. Bestellung nicht gefunden. Wird für eine
 msgid "PayPal webhook received [%s]. No actions taken."
 msgstr "PayPal-Webhook empfangen [%s]. Keine Aktionen ausgeführt."
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:958
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:964
 msgid "PayPal can only bill one subscription per order. Please check out each subscription separately."
 msgstr "PayPal kann pro Bestellung nur ein Abonnement abrechnen. Bitte schließe jedes Abonnement einzeln ab."
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1037
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1024
 msgid "PayPal cannot bill this order total. Please choose another payment method or check out the subscription separately."
 msgstr "PayPal kann diesen Bestellbetrag nicht abrechnen. Bitte wähle eine andere Zahlungsmethode oder schließe das Abonnement separat ab."
 
 #. translators: %s: transaction id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1286
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1306
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1315
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1335
 #, php-format
 msgid "Transaction webhook [PAYMENT.SALE.COMPLETED] already processed for transaction #%s. Skipping."
 msgstr "Transaktions-Webhook [PAYMENT.SALE.COMPLETED] wurde für Transaktion #%s bereits verarbeitet. Wird übersprungen."
 
 #. translators: %s: transaction id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1316
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1345
 #, php-format
 msgid "PayPal signup payment recorded by webhook. Transaction ID: %s"
 msgstr "PayPal-Anmeldezahlung per Webhook erfasst. Transaktions-ID: %s"
 
 #. translators: %s: transaction id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1321
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1350
 #, php-format
 msgid "Transaction webhook [PAYMENT.SALE.COMPLETED] recorded signup transaction #%s on the subscription order."
 msgstr "Transaktions-Webhook [PAYMENT.SALE.COMPLETED] hat die Anmeldetransaktion #%s für die Abonnement-Bestellung erfasst."
 
 #. translators: %s: transaction id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1331
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1339
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1360
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1368
 #, php-format
 msgid "Renewal order created by PayPal webhook. Transaction ID: %s"
 msgstr "Verlängerungsbestellung per PayPal-Webhook erstellt. Transaktions-ID: %s"
 
 #. translators: %1$s: event; %2$s: subscription id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1352
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1409
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1381
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1438
 #, php-format
 msgid "Transaction webhook received [%1$s]. No order found for subscription #%2$s."
 msgstr "Transaktions-Webhook empfangen [%1$s]. Keine Bestellung für Abonnement #%2$s gefunden."
 
 #. translators: %s: subscription id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1364
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1393
 #, php-format
 msgid "Transaction webhook received [PAYMENT.SALE.COMPLETED]. Failed to create renewal order for subscription #%s."
 msgstr "Transaktions-Webhook empfangen [PAYMENT.SALE.COMPLETED]. Verlängerungsbestellung für Abonnement #%s konnte nicht erstellt werden."
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1377
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1406
 msgid "PayPal transaction ID recorded by webhook."
 msgstr "PayPal-Transaktions-ID per Webhook erfasst."
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1381
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1410
 #, php-format
 msgid "Transaction webhook received [%s]. Order already completed; transaction ID updated."
 msgstr "Transaktions-Webhook empfangen [%s]. Bestellung bereits abgeschlossen; Transaktions-ID aktualisiert."
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1387
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1416
 msgid "Payment completed by paypal webhook."
 msgstr "Zahlung per PayPal-Webhook abgeschlossen."
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1391
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1420
 #, php-format
 msgid "Transaction webhook received [%s]. Payment completed."
 msgstr "Transaktions-Webhook empfangen [%s]. Zahlung abgeschlossen."
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1395
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1424
 msgid "Failed to complete payment. Requested by paypal webhook."
 msgstr "Zahlung konnte nicht abgeschlossen werden. Angefordert durch PayPal-Webhook."
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1399
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1428
 #, php-format
 msgid "Transaction webhook received [%s]. Payment completion failed."
 msgstr "Transaktions-Webhook empfangen [%s]. Abschluss der Zahlung fehlgeschlagen."
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1428
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1457
 msgid "Full payment refunded by PayPal webhook."
 msgstr "Vollständige Zahlung per PayPal-Webhook erstattet."
 
 #. translators: %s: refunded amount.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1431
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1460
 #, php-format
 msgid "Partial payment refunded by PayPal webhook. Amount: %s"
 msgstr "Teilzahlung per PayPal-Webhook erstattet. Betrag: %s"
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1438
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1467
 #, php-format
 msgid "Transaction webhook received [%s]. Payment refunded."
 msgstr "Transaktions-Webhook empfangen [%s]. Zahlung erstattet."
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1446
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1475
 #, php-format
 msgid "Transaction webhook received [%s]. No actions taken."
 msgstr "Transaktions-Webhook empfangen [%s]. Keine Aktionen ausgeführt."
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1476
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1505
 #, php-format
 msgid "Subscription webhook received [%s]. Subscription not found. Attempting to get from order item."
 msgstr "Abonnement-Webhook empfangen [%s]. Abonnement nicht gefunden. Versuche, es über den Bestellartikel zu ermitteln."
 
 #. translators: %s: subscription id.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1492
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1521
 #, php-format
 msgid "Subscription found [ID: %s]. Processing webhook."
 msgstr "Abonnement gefunden [ID: %s]. Webhook wird verarbeitet."
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1507
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1536
 #, php-format
 msgid "Subscription webhook received [%s]. Subscription not found. Stopping Process."
 msgstr "Abonnement-Webhook empfangen [%s]. Abonnement nicht gefunden. Vorgang wird abgebrochen."
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1527
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1556
 msgid "Subscription activated by PayPal webhook."
 msgstr "Abonnement per PayPal-Webhook aktiviert."
 
 #. translators: %s: alert name.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1533
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1550
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1567
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1575
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1562
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1579
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1596
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1604
 #, php-format
 msgid "Subscription webhook received [%s]. No actions taken."
 msgstr "Abonnement-Webhook empfangen [%s]. Keine Aktionen ausgeführt."
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1544
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1573
 msgid "Subscription expired by PayPal webhook."
 msgstr "Abonnement per PayPal-Webhook als abgelaufen markiert."
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:1561
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:1590
 msgid "Subscription cancelled by PayPal webhook."
 msgstr "Abonnement per PayPal-Webhook gekündigt."
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:2067
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:2435
 msgid "PayPal Product Creation Error: Product data is incomplete. Name and type are required."
 msgstr "Fehler bei der PayPal-Produkterstellung: Die Produktdaten sind unvollständig. Name und Typ sind erforderlich."
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:2247
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:2615
 msgid "PayPal capture ID not found on this order."
 msgstr "PayPal-Capture-ID für diese Bestellung nicht gefunden."
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:2299
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:2667
 msgid "The refund is larger than what is left to refund on this order's PayPal payments."
 msgstr "Die Erstattung ist höher als der Betrag, der von den PayPal-Zahlungen dieser Bestellung noch erstattet werden kann."
 
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:2317
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:2685
 msgid "Failed to get PayPal access token."
 msgstr "PayPal-Zugriffstoken konnte nicht abgerufen werden."
 
 #. translators: %s: PayPal refund ID.
-#: includes/Illuminate/Gateways/Paypal/Paypal.php:2354
+#: includes/Illuminate/Gateways/Paypal/Paypal.php:2722
 #, php-format
 msgid "PayPal refund initiated. Refund ID: %s"
 msgstr "PayPal-Erstattung eingeleitet. Erstattungs-ID: %s"
@@ -5820,24 +5822,24 @@ msgstr "PayPal hält die Verlängerungszahlung zur Prüfung zurück."
 msgid "PayPal returned capture status \"%s\"."
 msgstr "PayPal hat den Capture-Status „%s“ zurückgegeben."
 
-#: includes/Illuminate/Gateways/Stripe/Stripe.php:130
+#: includes/Illuminate/Gateways/Stripe/Stripe.php:142
 msgid "SEPA Direct Debit"
 msgstr "SEPA-Lastschrift"
 
-#: includes/Illuminate/Gateways/Stripe/Stripe.php:192
+#: includes/Illuminate/Gateways/Stripe/Stripe.php:233
 msgid "Customer not found"
 msgstr "Kunde nicht gefunden"
 
-#: includes/Illuminate/Gateways/Stripe/Stripe.php:221
+#: includes/Illuminate/Gateways/Stripe/Stripe.php:262
 msgid "The subscription renewal payment could not be completed automatically. Customer authentication may be required."
 msgstr "Die Verlängerungszahlung des Abonnements konnte nicht automatisch abgeschlossen werden. Möglicherweise ist eine Authentifizierung des Kunden erforderlich."
 
-#: includes/Illuminate/Gateways/Stripe/Stripe.php:708
+#: includes/Illuminate/Gateways/Stripe/Stripe.php:749
 msgid "Stripe did not attach a customer to this payment, so no reusable payment method was stored. Automatic renewal will fail until the customer saves a payment method."
 msgstr "Stripe hat dieser Zahlung keinen Kunden zugeordnet, daher wurde keine wiederverwendbare Zahlungsmethode gespeichert. Die automatische Verlängerung schlägt fehl, bis der Kunde eine Zahlungsmethode speichert."
 
 #. translators: %1$s first name, %2$s last name, %3$s username.
-#: includes/Illuminate/Gateways/Stripe/Stripe.php:777
+#: includes/Illuminate/Gateways/Stripe/Stripe.php:818
 #, php-format
 msgid "Name: %1$s %2$s, Username: %3$s"
 msgstr "Name: %1$s %2$s, Benutzername: %3$s"
@@ -5928,163 +5930,163 @@ msgstr "Mit deiner E-Mail-Adresse ist bereits ein Konto registriert. Bitte <stro
 #. translators: %s: trial period.
 #: includes/Admin/Product.php:55
 #: includes/Frontend/Product.php:355
-#: includes/Illuminate/Helper.php:435
+#: includes/Illuminate/Helper.php:437
 #, php-format
 msgid "+ %s free trial!"
 msgstr "+ %s kostenlose Testphase!"
 
 #. translators: %1$s: order id, %2$d: payment number, %3$d: total payments
-#: includes/Illuminate/Helper.php:494
+#: includes/Illuminate/Helper.php:496
 #, php-format
 msgid "Split payment installment %2$d of %3$d. Order %1$s created for subscription."
 msgstr "Ratenzahlung %2$d von %3$d. Bestellung %1$s für das Abonnement erstellt."
 
-#: includes/Illuminate/Helper.php:499
+#: includes/Illuminate/Helper.php:501
 msgid "Split Payment - Renewal"
 msgstr "Ratenzahlung – Verlängerung"
 
 #. translators: order id.
-#: includes/Illuminate/Helper.php:503
+#: includes/Illuminate/Helper.php:505
 #, php-format
 msgid "The order %s has been created for the subscription"
 msgstr "Die Bestellung %s wurde für das Abonnement erstellt"
 
 #. translators: %1$s: order id, %2$d: max payments
-#: includes/Illuminate/Helper.php:590
+#: includes/Illuminate/Helper.php:592
 #, php-format
 msgid "Split payment subscription created successfully. Order: %1$s. Total installments: %2$d."
 msgstr "Abonnement mit Ratenzahlung erfolgreich erstellt. Bestellung: %1$s. Raten insgesamt: %2$d."
 
-#: includes/Illuminate/Helper.php:594
+#: includes/Illuminate/Helper.php:596
 msgid "Split Payment - New Subscription"
 msgstr "Ratenzahlung – Neues Abonnement"
 
 #. translators: Order Id.
-#: includes/Illuminate/Helper.php:598
+#: includes/Illuminate/Helper.php:600
 #, php-format
 msgid "Subscription successfully created. Order is %s"
 msgstr "Abonnement erfolgreich erstellt. Bestellung: %s"
 
-#: includes/Illuminate/Helper.php:601
+#: includes/Illuminate/Helper.php:603
 #: includes/Illuminate/Post.php:90
 msgid "New Subscription"
 msgstr "Neues Abonnement"
 
 #. translators: 1: discounted recurring amount, 2: original amount before the discount.
-#: includes/Illuminate/Helper.php:1033
+#: includes/Illuminate/Helper.php:1040
 #, php-format
 msgid "%1$s (discounted from %2$s)"
 msgstr "%1$s (reduziert von %2$s)"
 
 #. translators: %d: order ID.
-#: includes/Illuminate/Helper.php:1156
+#: includes/Illuminate/Helper.php:1163
 #, php-format
 msgid "Its order #%d is in the trash, and no other completed order is linked to it."
 msgstr "Die zugehörige Bestellung #%d liegt im Papierkorb, und keine andere abgeschlossene Bestellung ist damit verknüpft."
 
 #. translators: 1: order ID, 2: order status.
-#: includes/Illuminate/Helper.php:1159
+#: includes/Illuminate/Helper.php:1166
 #, php-format
 msgid "Its order #%1$d is %2$s, not completed, and no other completed order is linked to it."
 msgstr "Die zugehörige Bestellung #%1$d hat den Status %2$s, ist nicht abgeschlossen, und keine andere abgeschlossene Bestellung ist damit verknüpft."
 
 #. translators: %d: order ID.
-#: includes/Illuminate/Helper.php:1162
+#: includes/Illuminate/Helper.php:1169
 #, php-format
 msgid "Its order #%d no longer exists, and no other completed order is linked to it."
 msgstr "Die zugehörige Bestellung #%d existiert nicht mehr, und keine andere abgeschlossene Bestellung ist damit verknüpft."
 
 #. translators: 1: order item ID, 2: order ID.
-#: includes/Illuminate/Helper.php:1171
+#: includes/Illuminate/Helper.php:1178
 #, php-format
 msgid "Item #%1$d is no longer on order #%2$d."
 msgstr "Artikel #%1$d ist nicht mehr in Bestellung #%2$d enthalten."
 
 #. translators: 1: renewal order ID, 2: error message.
-#: includes/Illuminate/Helper.php:1220
+#: includes/Illuminate/Helper.php:1227
 #, php-format
 msgid "Renewal order #%1$d was created but could not be completed: %2$s"
 msgstr "Verlängerungsbestellung #%1$d wurde erstellt, konnte aber nicht abgeschlossen werden: %2$s"
 
 #. translators: %d: renewal order ID.
-#: includes/Illuminate/Helper.php:1230
+#: includes/Illuminate/Helper.php:1237
 #, php-format
 msgid "Renewal order #%d created."
 msgstr "Verlängerungsbestellung #%d erstellt."
 
 #. translators: %s: URL of the order payment page.
-#: includes/Illuminate/Helper.php:1233
+#: includes/Illuminate/Helper.php:1240
 #, php-format
 msgid "Please <a href=\"%s\">pay now</a>."
 msgstr "Bitte <a href=\"%s\">jetzt bezahlen</a>."
 
 #. translators: %s: why the renewal order was not created.
-#: includes/Illuminate/Helper.php:1540
+#: includes/Illuminate/Helper.php:1542
 #, php-format
 msgid "Renewal failed. %s"
 msgstr "Verlängerung fehlgeschlagen. %s"
 
-#: includes/Illuminate/Helper.php:1751
+#: includes/Illuminate/Helper.php:1753
 msgid "The renewal price could not be set. The product's default renewal variation may have been deleted."
 msgstr "Der Verlängerungspreis konnte nicht festgelegt werden. Möglicherweise wurde die Standard-Verlängerungsvariante des Produkts gelöscht."
 
-#: includes/Illuminate/Helper.php:1752
+#: includes/Illuminate/Helper.php:1754
 msgid "The subscribed product no longer exists."
 msgstr "Das abonnierte Produkt existiert nicht mehr."
 
 #. translators: 1: order item ID, 2: order ID.
-#: includes/Illuminate/Helper.php:1759
+#: includes/Illuminate/Helper.php:1761
 #, php-format
 msgid "Item #%1$d on order #%2$d has no billing interval saved."
 msgstr "Für Artikel #%1$d in Bestellung #%2$d ist kein Abrechnungsintervall gespeichert."
 
 #. translators: %s: WooCommerce error message.
-#: includes/Illuminate/Helper.php:1773
+#: includes/Illuminate/Helper.php:1775
 #, php-format
 msgid "WooCommerce could not create the order: %s"
 msgstr "WooCommerce konnte die Bestellung nicht erstellen: %s"
 
-#: includes/Illuminate/Helper.php:1778
+#: includes/Illuminate/Helper.php:1780
 msgid "WooCommerce could not save the new order. The WooCommerce log has the error."
 msgstr "WooCommerce konnte die neue Bestellung nicht speichern. Der Fehler steht im WooCommerce-Log."
 
 #. translators: %s: error message.
-#: includes/Illuminate/Helper.php:1801
+#: includes/Illuminate/Helper.php:1803
 #, php-format
 msgid "An error stopped the order being created: %s"
 msgstr "Ein Fehler hat die Erstellung der Bestellung verhindert: %s"
 
-#: includes/Illuminate/Helper.php:1825
+#: includes/Illuminate/Helper.php:1827
 msgid "Subscription renewal isn't possible due to previous order not completed or deletion."
 msgstr "Die Verlängerung des Abonnements ist nicht möglich, da die vorherige Bestellung nicht abgeschlossen oder gelöscht wurde."
 
 #. translators: %1$d: payment number, %2$d: total payments, %3$s: amount, %4$s: currency
-#: includes/Illuminate/Order.php:411
+#: includes/Illuminate/Order.php:425
 #, php-format
 msgid "Split payment %1$d of %2$d received (%3$s %4$s). Initial access granted."
 msgstr "Rate %1$d von %2$d erhalten (%3$s %4$s). Erstzugang gewährt."
 
-#: includes/Illuminate/Order.php:417
+#: includes/Illuminate/Order.php:431
 msgid "Split Payment - Initial"
 msgstr "Ratenzahlung – Erstzahlung"
 
 #. translators: %1$d: payment number, %2$d: total payments, %3$s: amount, %4$s: currency, %5$d: remaining
-#: includes/Illuminate/Order.php:421
+#: includes/Illuminate/Order.php:435
 #, php-format
 msgid "Split payment %1$d of %2$d received (%3$s %4$s). %5$d payments remaining."
 msgstr "Rate %1$d von %2$d erhalten (%3$s %4$s). Noch %5$d Zahlungen ausstehend."
 
-#: includes/Illuminate/Order.php:428
+#: includes/Illuminate/Order.php:442
 msgid "Split Payment - Installment"
 msgstr "Ratenzahlung – Rate"
 
 #. translators: %1$d: payment number, %2$d: total payments, %3$d: subscription id
-#: includes/Illuminate/Order.php:447
+#: includes/Illuminate/Order.php:461
 #, php-format
 msgid "Split payment %1$d of %2$d received for subscription #%3$d"
 msgstr "Rate %1$d von %2$d für Abonnement #%3$d erhalten"
 
-#: includes/Illuminate/Order.php:502
+#: includes/Illuminate/Order.php:516
 msgid "Subscription order with trial."
 msgstr "Abonnement-Bestellung mit Testphase."
 
@@ -6887,8 +6889,8 @@ msgstr[0] "%s Jahr"
 msgstr[1] "%s Jahre"
 
 #. translators: %s: trial length, e.g. "30 days".
-#: includes/Illuminate/Helper.php:392
-#: includes/Illuminate/Order.php:254
+#: includes/Illuminate/Helper.php:394
+#: includes/Illuminate/Order.php:268
 #, php-format
 msgid "+ Got %s free trial!"
 msgstr "+ %s kostenlose Testphase!"
@@ -6919,28 +6921,28 @@ msgstr "Enddatum von %3$s von %1$s auf %2$s geändert."
 #. translators: %s: date the subscription ends
 #. translators: %s: date the subscription ends.
 #: includes/Admin/views/subscription-details.php:99
-#: includes/functions.php:610
+#: includes/functions.php:631
 #, php-format
 msgid "Ends on %s"
 msgstr "Endet am %s"
 
-#: includes/functions.php:591
+#: includes/functions.php:612
 msgid "Ends on"
 msgstr "Endet am"
 
-#: includes/functions.php:627
+#: includes/functions.php:648
 msgid "Changing the date moves when the subscription ends."
 msgstr "Eine Änderung des Datums verschiebt das Ende des Abonnements."
 
-#: includes/functions.php:644
+#: includes/functions.php:665
 msgid "End Date Changed"
 msgstr "Enddatum geändert"
 
-#: includes/functions.php:665
+#: includes/functions.php:686
 msgid "Recurring with an End"
 msgstr "Wiederkehrend mit Ende"
 
-#: includes/Illuminate/Action.php:143
+#: includes/Illuminate/Action.php:145
 msgid "Subscription activated. This was its last payment, so it ends when this period ends."
 msgstr "Abonnement aktiviert. Dies war seine letzte Zahlung, daher endet es mit Ablauf dieses Zeitraums."
 
