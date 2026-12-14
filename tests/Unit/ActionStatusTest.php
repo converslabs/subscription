@@ -6,6 +6,10 @@
  */
 
 namespace {
+	if ( ! defined( 'DAY_IN_SECONDS' ) ) {
+		define( 'DAY_IN_SECONDS', 86400 );
+	}
+
 	// Request and redirect stubs. Each is guarded and behaves the same in every
 	// test file that declares it, so load order does not matter.
 	if ( ! function_exists( 'wp_unslash' ) ) {
@@ -268,6 +272,77 @@ namespace SpringDevs\Subscription\Tests\Unit {
 
 			$this->assertSame( 'active', $this->current_status() );
 			$this->assertFalse( $this->has_error() );
+		}
+
+		/**
+		 * Resuming a pending cancellation tells listeners where it came from.
+		 */
+		public function test_reactivate_reports_the_previous_status(): void {
+			$this->subscription( 'pe_cancelled' );
+
+			$this->request( 'reactivate' );
+
+			$this->assertSame( [ [ self::SUB_ID, 'pe_cancelled' ] ], $GLOBALS['applied_actions']['subscrpt_subscription_activated'] );
+		}
+
+		/**
+		 * Dates that end the reactivation window.
+		 *
+		 * @return array
+		 */
+		public static function period_over(): array {
+			return [
+				'next payment date passed'    => [ '_subscrpt_next_date', -60 ],
+				'cancellation time passed'    => [ '_subscrpt_cancel_at', -60 ],
+				'next payment date due now'   => [ '_subscrpt_next_date', 0 ],
+				'cancellation time due now'   => [ '_subscrpt_cancel_at', 0 ],
+			];
+		}
+
+		/**
+		 * Reactivate is offered only while the billing period lasts.
+		 *
+		 * @dataProvider period_over
+		 *
+		 * @param string $meta   Date meta key.
+		 * @param int    $offset Seconds from now.
+		 */
+		public function test_reactivate_after_the_period_leaves_the_subscription_alone( string $meta, int $offset ): void {
+			$this->subscription( 'pe_cancelled' );
+			update_post_meta( self::SUB_ID, '_subscrpt_next_date', time() + DAY_IN_SECONDS );
+			update_post_meta( self::SUB_ID, $meta, time() + $offset );
+
+			$this->request( 'reactivate' );
+
+			$this->assertSame( 'pe_cancelled', $this->current_status() );
+			$this->assertSame( [], $GLOBALS['wp_updated_posts'] );
+			$this->assertTrue( $this->has_error() );
+			$this->assertFalse( ActionController::can_reactivate( self::SUB_ID ) );
+		}
+
+		/**
+		 * Reactivate works while both dates are still ahead.
+		 */
+		public function test_reactivate_within_the_period(): void {
+			$this->subscription( 'pe_cancelled' );
+			update_post_meta( self::SUB_ID, '_subscrpt_next_date', time() + DAY_IN_SECONDS );
+			update_post_meta( self::SUB_ID, '_subscrpt_cancel_at', time() + DAY_IN_SECONDS );
+
+			$this->assertTrue( ActionController::can_reactivate( self::SUB_ID ) );
+
+			$this->request( 'reactivate' );
+
+			$this->assertSame( 'active', $this->current_status() );
+			$this->assertFalse( $this->has_error() );
+		}
+
+		/**
+		 * Only a pending cancellation can be reactivated.
+		 */
+		public function test_can_reactivate_needs_a_pending_cancellation(): void {
+			$this->subscription( 'active' );
+
+			$this->assertFalse( ActionController::can_reactivate( self::SUB_ID ) );
 		}
 
 		/**

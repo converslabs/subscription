@@ -8,6 +8,7 @@
 namespace SpringDevs\Subscription\Frontend;
 
 use SpringDevs\Subscription\Illuminate\Action;
+use SpringDevs\Subscription\Illuminate\Cancellation;
 use SpringDevs\Subscription\Illuminate\Helper;
 use SpringDevs\Subscription\Illuminate\Subscription\Subscription;
 
@@ -70,6 +71,13 @@ class ActionController {
 		$allowed_statuses = self::allowed_statuses( $action );
 		if ( null !== $allowed_statuses && ! in_array( get_post_status( $subscrpt_id ), $allowed_statuses, true ) ) {
 			wc_add_notice( __( 'This action is not available for this subscription.', 'subscription' ), 'error' );
+			wp_safe_redirect( wc_get_endpoint_url( $view_subs_endpoint, $subscrpt_id, wc_get_page_permalink( 'myaccount' ) ) );
+			exit;
+		}
+
+		// Reactivate keeps the current billing period, so it is offered only while that period lasts.
+		if ( 'reactivate' === $action && ! self::can_reactivate( (int) $subscrpt_id ) ) {
+			wc_add_notice( __( 'The billing period of this subscription has ended, so it can no longer be reactivated. Please purchase the subscription again to continue.', 'subscription' ), 'error' );
 			wp_safe_redirect( wc_get_endpoint_url( $view_subs_endpoint, $subscrpt_id, wc_get_page_permalink( 'myaccount' ) ) );
 			exit;
 		}
@@ -166,6 +174,32 @@ class ActionController {
 		);
 
 		return $map[ $action ] ?? null;
+	}
+
+	/**
+	 * Whether a pending cancellation can still be reactivated.
+	 *
+	 * Reactivating keeps the dates already paid for, so it is available only until
+	 * the billing period ends or the scheduled cancellation time arrives.
+	 *
+	 * @param int $subscription_id Subscription ID.
+	 *
+	 * @return bool
+	 */
+	public static function can_reactivate( int $subscription_id ): bool {
+		if ( 'pe_cancelled' !== get_post_status( $subscription_id ) ) {
+			return false;
+		}
+
+		$now       = time();
+		$next_date = (int) get_post_meta( $subscription_id, '_subscrpt_next_date', true );
+		$cancel_at = (int) get_post_meta( $subscription_id, Cancellation::CANCEL_AT_META, true );
+
+		if ( $next_date > 0 && $next_date <= $now ) {
+			return false;
+		}
+
+		return ! ( $cancel_at > 0 && $cancel_at <= $now );
 	}
 
 	/**

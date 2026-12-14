@@ -303,7 +303,9 @@ class Helper {
 	 * @return boolean
 	 */
 	public static function check_trial( int $product_id ): bool {
-		return ! self::subscription_exists( $product_id, array( 'expired', 'pending', 'active', 'on-hold', 'pe_cancelled', 'cancelled' ) );
+		// Any subscription the customer has held for this product, in any state, used
+		// up its trial. The registered status is on_hold; on-hold covers older data.
+		return ! self::subscription_exists( $product_id, array( 'expired', 'pending', 'active', 'on_hold', 'on-hold', 'pe_cancelled', 'cancelled', 'completed' ) );
 	}
 
 	/**
@@ -881,6 +883,11 @@ class Helper {
 		// Rebase onto the current recurring price when it no longer matches what was discounted.
 		$discounted_subtotal = $order_item ? (float) $order_item->get_subtotal() : 0.0;
 		$recurring_subtotal  = $order_item ? (float) self::get_subscription_total( $subscription_id ) * max( 1, (int) $order_item->get_quantity() ) : 0.0;
+
+		// A price entered with tax already includes it, and the item subtotal does not. Compare like with like.
+		if ( $discounted_subtotal > 0 && wc_prices_include_tax() ) {
+			$recurring_subtotal = $recurring_subtotal / ( 1 + (float) $order_item->get_subtotal_tax() / $discounted_subtotal );
+		}
 
 		if ( $result['amount'] > 0 && $discounted_subtotal > 0 && abs( $discounted_subtotal - $recurring_subtotal ) > 0.01 ) {
 			$result['amount'] = $result['amount'] * ( $recurring_subtotal / $discounted_subtotal );
@@ -1463,13 +1470,8 @@ class Helper {
 			return;
 		}
 
-		$stripe_supported_methods = Stripe::WPSUBS_SUPPORTED_METHODS;
-		$old_method               = $old_order->get_payment_method();
-		$is_stripe_pm             = ! empty( $old_method ) && in_array( $old_method, $stripe_supported_methods, true );
-
-		$has_stripe_meta = ! empty( $old_order->get_meta( '_stripe_customer_id' ) ) || ! empty( $old_order->get_meta( '_stripe_source_id' ) );
-
-		$stripe_enabled = ( ( $is_stripe_pm || $has_stripe_meta ) && $is_auto_renew && $is_global_auto_renew && subscrpt_is_auto_renew_enabled() );
+		// Stripe ids alone do not make an order Stripe's: WooPayments stores them too.
+		$stripe_enabled = ( Stripe::is_stripe_order( $old_order ) && $is_auto_renew && $is_global_auto_renew && subscrpt_is_auto_renew_enabled() );
 
 		if ( $stripe_enabled ) {
 			$new_order->update_meta_data( '_stripe_customer_id', $old_order->get_meta( '_stripe_customer_id' ) );

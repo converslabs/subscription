@@ -2,8 +2,8 @@
 Contributors: converswp, shamsbd71, aushamim, parvezvai, jakariaistauk
 Tags: woocommerce subscriptions, subscriptions, recurring payments, stripe, payments
 Requires at least: 6.6
-Tested up to: 7.1
-Stable tag: 2.6.1
+Tested up to: 7.2
+Stable tag: 2.6.2
 Requires PHP: 7.4
 WC requires at least: 6.0
 WC tested up to: 11.3
@@ -14,7 +14,7 @@ WooCommerce subscriptions made simple: flexible billing cycles, automated recurr
 
 == Description ==
 
-[**Subscriptions for WooCommerce**](https://wordpress.org/plugins/subscription) is the most affordable, feature-rich WooCommerce subscription plugin for building predictable recurring revenue — automate billing cycles, split payments, free trials, and full subscription management with support for Stripe, PayPal, Paddle, Mollie, Razorpay, and Xendit.
+[**Subscriptions for WooCommerce**](https://wordpress.org/plugins/subscription) is the most affordable, feature-rich WooCommerce subscription plugin for building predictable recurring revenue — automate billing cycles, split payments, free trials, and full subscription management with support for Stripe, PayPal, WooPayments, Paddle, Mollie, Razorpay, and Xendit.
 
 Effortlessly turn any WooCommerce product into a subscription with flexible billing cycles — daily, weekly, monthly, or yearly — while Stripe payments and PayPal renew those subscriptions in the background and your customers get a seamless checkout. [**Upgrade to Pro**](https://wpsubscription.co/?utm_source=wporg&utm_medium=readme&utm_campaign=upgrade_pro) for advanced payment gateways, installment plans, subscription health monitoring, subscription recovery campaigns, recurring coupons, and CRM integrations.
 
@@ -28,7 +28,7 @@ Need help? [Read our full documentation and setup guide.](https://docs.wpsubscri
 
 - **Installment Payments**: Turn any purchase into hassle-free split payment options with fully customizable duration and frequency.
 
-- **Multiple Payment Gateways**: Stripe, PayPal, Paddle, Mollie, Razorpay, and Xendit — all with automatic recurring billing and renewal support.
+- **Multiple Payment Gateways**: Stripe, PayPal, WooPayments, Paddle, Mollie, Razorpay, and Xendit — all with automatic recurring billing and renewal support.
 
 - **Subscription Health Monitoring**: Detect at-risk subscribers, track Monthly Recurring Revenue (MRR), monitor churn rate, and calculate Revenue at Risk in real time.
 
@@ -52,7 +52,17 @@ Subscription management also covers the quieter side of recurring billing: activ
 
 Recurring billing runs on a schedule you choose — daily, weekly, monthly or yearly — and charges automatically at the start of each cycle. **Stripe and PayPal recurring payments are included in this free plugin**, so credit card renewals are taken without anyone touching an order.
 
-Stripe payments cover the usual credit card work on their own: cards are charged on schedule, failed payments are retried, and customers can update an expired credit card without your help. Further payment gateway options — Mollie, Razorpay and Xendit — are available in the Pro version, and Paddle recurring billing is supported through the separate WP SmartPay plugin.
+Stripe payments cover the usual credit card work on their own: cards are charged on schedule, failed payments are retried, and customers can update an expired credit card without your help. Further payment gateway options — WooPayments, Mollie, Razorpay and Xendit — are available in the Pro version, and Paddle recurring billing is supported through the separate WP SmartPay plugin.
+
+### WooPayments Recurring Payments (Pro)
+
+Already taking payments with WooPayments, WooCommerce's own payment gateway? With WPSubscription Pro, subscriptions sold through it renew on their own — no WooCommerce Subscriptions license and no second payment account needed.
+
+- **Card saved at checkout, automatically**: the customer's card is stored for renewals at checkout, on both the classic and the block checkout and after 3D Secure, without asking the customer to tick a box.
+- **Renewals charged in the background**: every renewal is charged to the saved card through WooPayments itself, so payouts, refunds and disputes stay in your WooPayments dashboard.
+- **Minimum amount warning**: the product editor warns you when a subscription price is below the smallest amount WooPayments can charge, before a renewal fails.
+
+WooPayments support is in beta. To use it, install and activate the free [WooPayments](https://wordpress.org/plugins/woocommerce-payments/) plugin; the WPSubscription → Integrations screen has a button for each step.
 
 ### Installment Payments
 
@@ -80,7 +90,7 @@ The **Boxes** screen in the free plugin previews subscription boxes. The boxes t
 - Show subscribe and one-time purchase options in seven layouts, styled to match your store
 - Manage all subscriptions easily from your WordPress admin panel
 - Let customers self-manage subscriptions from their own account dashboard
-- Accept payments via Stripe, PayPal, Paddle, Mollie, Razorpay, and Xendit
+- Accept payments via Stripe, PayPal, WooPayments, Paddle, Mollie, Razorpay, and Xendit
 - Monitor subscription health — track MRR, churn rate, and revenue at risk
 - Apply recurring coupons that discount on first payment or on every renewal
 - Win back cancelled subscribers with automated recovery campaigns and smart discount incentives
@@ -195,7 +205,7 @@ The **Boxes** screen in the free plugin previews subscription boxes. The boxes t
 - [**Mollie**](https://docs.wpsubscription.co/en/wpsubscription-payment-with-mollie?utm_source=wporg&utm_medium=readme&utm_campaign=docs)
 - [**Razorpay**](https://docs.wpsubscription.co/en/wpsubscription-payment-with-razorpay?utm_source=wporg&utm_medium=readme&utm_campaign=docs)
 - [**Xendit**](https://docs.wpsubscription.co/en/wpsubscription-payment-with-xendit?utm_source=wporg&utm_medium=readme&utm_campaign=docs)
-- WooEpay
+- [**WooPayments**](https://wordpress.org/plugins/woocommerce-payments/) (Pro, beta)
 
 ### SUBSCRIPTIONS FOR WOOCOMMERCE PLUGIN COMPATIBILITIES
 
@@ -208,6 +218,8 @@ The **Boxes** screen in the free plugin previews subscription boxes. The boxes t
 - [**Integrates with LearnDash**](https://wordpress.org/plugins/sfwd-lms/): Gate LearnDash course access behind an active WooCommerce subscription.
 
 - [**Stripe Payment Gateway Support**](https://wordpress.org/plugins/woocommerce-gateway-stripe/): Seamlessly integrates with the official Stripe payment gateway for WooCommerce, enabling secure automatic recurring billing on custom intervals.
+
+- [**WooPayments Support**](https://wordpress.org/plugins/woocommerce-payments/): With Pro, subscriptions paid through WooPayments renew automatically with the card saved at checkout.
 
 - [**Razorpay Payment Gateway Support**](https://wordpress.org/plugins/woo-razorpay/): Full Razorpay support for recurring payments — great for businesses targeting India and Southeast Asia.
 
@@ -239,7 +251,7 @@ Yes, it allows you to offer free trials before the first payment is charged, giv
 Are you checking out a subscription with a free trial? Subscriptions with free trials do not ask for payment methods. You can check out without using a payment method. But after the trial ends, you will need to pay for the renewal order manually. After that, the next renewals will renew automatically depending on the payment method used.
 
 =What payment gateways are supported by this plugin?=
-This plugin supports Stripe, PayPal, Paddle, Mollie, Razorpay, Xendit, and WooEpay. These integrations make it easy to process recurring payments and manage subscriptions globally.
+Stripe and PayPal are included in the free version. WooPayments, Mollie, Razorpay and Xendit come with Pro, and Paddle works through the WP SmartPay plugin. These integrations make it easy to process recurring payments and manage subscriptions globally.
 
 =Can customers cancel or change their subscription plans?=
 Yes, customers can easily cancel or update their subscription plans directly from their account dashboard.
@@ -267,7 +279,7 @@ You can find the complete guide, configuration tutorials, and troubleshooting he
 Please report security bugs found in the source code of the WPSubscription plugin through the [Patchstack Vulnerability Disclosure  Program](https://patchstack.com/database/vdp/f3ccb80e-4629-4ce5-b150-d4c2308d3a41). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 =What makes this a good choice for WooCommerce subscriptions?=
-It is designed to be fast, reliable, and full-featured, with support for auto-renewals, variable products, free trials, recurring coupons, subscription health monitoring, and multiple payment gateways including Stripe, PayPal, Mollie, Razorpay, Paddle, and Xendit.
+It is designed to be fast, reliable, and full-featured, with support for auto-renewals, variable products, free trials, recurring coupons, subscription health monitoring, and multiple payment gateways including Stripe, PayPal, WooPayments, Mollie, Razorpay, Paddle, and Xendit.
 
 =Does this plugin support Stripe payments and credit card billing?=
 Yes. Stripe payments are built into the free plugin, so recurring credit card charges are taken automatically at the start of each billing cycle. Stripe handles the card details, retries a failed payment, and lets a customer replace an expired credit card from their own account — no manual invoicing and no PCI burden on your online store.

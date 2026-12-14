@@ -334,6 +334,26 @@ function subscrpt_is_auto_renew_enabled() {
 }
 
 /**
+ * Whether a subscription renews automatically.
+ *
+ * A subscription the customer never toggled has no saved flag and follows the
+ * store's renewal process; a saved 0 is the customer turning it off.
+ *
+ * @param int $subscription_id Subscription ID.
+ *
+ * @return bool
+ */
+function subscrpt_is_subscription_auto_renew( $subscription_id ) {
+	$flag = get_post_meta( (int) $subscription_id, '_subscrpt_auto_renew', true );
+
+	if ( '' === $flag ) {
+		return subscrpt_is_auto_renew_enabled();
+	}
+
+	return in_array( $flag, array( 1, '1', true ), true );
+}
+
+/**
  * Split-payment amounts for a given total and installment count.
  *
  * Single source of truth for split math so the product page, cart, checkout and
@@ -475,7 +495,8 @@ function subscrpt_count_payments_made( $subscription_id ) {
 			$order = wc_get_order( $relation->order_id );
 			if ( $order ) {
 				// Check if order was paid/successful
-				if ( $order->is_paid() || in_array( $order->get_status(), array( 'completed', 'processing', 'on-hold' ) ) ) {
+				// On-hold is awaiting payment (bank transfer, cheque), so it is not an installment.
+				if ( $order->is_paid() || in_array( $order->get_status(), array( 'completed', 'processing' ) ) ) {
 					++$successful_count;
 				}
 			}
@@ -858,7 +879,8 @@ function subscrpt_count_all_payment_attempts( $subscription_id ) {
 		if ( in_array( $relation->type, $payment_types ) ) {
 			$order = wc_get_order( $relation->order_id );
 			if ( $order ) {
-				if ( $order->is_paid() || in_array( $order->get_status(), array( 'completed', 'processing', 'on-hold' ) ) ) {
+				// On-hold is awaiting payment (bank transfer, cheque), so it is not an installment.
+				if ( $order->is_paid() || in_array( $order->get_status(), array( 'completed', 'processing' ) ) ) {
 					++$successful_count;
 				} elseif ( in_array( $order->get_status(), array( 'failed', 'cancelled' ) ) ) {
 					++$failed_count;

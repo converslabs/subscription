@@ -30,6 +30,26 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 	public const WPSUBS_MANDATE_NEEDED_METHODS = [ 'stripe_ideal', 'stripe_sepa', 'sepa_debit', 'stripe_bancontact' ];
 
 	/**
+	 * WooCommerce Stripe methods that can be charged again off-session.
+	 *
+	 * The methods WooCommerce Stripe marks reusable, as gateway ids (`stripe_` and
+	 * the Stripe method id). One-time methods such as P24, EPS, Affirm or Alipay
+	 * are left out: Stripe refuses an off-session charge on them.
+	 */
+	public const WPSUBS_REUSABLE_METHODS = [
+		'stripe_sepa_debit',
+		'stripe_link',
+		'stripe_us_bank_account',
+		'stripe_bacs_debit',
+		'stripe_au_becs_debit',
+		'stripe_acss_debit',
+		'stripe_cashapp',
+		'stripe_amazon_pay',
+		'stripe_klarna',
+		'stripe_sofort',
+	];
+
+	/**
 	 * Initialize the class
 	 */
 	public function __construct() {
@@ -66,20 +86,13 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 	 * @param int       $subscription_id Subscription ID.
 	 */
 	public function after_create_renew_order( $new_order, $old_order, $subscription_id ) {
-		$is_auto_renew = get_post_meta( $subscription_id, '_subscrpt_auto_renew', true );
-		$is_auto_renew = in_array( $is_auto_renew, [ 1,'1' ], true );
+		$is_auto_renew = subscrpt_is_subscription_auto_renew( $subscription_id );
 
 		$is_global_auto_renew = get_option( 'wp_subscription_stripe_auto_renew', '1' );
 		$is_global_auto_renew = in_array( $is_global_auto_renew, [ 1,'1' ], true );
 
-		$stripe_supported_methods = self::WPSUBS_SUPPORTED_METHODS;
-		$old_method               = $old_order->get_payment_method();
-		$is_stripe_pm             = ! empty( $old_method ) && in_array( $old_method, $stripe_supported_methods, true );
-
-		$has_stripe_meta = ! empty( $old_order->get_meta( '_stripe_customer_id' ) ) || ! empty( $old_order->get_meta( '_stripe_source_id' ) );
-
 		// Old order is not a stripe order, skip auto renewal processing.
-		if ( ! $is_stripe_pm && ! $has_stripe_meta ) {
+		if ( ! self::is_stripe_order( $old_order ) ) {
 			return;
 		}
 
@@ -102,11 +115,10 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 	 * @param int       $subscription_id Subscription ID.
 	 */
 	public function copy_stripe_metadata( $new_order, $old_order, $subscription_id ) {
-		$stripe_supported_methods = self::WPSUBS_SUPPORTED_METHODS;
-		$old_method               = $old_order->get_payment_method();
-		$is_stripe_pm             = ! empty( $old_method ) && in_array( $old_method, $stripe_supported_methods, true );
+		$old_method = $old_order->get_payment_method();
 
-		if ( ! $is_stripe_pm ) {
+		// Same test as after_create_renew_order(): the renewal it charges needs the ids.
+		if ( ! self::is_stripe_order( $old_order ) ) {
 			return $new_order;
 		}
 
@@ -136,6 +148,35 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 		}
 
 		return $new_order;
+	}
+
+	/**
+	 * Whether an order was paid through WooCommerce Stripe.
+	 *
+	 * A method in the supported list is Stripe. A reusable WooCommerce Stripe
+	 * method (stripe_sepa_debit, stripe_link, …) counts only when the order carries
+	 * its customer or source id. A one-time Stripe method is never charged again. Other gateways store `_stripe_customer_id`
+	 * too (WooPayments does), and their renewals are theirs to charge, not this one's.
+	 *
+	 * Shared with Helper::clone_stripe_metadata_for_renewal(), so the renewal that is
+	 * charged and the renewal the ids are copied to are decided by the same test.
+	 *
+	 * @param \WC_Order $order Order.
+	 *
+	 * @return bool
+	 */
+	public static function is_stripe_order( $order ) {
+		$method = (string) $order->get_payment_method();
+
+		if ( in_array( $method, self::WPSUBS_SUPPORTED_METHODS, true ) ) {
+			return true;
+		}
+
+		if ( ! in_array( $method, self::WPSUBS_REUSABLE_METHODS, true ) ) {
+			return false;
+		}
+
+		return ! empty( $order->get_meta( '_stripe_customer_id' ) ) || ! empty( $order->get_meta( '_stripe_source_id' ) );
 	}
 
 	/**
@@ -430,13 +471,13 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 
 			if ( 0 < count( $relation ) ) {
 				$relation      = $relation[0];
-				$is_auto_renew = get_post_meta( (int) $relation->subscription_id, '_subscrpt_auto_renew', true );
+				$is_auto_renew = subscrpt_is_subscription_auto_renew( (int) $relation->subscription_id );
 
 				// Get renewal limit from product meta (handles variations)
 				$max_payments  = subscrpt_get_max_payments( (int) $relation->subscription_id );
 				$renewal_limit = $max_payments ? $max_payments : 0;
 
-				if ( in_array( $is_auto_renew, array( 1, '1' ), true ) && in_array( $relation->type, array( 'early-renew', 'renew' ), true ) ) {
+				if ( $is_auto_renew && in_array( $relation->type, array( 'early-renew', 'renew' ), true ) ) {
 					$recurring = true;
 					break;
 				}
