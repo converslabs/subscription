@@ -521,6 +521,11 @@ class Cart {
 					continue;
 				}
 
+				// WooCommerce Subscriptions sells its own products; leave them in the cart.
+				if ( self::is_wc_subscriptions_item( $value ) ) {
+					continue;
+				}
+
 				/**
 				 * Product Object.
 				 *
@@ -547,6 +552,26 @@ class Cart {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Whether a cart line holds a WooCommerce Subscriptions product.
+	 *
+	 * WooCommerce Subscriptions owns these lines, and WPSubscription never stamps
+	 * them with its subscription data. During a migration from WooCommerce
+	 * Subscriptions the importer marks these products as WPSubscription
+	 * products before WooCommerce Subscriptions stops selling them, and
+	 * check_cart_items() would then drop them from every cart.
+	 *
+	 * @param array $cart_item Cart line.
+	 *
+	 * @return bool
+	 */
+	public static function is_wc_subscriptions_item( array $cart_item ): bool {
+		$product = $cart_item['data'] ?? null;
+
+		return $product instanceof \WC_Product
+			&& $product->is_type( array( 'subscription', 'variable-subscription', 'subscription_variation' ) );
 	}
 
 	/**
