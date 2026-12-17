@@ -336,7 +336,7 @@ Learn more: [WPSubscription Pro](https://wpsubscription.co/?utm_source=wporg&utm
 
 == Changelog ==
 
-= 2.6.3 - Dec 15, 2026 =
+= 2.6.3 - Dec 17, 2026 =
 -   New: The subscrpt_subscription_list_toolbar action adds controls to the subscription list toolbar.
 -   Fix: Subscriptions renew from any paid order, not only a completed one.
 -   Fix: WooCommerce Subscriptions products stay in the cart while a store migrates.

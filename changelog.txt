@@ -1,6 +1,6 @@
 *** WPSubscription Changelog ***
 
-2026-12-15 - version 2.6.3
+2026-12-17 - version 2.6.3
 * New: The subscrpt_subscription_list_toolbar action adds controls to the subscription list toolbar.
 * Fix: Subscriptions renew from any paid order, not only a completed one.
 * Fix: WooCommerce Subscriptions products stay in the cart while a store migrates.
