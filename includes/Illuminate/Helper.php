@@ -1143,10 +1143,10 @@ class Helper {
 		$old_order     = self::check_order_for_renewal( $order_id );
 
 		if ( ! $old_order ) {
-			// The stored item may belong to a trashed or non-completed order (e.g. a renewal that was deleted). Walk the relation table newest-first to find the last completed order we can use as the renewal source.
+			// The stored item may belong to a trashed or unpaid order (e.g. a renewal that was deleted). Walk the relation table newest-first to find the last paid order we can use as the renewal source.
 			foreach ( self::get_related_orders( $subscription_id ) as $row ) {
 				$candidate = wc_get_order( (int) ( $row->order_id ?? 0 ) );
-				if ( $candidate && 'completed' === $candidate->get_status() ) {
+				if ( $candidate && $candidate->is_paid() ) {
 					$old_order     = $candidate;
 					$order_item_id = (int) ( $row->order_item_id ?? 0 );
 					break;
@@ -1160,13 +1160,13 @@ class Helper {
 			$stored_order    = wc_get_order( $stored_order_id );
 			if ( $stored_order && $stored_order->has_status( 'trash' ) ) {
 				/* translators: %d: order ID. */
-				$reason = sprintf( __( 'Its order #%d is in the trash, and no other completed order is linked to it.', 'subscription' ), $stored_order_id );
+				$reason = sprintf( __( 'Its order #%d is in the trash, and no other paid order is linked to it.', 'subscription' ), $stored_order_id );
 			} elseif ( $stored_order ) {
 				/* translators: 1: order ID, 2: order status. */
-				$reason = sprintf( __( 'Its order #%1$d is %2$s, not completed, and no other completed order is linked to it.', 'subscription' ), $stored_order_id, wc_get_order_status_name( $stored_order->get_status() ) );
+				$reason = sprintf( __( 'Its order #%1$d is %2$s, not paid, and no other paid order is linked to it.', 'subscription' ), $stored_order_id, wc_get_order_status_name( $stored_order->get_status() ) );
 			} else {
 				/* translators: %d: order ID. */
-				$reason = sprintf( __( 'Its order #%d no longer exists, and no other completed order is linked to it.', 'subscription' ), $stored_order_id );
+				$reason = sprintf( __( 'Its order #%d no longer exists, and no other paid order is linked to it.', 'subscription' ), $stored_order_id );
 			}
 			self::record_renewal_failure( $subscription_id, $reason, $stored_order_id );
 			return false;
@@ -1814,7 +1814,10 @@ class Helper {
 	}
 
 	/**
-	 * Check if old order is completed or deleted!
+	 * The order a renewal is made from, if it is paid.
+	 *
+	 * Paid as WooCommerce defines it (wc_get_is_paid_statuses(): processing and completed by default), not only
+	 * completed: a store that ships goods, or never completes orders, leaves paid orders processing.
 	 *
 	 * @param mixed $old_order_id Old Order Id.
 	 *
@@ -1822,9 +1825,9 @@ class Helper {
 	 */
 	public static function check_order_for_renewal( $old_order_id ) {
 		$old_order = wc_get_order( $old_order_id );
-		if ( ! $old_order || 'completed' !== $old_order->get_status() ) {
+		if ( ! $old_order || ! $old_order->is_paid() ) {
 			if ( ! is_admin() && function_exists( 'wc_add_notice' ) && WC()->session ) {
-				return wc_add_notice( __( 'Subscription renewal isn\'t possible due to previous order not completed or deletion.', 'subscription' ), 'error' );
+				return wc_add_notice( __( 'Subscription renewal isn\'t possible because the previous order is not paid or was deleted.', 'subscription' ), 'error' );
 			}
 			return false;
 		}

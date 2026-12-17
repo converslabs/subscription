@@ -155,6 +155,34 @@ for ( $i = 0; $i < 12; $i++ ) {
 				</a>
 			<?php endif; ?>
 
+			<?php
+			/**
+			 * Fires in the subscription list toolbar, after the filter buttons.
+			 *
+			 * Lets an extension add its own controls next to the filters. The
+			 * toolbar sits inside the list's POST form, so a control that must
+			 * not submit it should be a link or a type="button" button.
+			 *
+			 * @param array $filters {
+			 *     The filters applied to the list.
+			 *
+			 *     @type string $status      Post status, or '' for all.
+			 *     @type string $date_filter Month as YYYY-MM, or '' for all.
+			 *     @type int    $renewal_due Next-renewal window in days, or 0.
+			 *     @type string $search      Search term, or ''.
+			 * }
+			 */
+			do_action(
+				'subscrpt_subscription_list_toolbar',
+				array(
+					'status'      => (string) $status,
+					'date_filter' => (string) $date_filter,
+					'renewal_due' => (int) $renewal_due,
+					'search'      => (string) $search,
+				)
+			);
+			?>
+
 			<div class="wpsubs-toolbar__spacer"></div>
 
 			<?php // Page size and bulk actions wrap as one right-aligned group, never one without the other. ?>
