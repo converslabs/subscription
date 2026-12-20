@@ -273,9 +273,16 @@ foreach ( $order_histories as $history ) {
 	if ( ! $related_order ) {
 		continue;
 	}
+	// The label registered on `subscrpt_order_relational_types` (Pro's and the importer's types included); a type
+	// nothing registered shows its key.
+	$related_label = wps_subscription_order_relation_type_cast( (string) $history->type );
+	if ( '-' === $related_label ) {
+		$related_label = ucfirst( str_replace( '-', ' ', (string) $history->type ) );
+	}
+
 	$related_rows[] = array(
 		'order' => $related_order,
-		'label' => ucfirst( str_replace( '-', ' ', (string) $history->type ) ),
+		'label' => $related_label,
 	);
 }
 
