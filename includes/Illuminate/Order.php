@@ -306,10 +306,9 @@ class Order {
 			if ( 'new' === $history->type || 'renew' === $history->type ) {
 				$subscription_id = $history->subscription_id;
 
-				// Renewals ignore the intermediate `processing` state for renewal orders.
-				if ( 'renew' === $history->type && 'processing' === $order->get_status() ) {
-					continue;
-				}
+				// A processing renewal is paid: it activates the subscription and moves its next date, as a completed
+				// one does. Completing it later is a no-op below, and the date is not moved twice
+				// (`_subscrpt_next_date_set_by_order`).
 
 				// Capture the status before the max-payments check below may flip it.
 				$current_status = get_post_status( $subscription_id );
