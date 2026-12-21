@@ -314,6 +314,11 @@ class Order {
 				// Capture the status before the max-payments check below may flip it.
 				$current_status = get_post_status( $subscription_id );
 
+				// A pending cancellation runs until its time: only the explicit resume action revives it.
+				if ( 'pe_cancelled' === $current_status && 'active' === $post_status ) {
+					continue;
+				}
+
 				// Split payment: complete instead of re-activate after the final installment.
 				// A recurring subscription at its billing length stays active until it expires.
 				$target_status = $post_status;

@@ -1475,7 +1475,15 @@ class Helper {
 
 		if ( $stripe_enabled ) {
 			$new_order->update_meta_data( '_stripe_customer_id', $old_order->get_meta( '_stripe_customer_id' ) );
-			$new_order->update_meta_data( '_stripe_source_id', $old_order->get_meta( '_stripe_source_id' ) );
+			// The card the customer made default in My Account wins over the one on the last order.
+			$source_id      = $old_order->get_meta( '_stripe_source_id' );
+			$default_source = Stripe::customer_default_source( $old_order );
+			if ( '' !== $default_source ) {
+				$source_id = $default_source;
+				subscrpt_write_log( "Stripe: renewal order #{$new_order->get_id()} charges the customer's default payment method {$default_source}, not the one on order #{$old_order->get_id()}" );
+			}
+
+			$new_order->update_meta_data( '_stripe_source_id', $source_id );
 			$new_order->set_payment_method( $old_order->get_payment_method() );
 			$new_order->set_payment_method_title( $old_order->get_payment_method_title() );
 
