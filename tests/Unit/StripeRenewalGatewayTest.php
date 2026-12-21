@@ -133,4 +133,56 @@ class StripeRenewalGatewayTest extends TestCase {
 	public function test_missing_flag_with_manual_renewal_is_not_charged(): void {
 		$this->assertFalse( self::scenario( 'missing_flag_manual' )['charged'] );
 	}
+
+	/**
+	 * A saved card the customer made default is charged instead of the card on
+	 * the last paid order.
+	 */
+	public function test_renewal_charges_the_default_saved_card(): void {
+		$result = self::scenario( 'default_card' );
+
+		$this->assertTrue( $result['charged'] );
+		$this->assertSame( 'pm_2', $result['written']['_stripe_source_id'] );
+		$this->assertSame( 'cus_1', $result['written']['_stripe_customer_id'] );
+		$this->assertSame( 'stripe', $result['method'] );
+	}
+
+	/**
+	 * A default card Stripe does not show on the order's customer is never
+	 * charged: the renewal keeps the order's own card.
+	 *
+	 * @dataProvider kept_source_scenarios
+	 *
+	 * @param string $name Scenario.
+	 */
+	public function test_renewal_keeps_the_order_card( string $name ): void {
+		$result = self::scenario( $name );
+
+		$this->assertTrue( $result['charged'] );
+		$this->assertSame( 'pm_1', $result['written']['_stripe_source_id'] );
+	}
+
+	/**
+	 * Scenarios where the order's own card stays.
+	 *
+	 * @return array
+	 */
+	public static function kept_source_scenarios(): array {
+		return [
+			'default card on another Stripe customer' => [ 'default_card_other_customer' ],
+			'default card no longer on Stripe'        => [ 'default_card_detached' ],
+			'default token for another gateway'       => [ 'default_other_gateway' ],
+			'default is already the order card'       => [ 'default_is_order_card' ],
+			'no default card'                         => [ 'no_default_card' ],
+		];
+	}
+
+	/**
+	 * Stripe is asked only when there is another default card to check.
+	 */
+	public function test_stripe_is_asked_only_for_a_different_card(): void {
+		$this->assertSame( [ 'payment_methods/pm_2' ], self::scenario( 'default_card' )['stripe_calls'] );
+		$this->assertSame( [], self::scenario( 'default_is_order_card' )['stripe_calls'] );
+		$this->assertSame( [], self::scenario( 'default_other_gateway' )['stripe_calls'] );
+	}
 }
