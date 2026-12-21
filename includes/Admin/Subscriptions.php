@@ -144,6 +144,11 @@ class Subscriptions {
 	 * @return void
 	 */
 	public function add_custom_columns_data( $column, $post_id ) {
+		// The columns show the customer's billing details: store managers only.
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+
 		// HPOS: Safe. Only retrieves WooCommerce order via CRUD, and subscription meta via post meta.
 		$order_id = get_post_meta( $post_id, '_subscrpt_order_id', true ); // HPOS: Only subscription meta, not order meta.
 		$order    = wc_get_order( $order_id ); // HPOS: Safe, uses WooCommerce CRUD.
