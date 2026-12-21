@@ -43,6 +43,22 @@ class PlanCheckout {
 	}
 
 	/**
+	 * Whether the storefront offers a plan on this product right now.
+	 *
+	 * A plan connection alone is not enough: turning off the product's
+	 * subscription toggle keeps the plan rows, so every step that accepts or
+	 * prices a plan checks this first.
+	 *
+	 * @param int $product_id   Product (parent) id.
+	 * @param int $variation_id Variation id, or 0.
+	 *
+	 * @return bool
+	 */
+	public static function is_offered( $product_id, $variation_id = 0 ) {
+		return function_exists( 'subscrpt_plan_offered' ) && subscrpt_plan_offered( (int) $product_id, (int) $variation_id );
+	}
+
+	/**
 	 * Resolve the plan term a shopper chose for a product, validating that the
 	 * chosen plan id is actually one of the product's connected terms.
 	 *
@@ -53,7 +69,7 @@ class PlanCheckout {
 	 */
 	private static function resolve_chosen( $product_id, $plan_id ) {
 		$plan_id = absint( $plan_id );
-		if ( ! $plan_id ) {
+		if ( ! $plan_id || ! self::is_offered( $product_id ) ) {
 			return null;
 		}
 
@@ -77,7 +93,7 @@ class PlanCheckout {
 	 * @return int Plan-term id, or 0 to leave the item untouched.
 	 */
 	private static function fallback_plan_id( $product_id ) {
-		if ( ! function_exists( 'subscrpt_product_has_plan' ) || ! subscrpt_product_has_plan( $product_id ) ) {
+		if ( ! self::is_offered( $product_id ) ) {
 			return 0;
 		}
 
@@ -159,6 +175,10 @@ class PlanCheckout {
 	 * @return array
 	 */
 	public function add_plan_to_cart( $cart_item_data, $product_id ) {
+		if ( ! self::is_offered( $product_id ) ) {
+			return $cart_item_data;
+		}
+
 		// Read from the request so both the product-page form (POST) and direct
 		// checkout links (`?add-to-cart=ID&subscrpt_plan_id=TERM`, GET) select a plan.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WooCommerce verifies the add-to-cart request; we only read a plan id.
@@ -204,9 +224,17 @@ class PlanCheckout {
 		}
 
 		foreach ( $cart->get_cart() as $cart_item ) {
-			if ( isset( $cart_item['subscrpt_plan_price'], $cart_item['data'] ) ) {
-				$cart_item['data']->set_price( (float) $cart_item['subscrpt_plan_price'] );
+			if ( ! isset( $cart_item['subscrpt_plan_price'], $cart_item['data'] ) ) {
+				continue;
 			}
+
+			// A plan switched off after the item was added keeps the product's own price;
+			// Cart::check_cart_items() then removes the item.
+			if ( ! self::is_offered( $cart_item['product_id'] ?? 0 ) ) {
+				continue;
+			}
+
+			$cart_item['data']->set_price( (float) $cart_item['subscrpt_plan_price'] );
 		}
 	}
 
@@ -247,6 +275,12 @@ class PlanCheckout {
 	public function create_plan_subscription( $order_item, $product, $post_status ) {
 		$plan_id = (int) $order_item->get_meta( '_subscrpt_plan_id' );
 		if ( ! $plan_id ) {
+			return;
+		}
+
+		// Never create a subscription from a plan the product no longer offers.
+		$parent_id = $product->get_parent_id();
+		if ( ! ( $parent_id ? self::is_offered( $parent_id, $product->get_id() ) : self::is_offered( $product->get_id() ) ) ) {
 			return;
 		}
 

@@ -63,6 +63,33 @@ class Post {
 	}
 
 	/**
+	 * Capabilities for the subscription post types.
+	 *
+	 * Subscriptions hold customer billing details, so every primitive capability
+	 * maps to `manage_woocommerce` instead of the core post capabilities a
+	 * Contributor or Author holds. No one creates these posts by hand.
+	 *
+	 * @return array
+	 */
+	private static function store_manager_caps() {
+		$cap = 'manage_woocommerce';
+
+		return array(
+			'create_posts'           => false,
+			'edit_posts'             => $cap,
+			'edit_others_posts'      => $cap,
+			'edit_private_posts'     => $cap,
+			'edit_published_posts'   => $cap,
+			'publish_posts'          => $cap,
+			'read_private_posts'     => $cap,
+			'delete_posts'           => $cap,
+			'delete_others_posts'    => $cap,
+			'delete_private_posts'   => $cap,
+			'delete_published_posts' => $cap,
+		);
+	}
+
+	/**
 	 * Register `subscrpt_order` post type and statuses.
 	 *
 	 * @return void
@@ -105,18 +132,14 @@ class Post {
 			'publicly_queryable'    => false,
 			'show_ui'               => true,
 			'delete_with_user'      => false,
-			'show_in_rest'          => true,
-			'rest_base'             => '',
-			'rest_controller_class' => 'WP_REST_Posts_Controller',
+			'show_in_rest'          => false,
 			'has_archive'           => false,
 			'show_in_menu'          => false,
 			'show_in_nav_menus'     => false,
 			'exclude_from_search'   => false,
 			'capability_type'       => 'post',
 			'map_meta_cap'          => true,
-			'capabilities'          => array(
-				'create_posts' => false,
-			),
+			'capabilities'          => self::store_manager_caps(),
 			'hierarchical'          => false,
 			'rewrite'               => array(
 				'slug'       => 'subscrpt_order',
@@ -143,18 +166,14 @@ class Post {
 			'publicly_queryable'    => false,
 			'show_ui'               => false,
 			'delete_with_user'      => false,
-			'show_in_rest'          => true,
-			'rest_base'             => '',
-			'rest_controller_class' => 'WP_REST_Posts_Controller',
+			'show_in_rest'          => false,
 			'has_archive'           => false,
 			'show_in_menu'          => false,
 			'show_in_nav_menus'     => false,
 			'exclude_from_search'   => false,
 			'capability_type'       => 'post',
 			'map_meta_cap'          => true,
-			'capabilities'          => array(
-				'create_posts' => false,
-			),
+			'capabilities'          => self::store_manager_caps(),
 			'hierarchical'          => false,
 			'rewrite'               => array(
 				'slug'       => 'subscription_item',
