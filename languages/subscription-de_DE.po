@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: German\n"
 "Last-Translator: ConversWP (machine-assisted draft, pending native review)\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-15T08:27:25+00:00\n"
+"PO-Revision-Date: 2026-12-21T02:32:05+00:00\n"
 "POT-Creation-Date: 2026-12-06T05:19:26+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: subscription\n"
@@ -62,7 +62,7 @@ msgid "Next page"
 msgstr "Nächste Seite"
 
 #: includes/Admin/AdminComponents.php:515
-#: includes/Admin/Subscriptions.php:471
+#: includes/Admin/Subscriptions.php:476
 #: includes/Admin/views/subscription-details.php:642
 msgid "Upgrade to WPSubscription Pro"
 msgstr "Upgrade auf WPSubscription Pro"
@@ -249,8 +249,8 @@ msgstr "Zeige in der Kündigungsumfrage ein optionales Freitextfeld für Komment
 #: includes/Admin/Dashboard.php:68
 #: includes/Admin/Menu.php:181
 #: includes/Admin/Menu.php:182
-#: includes/Admin/Subscriptions.php:352
-#: includes/Admin/Subscriptions.php:353
+#: includes/Admin/Subscriptions.php:357
+#: includes/Admin/Subscriptions.php:358
 #: includes/Admin/views/reports-preview.php:209
 msgid "Overview"
 msgstr "Übersicht"
@@ -492,7 +492,7 @@ msgid "See what Pro adds"
 msgstr "Sieh dir an, was Pro bietet"
 
 #: includes/Admin/Dashboard.php:552
-#: includes/Admin/Subscriptions.php:395
+#: includes/Admin/Subscriptions.php:400
 #: includes/Admin/views/support.php:159
 msgid "Documentation"
 msgstr "Dokumentation"
@@ -711,10 +711,10 @@ msgstr "Einrichtungsassistent"
 #: includes/Admin/Menu.php:923
 #: includes/Admin/views/health-preview.php:148
 #: includes/Admin/views/subscription-list.php:42
-#: includes/Frontend/MyAccount.php:314
-#: includes/Illuminate/Post.php:81
-#: includes/Illuminate/Post.php:87
-#: includes/Illuminate/Post.php:101
+#: includes/Frontend/MyAccount.php:315
+#: includes/Illuminate/Post.php:108
+#: includes/Illuminate/Post.php:114
+#: includes/Illuminate/Post.php:128
 msgid "Subscriptions"
 msgstr "Abonnements"
 
@@ -777,7 +777,7 @@ msgstr "Lizenz aktivieren"
 
 #: includes/Admin/Menu.php:482
 #: includes/Admin/Product.php:177
-#: includes/Admin/Subscriptions.php:523
+#: includes/Admin/Subscriptions.php:528
 #: includes/Admin/views/boxes-preview.php:368
 #: includes/Admin/views/delivery-preview.php:119
 #: includes/Admin/views/health-preview.php:120
@@ -1411,7 +1411,7 @@ msgstr "Kopiere diesen direkten Kassen-Link:"
 #: includes/Admin/views/delivery-preview.php:225
 #: includes/Admin/views/health-preview.php:279
 #: includes/Admin/views/subscription-list.php:261
-#: includes/Illuminate/Post.php:82
+#: includes/Illuminate/Post.php:109
 #: templates/myaccount/subscriptions.php:26
 #: templates/myaccount/subscriptions.php:90
 msgid "Subscription"
@@ -1423,7 +1423,7 @@ msgstr "Abonnements für variable Produkte"
 
 #: includes/Admin/Product.php:171
 #: includes/Admin/SettingsHelper.php:324
-#: includes/Admin/Subscriptions.php:480
+#: includes/Admin/Subscriptions.php:485
 #: includes/Admin/views/integrations.php:151
 #: includes/Admin/views/integrations.php:347
 #: includes/Admin/views/integrations.php:478
@@ -2359,7 +2359,7 @@ msgid "Display Notice when Renewal Subscription product add to cart. Only availa
 msgstr "Zeigt einen Hinweis an, wenn ein Abonnementprodukt zur Verlängerung in den Warenkorb gelegt wird. Nur beim manuellen Verlängerungsablauf verfügbar."
 
 #: includes/Admin/Settings.php:111
-#: includes/Admin/Subscriptions.php:284
+#: includes/Admin/Subscriptions.php:289
 msgid "Stripe Auto Renewal"
 msgstr "Automatische Verlängerung mit Stripe"
 
@@ -2532,7 +2532,7 @@ msgid "Next Date"
 msgstr "Nächstes Datum"
 
 #: includes/Admin/Subscriptions.php:131
-#: includes/Admin/Subscriptions.php:248
+#: includes/Admin/Subscriptions.php:253
 #: includes/Admin/views/boxes-preview.php:192
 #: includes/Admin/views/delivery-preview.php:227
 #: includes/Admin/views/integrations.php:202
@@ -2549,11 +2549,11 @@ msgstr "Nächstes Datum"
 msgid "Status"
 msgstr "Status"
 
-#: includes/Admin/Subscriptions.php:176
+#: includes/Admin/Subscriptions.php:181
 msgid "Order not found !!"
 msgstr "Bestellung nicht gefunden!"
 
-#: includes/Admin/Subscriptions.php:217
+#: includes/Admin/Subscriptions.php:222
 #: includes/Admin/views/boxes-preview.php:262
 #: includes/Admin/views/onboarding-wizard.php:124
 #: includes/Admin/views/onboarding-wizard.php:528
@@ -2573,11 +2573,11 @@ msgstr "Bestellung nicht gefunden!"
 msgid "Product"
 msgstr "Produkt"
 
-#: includes/Admin/Subscriptions.php:221
+#: includes/Admin/Subscriptions.php:226
 msgid "Cost"
 msgstr "Kosten"
 
-#: includes/Admin/Subscriptions.php:225
+#: includes/Admin/Subscriptions.php:230
 #: templates/emails/renew-reminder-html.php:49
 #: templates/emails/status-changed-admin-html.php:46
 #: templates/emails/subscription-cancelled-html.php:42
@@ -2586,160 +2586,160 @@ msgstr "Kosten"
 msgid "Qty"
 msgstr "Menge"
 
-#: includes/Admin/Subscriptions.php:233
+#: includes/Admin/Subscriptions.php:238
 #: includes/Admin/views/subscription-details.php:159
 #: templates/myaccount/single.php:197
 msgid "Total Payments"
 msgstr "Zahlungen gesamt"
 
-#: includes/Admin/Subscriptions.php:240
+#: includes/Admin/Subscriptions.php:245
 msgid "Started date"
 msgstr "Startdatum"
 
-#: includes/Admin/Subscriptions.php:244
+#: includes/Admin/Subscriptions.php:249
 msgid "Payment due date"
 msgstr "Fälligkeitsdatum der Zahlung"
 
-#: includes/Admin/Subscriptions.php:252
+#: includes/Admin/Subscriptions.php:257
 #: includes/Admin/views/subscription-details.php:462
 msgid "Payment Method"
 msgstr "Zahlungsmethode"
 
-#: includes/Admin/Subscriptions.php:256
+#: includes/Admin/Subscriptions.php:261
 msgid "Billing"
 msgstr "Rechnung"
 
-#: includes/Admin/Subscriptions.php:257
+#: includes/Admin/Subscriptions.php:262
 msgid "No billing address set."
 msgstr "Keine Rechnungsadresse hinterlegt."
 
-#: includes/Admin/Subscriptions.php:260
+#: includes/Admin/Subscriptions.php:265
 msgid "Shipping"
 msgstr "Versand"
 
-#: includes/Admin/Subscriptions.php:261
+#: includes/Admin/Subscriptions.php:266
 msgid "No shipping address set."
 msgstr "Keine Lieferadresse hinterlegt."
 
-#: includes/Admin/Subscriptions.php:267
+#: includes/Admin/Subscriptions.php:272
 #: includes/Frontend/Order.php:128
 #: includes/Illuminate/views/subscription-table.php:77
 #: templates/myaccount/single.php:104
 msgid "Trial"
 msgstr "Testphase"
 
-#: includes/Admin/Subscriptions.php:271
+#: includes/Admin/Subscriptions.php:276
 msgid "Trial Period"
 msgstr "Testzeitraum"
 
-#: includes/Admin/Subscriptions.php:272
+#: includes/Admin/Subscriptions.php:277
 msgid "Trial isn't activated yet! "
 msgstr "Die Testphase ist noch nicht aktiviert! "
 
-#: includes/Admin/Subscriptions.php:361
-#: includes/Admin/Subscriptions.php:362
+#: includes/Admin/Subscriptions.php:366
+#: includes/Admin/Subscriptions.php:367
 msgid "All Subscriptions"
 msgstr "Alle Abonnements"
 
-#: includes/Admin/Subscriptions.php:371
-#: includes/Admin/Subscriptions.php:372
+#: includes/Admin/Subscriptions.php:376
+#: includes/Admin/Subscriptions.php:377
 msgid "Go Pro"
 msgstr "Zu Pro wechseln"
 
-#: includes/Admin/Subscriptions.php:390
+#: includes/Admin/Subscriptions.php:395
 msgid "WPSubscription Overview"
 msgstr "WPSubscription-Übersicht"
 
-#: includes/Admin/Subscriptions.php:392
+#: includes/Admin/Subscriptions.php:397
 msgid "WPSubscription is the most seamless and reliable WooCommerce subscription solution for store owners looking to grow recurring revenue. Easily manage recurring payments, automate renewals, and delight your customers with flexible plans."
 msgstr "WPSubscription ist die nahtloseste und zuverlässigste WooCommerce-Abonnementlösung für Shopbetreiber, die wiederkehrende Umsätze steigern wollen. Verwalte wiederkehrende Zahlungen ganz einfach, automatisiere Verlängerungen und begeistere deine Kunden mit flexiblen Plänen."
 
-#: includes/Admin/Subscriptions.php:396
+#: includes/Admin/Subscriptions.php:401
 msgid "Website"
 msgstr "Website"
 
-#: includes/Admin/Subscriptions.php:405
+#: includes/Admin/Subscriptions.php:410
 msgid "What does Subscriptions for WooCommerce do?"
 msgstr "Was macht Subscriptions for WooCommerce?"
 
-#: includes/Admin/Subscriptions.php:407
+#: includes/Admin/Subscriptions.php:412
 msgid "Subscriptions for WooCommerce enables you to create and manage recurring payment products and services with ease. Automate renewals, offer flexible billing schedules, and provide your customers with a seamless subscription experience. Whether you sell digital content, physical goods, or memberships, WPSubscription gives you the tools to grow your recurring revenue."
 msgstr "Mit Subscriptions for WooCommerce erstellst und verwaltest du ganz einfach Produkte und Dienstleistungen mit wiederkehrenden Zahlungen. Automatisiere Verlängerungen, biete flexible Abrechnungszeiträume an und sorge für ein reibungsloses Abonnement-Erlebnis deiner Kunden. Ob du digitale Inhalte, physische Waren oder Mitgliedschaften verkaufst – WPSubscription gibt dir die Werkzeuge, um deine wiederkehrenden Umsätze zu steigern."
 
-#: includes/Admin/Subscriptions.php:411
+#: includes/Admin/Subscriptions.php:416
 msgid "Highlights"
 msgstr "Highlights"
 
-#: includes/Admin/Subscriptions.php:413
+#: includes/Admin/Subscriptions.php:418
 msgid "Easy Setup"
 msgstr "Einfache Einrichtung"
 
-#: includes/Admin/Subscriptions.php:413
+#: includes/Admin/Subscriptions.php:418
 msgid "Get started in minutes with our intuitive onboarding wizard."
 msgstr "Leg in wenigen Minuten los – mit unserem intuitiven Einrichtungsassistenten."
 
-#: includes/Admin/Subscriptions.php:414
+#: includes/Admin/Subscriptions.php:419
 msgid "Multiple Gateways"
 msgstr "Mehrere Zahlungsanbieter"
 
-#: includes/Admin/Subscriptions.php:414
+#: includes/Admin/Subscriptions.php:419
 msgid "Support for Stripe, PayPal, and Paddle out of the box."
 msgstr "Unterstützung für Stripe, PayPal und Paddle direkt ab Werk."
 
-#: includes/Admin/Subscriptions.php:415
+#: includes/Admin/Subscriptions.php:420
 msgid "Flexible Plans"
 msgstr "Flexible Pläne"
 
-#: includes/Admin/Subscriptions.php:415
+#: includes/Admin/Subscriptions.php:420
 msgid "Create and manage various subscription types and delivery schedules."
 msgstr "Erstelle und verwalte verschiedene Abonnementarten und Lieferpläne."
 
-#: includes/Admin/Subscriptions.php:416
+#: includes/Admin/Subscriptions.php:421
 msgid "Comprehensive Dashboard"
 msgstr "Umfassendes Dashboard"
 
-#: includes/Admin/Subscriptions.php:416
+#: includes/Admin/Subscriptions.php:421
 msgid "Monitor and manage all subscriptions in one place."
 msgstr "Alle Abonnements an einem Ort überwachen und verwalten."
 
-#: includes/Admin/Subscriptions.php:465
+#: includes/Admin/Subscriptions.php:470
 msgid "Pro is already active."
 msgstr "Pro ist bereits aktiv."
 
-#: includes/Admin/Subscriptions.php:473
+#: includes/Admin/Subscriptions.php:478
 msgid "Unlock the full power of subscriptions for WooCommerce. Get advanced features, priority support, and more ways to grow your recurring revenue."
 msgstr "Schöpfe das volle Potenzial von Abonnements für WooCommerce aus. Erhalte erweiterte Funktionen, bevorzugten Support und mehr Möglichkeiten, deine wiederkehrenden Umsätze zu steigern."
 
-#: includes/Admin/Subscriptions.php:479
+#: includes/Admin/Subscriptions.php:484
 #: includes/Admin/views/integrations.php:150
 msgid "Free"
 msgstr "Kostenlos"
 
-#: includes/Admin/Subscriptions.php:485
+#: includes/Admin/Subscriptions.php:490
 msgid "Simple subscription products"
 msgstr "Einfache Abonnementprodukte"
 
-#: includes/Admin/Subscriptions.php:490
+#: includes/Admin/Subscriptions.php:495
 msgid "Automated recurring billing"
 msgstr "Automatisierte wiederkehrende Abrechnung"
 
-#: includes/Admin/Subscriptions.php:495
+#: includes/Admin/Subscriptions.php:500
 msgid "Multiple payment gateways"
 msgstr "Mehrere Zahlungsanbieter"
 
-#: includes/Admin/Subscriptions.php:500
+#: includes/Admin/Subscriptions.php:505
 msgid "Customer self-service portal"
 msgstr "Self-Service-Portal für Kunden"
 
-#: includes/Admin/Subscriptions.php:505
+#: includes/Admin/Subscriptions.php:510
 msgid "Priority support"
 msgstr "Bevorzugter Support"
 
-#: includes/Admin/Subscriptions.php:510
+#: includes/Admin/Subscriptions.php:515
 msgid "Advanced reporting & analytics"
 msgstr "Erweiterte Berichte & Analysen"
 
-#: includes/Admin/Subscriptions.php:515
+#: includes/Admin/Subscriptions.php:520
 msgid "Variable product support"
 msgstr "Unterstützung für variable Produkte"
 
@@ -4128,7 +4128,7 @@ msgid "Customize the button label shown on the product or shop page. Default is 
 msgstr "Passe die Button-Beschriftung auf der Produkt- oder Shopseite an. Standard ist \"Abonnieren\""
 
 #: includes/Admin/views/product-classic-fields.php:66
-#: includes/Frontend/Cart.php:661
+#: includes/Frontend/Cart.php:666
 msgid "Allow User Cancellation?"
 msgstr "Kündigung durch Benutzer erlauben?"
 
@@ -4448,7 +4448,7 @@ msgstr "Alle Einstellungen"
 
 #. translators: %s: Subscription ID
 #: includes/Admin/views/subscription-details.php:73
-#: includes/Frontend/MyAccount.php:298
+#: includes/Frontend/MyAccount.php:299
 #, php-format
 msgid "Subscription #%s"
 msgstr "Abonnement #%s"
@@ -5051,7 +5051,7 @@ msgstr "Der Abrechnungszeitraum dieses Abonnements ist beendet, daher kann es ni
 
 #: includes/Frontend/ActionController.php:88
 #: includes/Frontend/ActionController.php:124
-#: includes/Frontend/Cart.php:1001
+#: includes/Frontend/Cart.php:1006
 msgid "This subscription has reached its maximum payment limit and cannot be renewed further."
 msgstr "Dieses Abonnement hat die maximale Anzahl an Zahlungen erreicht und kann nicht weiter verlängert werden."
 
@@ -5109,103 +5109,104 @@ msgstr "Dieses Abonnement liegt bereits in deinem Warenkorb – die Menge wurde 
 msgid "Free Trial"
 msgstr "Kostenlose Testphase"
 
-#: includes/Frontend/Cart.php:540
+#: includes/Frontend/Cart.php:523
 #: includes/Frontend/Cart.php:545
 #: includes/Frontend/Cart.php:550
+#: includes/Frontend/Cart.php:555
 msgid "An item which is no longer available was removed from your cart."
 msgstr "Ein nicht mehr verfügbarer Artikel wurde aus deinem Warenkorb entfernt."
 
-#: includes/Frontend/Cart.php:611
+#: includes/Frontend/Cart.php:616
 msgid "List of recurring totals in cart."
 msgstr "Liste der wiederkehrenden Summen im Warenkorb."
 
-#: includes/Frontend/Cart.php:616
+#: includes/Frontend/Cart.php:621
 msgid "price of the subscription, after any discount that applies to renewals."
 msgstr "Preis des Abonnements nach allen Rabatten, die für Verlängerungen gelten."
 
-#: includes/Frontend/Cart.php:621
+#: includes/Frontend/Cart.php:626
 msgid "price of the subscription before any discount."
 msgstr "Preis des Abonnements vor Rabatten."
 
-#: includes/Frontend/Cart.php:626
+#: includes/Frontend/Cart.php:631
 msgid "amount charged today, after all discounts."
 msgstr "Heute berechneter Betrag nach allen Rabatten."
 
-#: includes/Frontend/Cart.php:631
+#: includes/Frontend/Cart.php:636
 msgid "Whether a discount applies to renewals."
 msgstr "Ob ein Rabatt für Verlängerungen gilt."
 
-#: includes/Frontend/Cart.php:636
+#: includes/Frontend/Cart.php:641
 msgid "Whether a discount applies to the first payment only."
 msgstr "Ob ein Rabatt nur für die erste Zahlung gilt."
 
-#: includes/Frontend/Cart.php:641
+#: includes/Frontend/Cart.php:646
 msgid "Number of payments the recurring discount covers. 0 means unlimited."
 msgstr "Anzahl der Zahlungen, für die der wiederkehrende Rabatt gilt. 0 bedeutet unbegrenzt."
 
-#: includes/Frontend/Cart.php:646
+#: includes/Frontend/Cart.php:651
 msgid "time of the subscription."
 msgstr "Zeitraum des Abonnements."
 
-#: includes/Frontend/Cart.php:651
+#: includes/Frontend/Cart.php:656
 msgid "type of the subscription."
 msgstr "Typ des Abonnements."
 
-#: includes/Frontend/Cart.php:656
+#: includes/Frontend/Cart.php:661
 msgid "price of the subscription description."
 msgstr "Preisbeschreibung des Abonnements."
 
-#: includes/Frontend/Cart.php:666
-#: includes/Frontend/Cart.php:768
+#: includes/Frontend/Cart.php:671
+#: includes/Frontend/Cart.php:773
 msgid "Maximum Total Payments"
 msgstr "Maximale Anzahl an Zahlungen"
 
-#: includes/Frontend/Cart.php:671
+#: includes/Frontend/Cart.php:676
 msgid "Total price for a split-payment plan (entered plan price)."
 msgstr "Gesamtpreis eines Ratenzahlungsplans (eingegebener Planpreis)."
 
-#: includes/Frontend/Cart.php:707
-#: includes/Frontend/Cart.php:921
+#: includes/Frontend/Cart.php:712
+#: includes/Frontend/Cart.php:926
 #: includes/Frontend/Order.php:119
 msgid "Next billing on"
 msgstr "Nächste Abrechnung am"
 
-#: includes/Frontend/Cart.php:708
-#: includes/Frontend/Cart.php:920
+#: includes/Frontend/Cart.php:713
+#: includes/Frontend/Cart.php:925
 #: includes/Frontend/Order.php:136
 #: includes/Illuminate/views/subscription-table.php:81
 msgid "First billing on"
 msgstr "Erste Abrechnung am"
 
-#: includes/Frontend/Cart.php:743
+#: includes/Frontend/Cart.php:748
 msgid "time of the subscription type."
 msgstr "Zeitraum des Abonnementtyps."
 
-#: includes/Frontend/Cart.php:748
+#: includes/Frontend/Cart.php:753
 msgid "the subscription type."
 msgstr "Typ des Abonnements."
 
-#: includes/Frontend/Cart.php:753
+#: includes/Frontend/Cart.php:758
 msgid "the subscription trial."
 msgstr "Testphase des Abonnements."
 
-#: includes/Frontend/Cart.php:758
+#: includes/Frontend/Cart.php:763
 msgid "Signup Fee amount."
 msgstr "Betrag der Anmeldegebühr."
 
-#: includes/Frontend/Cart.php:763
+#: includes/Frontend/Cart.php:768
 msgid "Recurring amount."
 msgstr "Wiederkehrender Betrag."
 
-#: includes/Frontend/Cart.php:907
-#: includes/Frontend/Cart.php:908
+#: includes/Frontend/Cart.php:912
+#: includes/Frontend/Cart.php:913
 #: build/index.js:7
 #: src/index.js:89
 msgid "Recurring totals"
 msgstr "Wiederkehrende Summen"
 
 #. translators: 1: amount paid today, 2: amount charged on each renewal.
-#: includes/Frontend/Cart.php:935
+#: includes/Frontend/Cart.php:940
 #: build/index.js:10
 #: src/index.js:142
 #, js-format,php-format
@@ -5213,21 +5214,21 @@ msgid "You pay %1$s today. %2$s will be charged from the next renewal."
 msgstr "Du zahlst heute %1$s. Ab der nächsten Verlängerung werden %2$s berechnet."
 
 #. translators: 1: number of discounted payments, 2: full price charged afterwards.
-#: includes/Frontend/Cart.php:951
+#: includes/Frontend/Cart.php:956
 #: build/index.js:13
 #: src/index.js:155
 #, js-format,php-format
 msgid "Discount applies to your first %1$s payments. After that, %2$s."
 msgstr "Der Rabatt gilt für deine ersten %1$s Zahlungen. Danach %2$s."
 
-#: includes/Frontend/Cart.php:962
+#: includes/Frontend/Cart.php:967
 #: build/index.js:13
 #: src/index.js:166
 msgid "You can cancel subscription at any time!"
 msgstr "Du kannst das Abonnement jederzeit kündigen!"
 
 #. translators: 1: number of installments, 2: total amount.
-#: includes/Frontend/Cart.php:973
+#: includes/Frontend/Cart.php:978
 #: build/index.js:16
 #: src/index.js:175
 #, js-format,php-format
@@ -6131,7 +6132,7 @@ msgid "Subscription successfully created. Order is %s"
 msgstr "Abonnement erfolgreich erstellt. Bestellung: %s"
 
 #: includes/Illuminate/Helper.php:603
-#: includes/Illuminate/Post.php:90
+#: includes/Illuminate/Post.php:117
 msgid "New Subscription"
 msgstr "Neues Abonnement"
 
@@ -6256,7 +6257,7 @@ msgstr "Abonnement-Bestellung mit Testphase."
 #: includes/Illuminate/Post.php:50
 #: includes/Illuminate/Post.php:51
 #: includes/Illuminate/Post.php:54
-#: includes/Illuminate/Post.php:97
+#: includes/Illuminate/Post.php:124
 msgid "Subscription updated."
 msgstr "Abonnement aktualisiert."
 
@@ -6276,127 +6277,127 @@ msgstr "Abonnement eingereicht."
 msgid "Subscription draft updated."
 msgstr "Abonnement-Entwurf aktualisiert."
 
-#: includes/Illuminate/Post.php:83
+#: includes/Illuminate/Post.php:110
 msgid "Subscription's"
 msgstr "Abonnements"
 
-#: includes/Illuminate/Post.php:84
+#: includes/Illuminate/Post.php:111
 msgid "Item Archives"
 msgstr "Element-Archive"
 
-#: includes/Illuminate/Post.php:85
+#: includes/Illuminate/Post.php:112
 msgid "Item Attributes"
 msgstr "Element-Attribute"
 
-#: includes/Illuminate/Post.php:86
+#: includes/Illuminate/Post.php:113
 msgid "Parent :"
 msgstr "Übergeordnet:"
 
-#: includes/Illuminate/Post.php:88
+#: includes/Illuminate/Post.php:115
 msgid "Add New Subscription"
 msgstr "Neues Abonnement hinzufügen"
 
-#: includes/Illuminate/Post.php:89
+#: includes/Illuminate/Post.php:116
 msgid "Add Subscription"
 msgstr "Abonnement hinzufügen"
 
-#: includes/Illuminate/Post.php:91
+#: includes/Illuminate/Post.php:118
 msgid "Edit Subscription"
 msgstr "Abonnement bearbeiten"
 
-#: includes/Illuminate/Post.php:92
+#: includes/Illuminate/Post.php:119
 msgid "Update Subscription"
 msgstr "Abonnement aktualisieren"
 
-#: includes/Illuminate/Post.php:93
-#: includes/Illuminate/Post.php:94
+#: includes/Illuminate/Post.php:120
+#: includes/Illuminate/Post.php:121
 msgid "View Subscription"
 msgstr "Abonnement ansehen"
 
-#: includes/Illuminate/Post.php:95
+#: includes/Illuminate/Post.php:122
 msgid "Search Subscription"
 msgstr "Abonnement suchen"
 
-#: includes/Illuminate/Post.php:96
+#: includes/Illuminate/Post.php:123
 msgid "No subscriptions found."
 msgstr "Keine Abonnements gefunden."
 
-#: includes/Illuminate/Post.php:139
+#: includes/Illuminate/Post.php:162
 msgid "Subscription Items"
 msgstr "Abonnement-Artikel"
 
-#: includes/Illuminate/Post.php:184
+#: includes/Illuminate/Post.php:203
 msgctxt "post status label"
 msgid "Active"
 msgstr "Aktiv"
 
 #. translators: active posts count.
-#: includes/Illuminate/Post.php:187
+#: includes/Illuminate/Post.php:206
 #, php-format
 msgid "Active <span class=\"count\">(%s)</span>"
 msgid_plural "Active <span class=\"count\">(%s)</span>"
 msgstr[0] "Aktiv <span class=\"count\">(%s)</span>"
 msgstr[1] "Aktiv <span class=\"count\">(%s)</span>"
 
-#: includes/Illuminate/Post.php:200
+#: includes/Illuminate/Post.php:219
 msgctxt "post status label"
 msgid "On Hold"
 msgstr "Angehalten"
 
 #. translators: on-hold posts count.
-#: includes/Illuminate/Post.php:203
+#: includes/Illuminate/Post.php:222
 #, php-format
 msgid "On Hold <span class=\"count\">(%s)</span>"
 msgid_plural "On Hold <span class=\"count\">(%s)</span>"
 msgstr[0] "Angehalten <span class=\"count\">(%s)</span>"
 msgstr[1] "Angehalten <span class=\"count\">(%s)</span>"
 
-#: includes/Illuminate/Post.php:216
+#: includes/Illuminate/Post.php:235
 msgctxt "post status label"
 msgid "Cancelled"
 msgstr "Gekündigt"
 
 #. translators: cancelled posts count.
-#: includes/Illuminate/Post.php:219
+#: includes/Illuminate/Post.php:238
 #, php-format
 msgid "Cancelled <span class=\"count\">(%s)</span>"
 msgid_plural "Cancelled <span class=\"count\">(%s)</span>"
 msgstr[0] "Gekündigt <span class=\"count\">(%s)</span>"
 msgstr[1] "Gekündigt <span class=\"count\">(%s)</span>"
 
-#: includes/Illuminate/Post.php:232
+#: includes/Illuminate/Post.php:251
 msgctxt "post status label"
 msgid "Expired"
 msgstr "Abgelaufen"
 
 #. translators: expired posts count.
-#: includes/Illuminate/Post.php:235
+#: includes/Illuminate/Post.php:254
 #, php-format
 msgid "Expired <span class=\"count\">(%s)</span>"
 msgid_plural "Expired <span class=\"count\">(%s)</span>"
 msgstr[0] "Abgelaufen <span class=\"count\">(%s)</span>"
 msgstr[1] "Abgelaufen <span class=\"count\">(%s)</span>"
 
-#: includes/Illuminate/Post.php:248
+#: includes/Illuminate/Post.php:267
 msgctxt "post status label"
 msgid "Completed"
 msgstr "Abgeschlossen"
 
 #. translators: completed posts count.
-#: includes/Illuminate/Post.php:251
+#: includes/Illuminate/Post.php:270
 #, php-format
 msgid "Completed <span class=\"count\">(%s)</span>"
 msgid_plural "Completed <span class=\"count\">(%s)</span>"
 msgstr[0] "Abgeschlossen <span class=\"count\">(%s)</span>"
 msgstr[1] "Abgeschlossen <span class=\"count\">(%s)</span>"
 
-#: includes/Illuminate/Post.php:264
+#: includes/Illuminate/Post.php:283
 msgctxt "post status label"
 msgid "Pending Cancellation"
 msgstr "Kündigung ausstehend"
 
 #. translators: pending cancellation posts count.
-#: includes/Illuminate/Post.php:267
+#: includes/Illuminate/Post.php:286
 #, php-format
 msgid "Pending Cancellation <span class=\"count\">(%s)</span>"
 msgid_plural "Pending Cancellation <span class=\"count\">(%s)</span>"

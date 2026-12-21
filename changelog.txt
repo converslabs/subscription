@@ -1,5 +1,10 @@
 *** WPSubscription Changelog ***
 
+2026-12-21 - version 2.6.4
+* Fix: The subscription records screen is now limited to store managers.
+* Fix: The My Account subscription title shows only the subscription number.
+* Fix: A product's plans stop selling as soon as its subscription toggle is turned off.
+
 2026-12-17 - version 2.6.3
 * New: The subscrpt_subscription_list_toolbar action adds controls to the subscription list toolbar.
 * Fix: Subscriptions renew from any paid order, not only a completed one.
