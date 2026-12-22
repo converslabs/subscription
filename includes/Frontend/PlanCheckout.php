@@ -34,6 +34,7 @@ class PlanCheckout {
 	public function __construct() {
 		add_filter( 'woocommerce_add_cart_item_data', array( $this, 'add_plan_to_cart' ), 20, 2 );
 		add_action( 'woocommerce_before_calculate_totals', array( $this, 'set_cart_item_price' ), 20 );
+		add_action( 'woocommerce_after_calculate_totals', array( $this, 'restore_trial_price' ), 20 );
 		add_action( 'woocommerce_checkout_create_order_line_item', array( $this, 'save_plan_order_item' ), 20, 3 );
 
 		// Priority 9: create the subscription before the classic listener runs, so
@@ -205,6 +206,32 @@ class PlanCheckout {
 
 		foreach ( $cart->get_cart() as $cart_item ) {
 			if ( isset( $cart_item['subscrpt_plan_price'], $cart_item['data'] ) ) {
+				// A plan with a free trial is charged nothing now; restore_trial_price()
+				// puts the plan price back for display once totals are calculated.
+				$price = empty( $cart_item['subscription']['trial'] ) ? (float) $cart_item['subscrpt_plan_price'] : 0;
+				$cart_item['data']->set_price( $price );
+			}
+		}
+	}
+
+	/**
+	 * Restore a trial plan line's display price after totals are calculated at 0,
+	 * so the cart line and the recurring totals show the plan price.
+	 *
+	 * @param \WC_Cart $cart Cart object.
+	 *
+	 * @return void
+	 */
+	public function restore_trial_price( $cart ) {
+		if ( is_admin() && ! defined( 'DOING_AJAX' ) ) {
+			return;
+		}
+
+		foreach ( $cart->get_cart() as $cart_item ) {
+			if (
+				isset( $cart_item['subscrpt_plan_price'], $cart_item['data'] )
+				&& ! empty( $cart_item['subscription']['trial'] )
+			) {
 				$cart_item['data']->set_price( (float) $cart_item['subscrpt_plan_price'] );
 			}
 		}
