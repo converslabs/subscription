@@ -129,8 +129,89 @@ class Email {
 	public function add_subscription_table( \WC_Order $order ) {
 		$histories = Helper::get_subscriptions_from_order( $order->get_id() );
 
-		if ( count( $histories ) > 0 ) {
-			include 'views/subscription-table.php';
+		if ( 0 === count( $histories ) ) {
+			return;
 		}
+
+		// Completing the order activates a new subscription. A renewal continues one.
+		$has_non_renewal = false;
+		foreach ( $histories as $history ) {
+			if ( ! self::is_renewal( $history ) ) {
+				$has_non_renewal = true;
+				break;
+			}
+		}
+		$show_activation_notice = $has_non_renewal && ! $order->has_status( 'completed' );
+
+		include 'views/subscription-table.php';
+	}
+
+	/**
+	 * Whether a relation row is a renewal.
+	 *
+	 * @param object $history Order-subscription relation row.
+	 *
+	 * @return bool
+	 */
+	private static function is_renewal( $history ): bool {
+		return in_array( $history->type, array( 'renew', 'early-renew' ), true );
+	}
+
+	/**
+	 * Subscription status to show in an order email.
+	 *
+	 * A renewal's email is sent before the order moves the subscription on, so a
+	 * paid renewal would still read as expired. Show the status it leads to.
+	 *
+	 * @param \WC_Order $order   Order the email is about.
+	 * @param object    $history Order-subscription relation row.
+	 *
+	 * @return string
+	 */
+	public static function get_display_status( $order, $history ): string {
+		$subscription_id = (int) $history->subscription_id;
+		$status          = (string) get_post_status( $subscription_id );
+
+		if (
+			! self::is_renewal( $history )
+			|| ! in_array( $status, array( 'expired', 'pending' ), true )
+			|| ! $order->is_paid()
+			|| ! self::is_renewal_unapplied( (int) $order->get_id(), $history )
+		) {
+			return $status;
+		}
+
+		// The final installment completes a split payment instead of renewing it.
+		if (
+			'split_payment' === subscrpt_get_payment_type( $subscription_id )
+			&& 0 === subscrpt_get_remaining_payments( $subscription_id )
+		) {
+			return 'completed';
+		}
+
+		return 'active';
+	}
+
+	/**
+	 * Whether a renewal order has yet to move its subscription on.
+	 *
+	 * Keeps a resent email for an older renewal on the subscription's real status.
+	 *
+	 * @param int    $order_id Renewal order id.
+	 * @param object $history  Order-subscription relation row.
+	 *
+	 * @return bool
+	 */
+	private static function is_renewal_unapplied( int $order_id, $history ): bool {
+		$subscription_id = (int) $history->subscription_id;
+
+		// An early renewal waits in its own meta until its order completes.
+		if ( 'early-renew' === $history->type ) {
+			$waiting = get_post_meta( $subscription_id, '_order_waiting_early_renew_subscrpt_meta', true );
+			return is_array( $waiting ) && (int) ( $waiting['order_id'] ?? 0 ) === $order_id;
+		}
+
+		return (int) get_post_meta( $subscription_id, '_subscrpt_order_id', true ) === $order_id
+			&& (int) get_post_meta( $subscription_id, '_subscrpt_next_date_set_by_order', true ) !== $order_id;
 	}
 }

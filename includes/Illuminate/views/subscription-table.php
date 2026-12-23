@@ -4,6 +4,7 @@
  *
  * @var \WC_Order $order Order Object.
  * @var object[] $histories Order Object.
+ * @var bool $show_activation_notice Whether completing the order activates a subscription.
  *
  * @package SpringDevs\Subscription\Illuminate\Email
  */
@@ -22,7 +23,7 @@ $subscrpt_divider  = 'border-top:1px solid #e3e3e8;';
 <div style="margin-bottom:40px;">
 	<h2 style="margin:0 0 8px;"><?php esc_html_e( 'Related Subscriptions', 'subscription' ); ?></h2>
 
-	<?php if ( ! $order->has_status( 'completed' ) ) : ?>
+	<?php if ( $show_activation_notice ) : ?>
 		<p style="margin:0 0 16px;"><small><?php esc_html_e( 'Your subscription will be activated when order status is completed.', 'subscription' ); ?></small></p>
 	<?php endif; ?>
 
@@ -37,7 +38,7 @@ $subscrpt_divider  = 'border-top:1px solid #e3e3e8;';
 
 		$item_meta                  = wc_get_order_item_meta( $history->order_item_id, '_subscrpt_meta', true );
 		$subscription_id            = $history->subscription_id;
-		$subscription_status_object = get_post_status_object( get_post_status( $subscription_id ) );
+		$subscription_status_object = get_post_status_object( SpringDevs\Subscription\Illuminate\Email::get_display_status( $order, $history ) );
 		$has_trial                  = isset( $item_meta['trial'] ) && strlen( $item_meta['trial'] ) > 2;
 		$start_date                 = get_post_meta( $subscription_id, '_subscrpt_start_date', true );
 		?>
