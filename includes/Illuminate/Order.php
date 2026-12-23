@@ -311,6 +311,10 @@ class Order {
 					continue;
 				}
 
+				if ( $this->keeps_subscription_status( $order, $history ) ) {
+					continue;
+				}
+
 				// Capture the status before the max-payments check below may flip it.
 				$current_status = get_post_status( $subscription_id );
 
@@ -356,6 +360,32 @@ class Order {
 				do_action( 'subscrpt_order_status_changed', $order, $history );
 			}
 		}
+	}
+
+	/**
+	 * Whether an unpaid order leaves its subscription's status alone.
+	 *
+	 * A failed renewal is a missed payment, not a cancellation: the subscription keeps its status, and with it
+	 * its grace period. An older order the subscription has since moved on from says nothing about it any more.
+	 * A refund still cancels, whichever order it is on.
+	 *
+	 * @param \WC_Order $order   Order whose status changed.
+	 * @param object    $history Relation row linking the order to the subscription.
+	 *
+	 * @return bool
+	 */
+	private function keeps_subscription_status( $order, $history ) {
+		if ( 'renew' === $history->type && $order->has_status( 'failed' ) ) {
+			return true;
+		}
+
+		if ( ! $order->has_status( array( 'pending', 'on-hold', 'failed', 'cancelled' ) ) ) {
+			return false;
+		}
+
+		$current_order_id = (int) get_post_meta( $history->subscription_id, '_subscrpt_order_id', true );
+
+		return $current_order_id && $current_order_id !== $order->get_id();
 	}
 
 	/**

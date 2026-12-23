@@ -181,6 +181,9 @@ class PaypalPayments {
 
 			subscrpt_write_log( "Error processing renewal order #{$renewal_order->get_id()} with PayPal Payments: {$message}" );
 
+			// This charge is over. Left in place, its id would stop a retry from charging the same order.
+			$renewal_order->delete_meta_data( '_ppcp_paypal_order_id' );
+
 			/* translators: %s: error message. */
 			$renewal_order->update_status( 'failed', sprintf( __( 'PayPal renewal payment failed: %s', 'subscription' ), $message ) );
 			$this->trigger_renewal_payment_failed( $renewal_order );
