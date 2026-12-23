@@ -112,6 +112,11 @@ class AutoRenewal {
 		$timing_per    = $product->get_meta( '_subscrpt_timing_per' );
 		$timing_option = $product->get_meta( '_subscrpt_timing_option' );
 
+		// The product no longer has an interval, e.g. it now sells through plans: keep the one the subscription renews on.
+		if ( empty( $timing_option ) ) {
+			return $item_meta;
+		}
+
 		return array(
 			'time'  => empty( $timing_per ) ? 1 : $timing_per,
 			'type'  => $timing_option,
