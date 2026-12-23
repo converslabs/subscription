@@ -25,6 +25,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // translators: first is older status and last is newly updated status.
 $opening_paragraph = __( 'Subscription status changed from %1$s to %2$s', 'subscription' );
+
+$subscrpt_button = \SpringDevs\Subscription\Illuminate\Helper::get_email_button_colors();
 ?>
 
 <?php do_action( 'woocommerce_email_header', $email_heading, $email ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook, not ours to rename. ?>
@@ -57,7 +59,7 @@ $opening_paragraph = __( 'Subscription status changed from %1$s to %2$s', 'subsc
 	<tr>
 		<td align="center">
 			<a href="<?php echo esc_url( $admin_subscription_url ); ?>"
-				style="display:inline-block;padding:12px 24px;background-color:#7f54b3;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;border-radius:4px;">
+				style="display:inline-block;padding:12px 24px;background-color:<?php echo esc_attr( $subscrpt_button['background'] ); ?>;color:<?php echo esc_attr( $subscrpt_button['text'] ); ?>;text-decoration:none;font-size:14px;font-weight:600;border-radius:4px;">
 				<?php esc_html_e( 'Open subscription', 'subscription' ); ?>
 			</a>
 		</td>

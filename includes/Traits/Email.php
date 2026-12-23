@@ -147,6 +147,7 @@ trait Email {
 					'product_name'           => $this->product_name,
 					'qty'                    => $this->qty,
 					'amount'                 => $this->amount,
+					'customer_name'          => $this->get_subscriber_name(),
 					'view_subscription_url'  => $view_subscription_url,
 					'admin_subscription_url' => $admin_subscription_url,
 					'email'                  => $this,
@@ -156,6 +157,21 @@ trait Email {
 			'subscription',
 			$this->template_base
 		);
+	}
+
+	/**
+	 * Display name of the customer the subscription belongs to.
+	 *
+	 * @return string Empty when there is no subscription, as in WooCommerce's email preview.
+	 */
+	private function get_subscriber_name(): string {
+		if ( ! $this->subscription_id ) {
+			return '';
+		}
+
+		$user = get_userdata( (int) get_post_field( 'post_author', $this->subscription_id ) );
+
+		return $user ? $user->display_name : '';
 	}
 
 	/**

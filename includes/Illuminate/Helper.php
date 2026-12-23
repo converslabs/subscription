@@ -1989,6 +1989,32 @@ class Helper {
 		// Set delivery info to new order.
 		self::set_delivery_info_to_order( $new_order, $order_meta );
 	}
+
+	/**
+	 * Colours for an email's button, from the accent colour set in WooCommerce > Settings > Emails.
+	 *
+	 * WooCommerce's settings page previews an unsaved colour through a transient,
+	 * so the preview reads that first, as WooCommerce's own email styles do.
+	 *
+	 * @return array{background:string,text:string}
+	 */
+	public static function get_email_button_colors(): array {
+		$accent = get_option( 'woocommerce_email_base_color' );
+
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook, not ours to rename.
+		if ( apply_filters( 'woocommerce_is_email_preview', false ) ) {
+			$preview = get_transient( 'woocommerce_email_base_color' );
+			$accent  = $preview ? $preview : $accent;
+		}
+
+		$accent = sanitize_hex_color( (string) $accent );
+		$accent = $accent ? $accent : '#7f54b3';
+
+		return array(
+			'background' => $accent,
+			'text'       => wc_light_or_dark( $accent, '#202020', '#ffffff' ),
+		);
+	}
 }
 
 // HPOS: All order data access below uses WooCommerce CRUD and is HPOS compatible.
