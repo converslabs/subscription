@@ -133,6 +133,20 @@ class Email {
 			return;
 		}
 
+		/**
+		 * Filter whether order emails show the "Related Subscriptions" box.
+		 *
+		 * Each history row carries the relation `type`: `renew` or `early-renew`
+		 * for a renewal order, `new` for a first order.
+		 *
+		 * @param bool      $show      Whether to show the box.
+		 * @param \WC_Order $order     Order the email is about.
+		 * @param object[]  $histories Order-subscription relation rows.
+		 */
+		if ( ! apply_filters( 'subscrpt_show_email_related_subscriptions', true, $order, $histories ) ) {
+			return;
+		}
+
 		// Completing the order activates a new subscription. A renewal continues one.
 		$has_non_renewal = false;
 		foreach ( $histories as $history ) {
