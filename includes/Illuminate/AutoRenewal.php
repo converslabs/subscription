@@ -19,7 +19,7 @@ class AutoRenewal {
 	 */
 	public function __construct() {
 		add_action( 'subscrpt_subscription_expired', array( $this, 'after_subscription_expired' ) );
-		add_filter( 'subscrpt_renewal_item_meta', array( $this, 'filter_renewal_item_meta' ), 10, 2 );
+		add_filter( 'subscrpt_renewal_item_meta', array( $this, 'filter_renewal_item_meta' ), 10, 3 );
 		add_filter( 'subscrpt_renewal_product_args', array( $this, 'filter_renewal_product_args' ), 10, 3 );
 
 		// Grace period hooks.
@@ -51,6 +51,11 @@ class AutoRenewal {
 			return false;
 		}
 
+		// A plan subscription renews at the plan price it was sold at, which the args already hold.
+		if ( $this->is_plan_order_item( $order_item ) ) {
+			return $product_args;
+		}
+
 		if ( $product->is_type( 'variable' ) ) {
 			$product = wc_get_product( $product->get_meta( '_subscrpt_convertation_default_variation_for_renewal', true ) );
 			if ( ! $product ) {
@@ -73,13 +78,19 @@ class AutoRenewal {
 	/**
 	 * Filter renewal item's meta.
 	 *
-	 * @param array       $item_meta Item meta.
-	 * @param \WC_Product $product Product Object.
+	 * @param array                       $item_meta Item meta.
+	 * @param \WC_Product                 $product Product Object.
+	 * @param \WC_Order_Item_Product|null $order_item Order Item Object.
 	 *
 	 * @return array
 	 */
-	public function filter_renewal_item_meta( $item_meta, $product ) {
+	public function filter_renewal_item_meta( $item_meta, $product, $order_item = null ) {
 		if ( 'updated' !== get_option( 'subscrpt_renewal_price', 'subscribed' ) || ! $product ) {
+			return $item_meta;
+		}
+
+		// A plan subscription keeps the plan's interval; its product has none of its own.
+		if ( $this->is_plan_order_item( $order_item ) ) {
 			return $item_meta;
 		}
 
@@ -98,6 +109,26 @@ class AutoRenewal {
 			'type'  => $timing_option,
 			'trial' => null,
 		);
+	}
+
+	/**
+	 * Whether an order item belongs to a subscription sold on a plan.
+	 *
+	 * Asks the subscription, not the item: only the first order's item carries
+	 * `_subscrpt_plan_id`, renewal items do not.
+	 *
+	 * @param \WC_Order_Item_Product|null $order_item Order Item Object.
+	 *
+	 * @return bool
+	 */
+	private function is_plan_order_item( $order_item ): bool {
+		if ( ! $order_item ) {
+			return false;
+		}
+
+		$relation = Helper::get_subscription_from_order_item_id( $order_item->get_id() );
+
+		return $relation && get_post_meta( (int) $relation->subscription_id, '_subscrpt_plan_id', true );
 	}
 
 	/**
