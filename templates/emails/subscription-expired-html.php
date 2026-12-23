@@ -5,6 +5,7 @@
  * @var string $email_heading Email Heading.
  * @var \WC_Email $email Email instance.
  * @var int $id Subscription id.
+ * @var string $customer_name Customer display name, may be empty.
  * @var string $product_name Product name.
  * @var int $qty Subscription Quantity.
  * @var string $amount Subscription Amount with price format.
@@ -22,6 +23,17 @@ $subscrpt_button = \SpringDevs\Subscription\Illuminate\Helper::get_email_button_
 ?>
 
 <?php do_action( 'woocommerce_email_header', $email_heading, $email ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook, not ours to rename. ?>
+
+<p>
+	<?php
+	if ( ! empty( $customer_name ) ) {
+		/* translators: %s: Customer display name. */
+		echo esc_html( sprintf( __( 'Hi %s,', 'subscription' ), $customer_name ) );
+	} else {
+		esc_html_e( 'Hi there,', 'subscription' );
+	}
+	?>
+</p>
 
 <p>
 <?php
