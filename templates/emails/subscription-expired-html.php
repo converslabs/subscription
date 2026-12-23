@@ -17,6 +17,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+$subscrpt_button = \SpringDevs\Subscription\Illuminate\Helper::get_email_button_colors();
 ?>
 
 <?php do_action( 'woocommerce_email_header', $email_heading, $email ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook, not ours to rename. ?>
@@ -53,7 +55,7 @@ echo wp_kses_post( sprintf( __( 'Your subscription is %1$s Expired! %2$s', 'subs
 	<tr>
 		<td align="center">
 			<a href="<?php echo esc_url( $view_subscription_url ); ?>"
-				style="display:inline-block;padding:12px 24px;background-color:#7f54b3;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;border-radius:4px;">
+				style="display:inline-block;padding:12px 24px;background-color:<?php echo esc_attr( $subscrpt_button['background'] ); ?>;color:<?php echo esc_attr( $subscrpt_button['text'] ); ?>;text-decoration:none;font-size:14px;font-weight:600;border-radius:4px;">
 				<?php esc_html_e( 'View subscription', 'subscription' ); ?>
 			</a>
 		</td>
