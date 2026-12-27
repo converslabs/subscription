@@ -291,7 +291,8 @@ class Order {
 				break;
 
 			default:
-				$post_status = 'active';
+				// Cash on delivery and the like are processing before the money arrives; completing the order confirms it.
+				$post_status = Helper::is_awaiting_offline_payment( $order ) ? 'pending' : 'active';
 				break;
 		}
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook name kept for backward compatibility; renaming it would break existing listeners.

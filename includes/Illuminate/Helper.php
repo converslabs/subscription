@@ -1814,6 +1814,38 @@ class Helper {
 	}
 
 	/**
+	 * Payment methods whose money is collected outside the store.
+	 *
+	 * @return string[]
+	 */
+	public static function get_offline_payment_methods(): array {
+		/**
+		 * Filters the payment methods whose money is collected outside the store.
+		 *
+		 * An order paid with one of these counts as paid once it is completed, not while it is processing.
+		 *
+		 * @param string[] $methods Payment method IDs.
+		 */
+		return (array) apply_filters( 'subscrpt_offline_payment_methods', array( 'cod', 'bacs', 'cheque' ) );
+	}
+
+	/**
+	 * Whether an order is processing while its offline payment is still to be confirmed.
+	 *
+	 * WooCommerce counts processing as paid, but a cash on delivery order gets there at checkout.
+	 * Completing the order confirms the payment. An order with nothing to pay is not waiting for any.
+	 *
+	 * @param \WC_Order $order Order.
+	 *
+	 * @return bool
+	 */
+	public static function is_awaiting_offline_payment( $order ): bool {
+		return 'processing' === $order->get_status()
+			&& in_array( $order->get_payment_method(), self::get_offline_payment_methods(), true )
+			&& (float) $order->get_total() > 0;
+	}
+
+	/**
 	 * The order a renewal is made from, if it is paid.
 	 *
 	 * Paid as WooCommerce defines it (wc_get_is_paid_statuses(): processing and completed by default), not only

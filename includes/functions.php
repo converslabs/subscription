@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController;
+use SpringDevs\Subscription\Illuminate\Helper;
 use SpringDevs\Subscription\Illuminate\Multilingual;
 use SpringDevs\Subscription\Illuminate\Plans\PlanRepository;
 use SpringDevs\Subscription\Illuminate\Subscription\Subscription;
@@ -495,8 +496,8 @@ function subscrpt_count_payments_made( $subscription_id ) {
 			$order = wc_get_order( $relation->order_id );
 			if ( $order ) {
 				// Check if order was paid/successful
-				// On-hold is awaiting payment (bank transfer, cheque), so it is not an installment.
-				if ( $order->is_paid() || in_array( $order->get_status(), array( 'completed', 'processing' ) ) ) {
+				// On-hold is awaiting payment (bank transfer, cheque), and so is an offline order still processing, so neither is an installment.
+				if ( ! Helper::is_awaiting_offline_payment( $order ) && ( $order->is_paid() || in_array( $order->get_status(), array( 'completed', 'processing' ) ) ) ) {
 					++$successful_count;
 				}
 			}
@@ -879,8 +880,8 @@ function subscrpt_count_all_payment_attempts( $subscription_id ) {
 		if ( in_array( $relation->type, $payment_types ) ) {
 			$order = wc_get_order( $relation->order_id );
 			if ( $order ) {
-				// On-hold is awaiting payment (bank transfer, cheque), so it is not an installment.
-				if ( $order->is_paid() || in_array( $order->get_status(), array( 'completed', 'processing' ) ) ) {
+				// On-hold is awaiting payment (bank transfer, cheque), and so is an offline order still processing, so neither is an installment.
+				if ( ! Helper::is_awaiting_offline_payment( $order ) && ( $order->is_paid() || in_array( $order->get_status(), array( 'completed', 'processing' ) ) ) ) {
 					++$successful_count;
 				} elseif ( in_array( $order->get_status(), array( 'failed', 'cancelled' ) ) ) {
 					++$failed_count;
