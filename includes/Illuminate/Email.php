@@ -190,6 +190,7 @@ class Email {
 			! self::is_renewal( $history )
 			|| ! in_array( $status, array( 'expired', 'pending' ), true )
 			|| ! $order->is_paid()
+			|| Helper::is_awaiting_offline_payment( $order )
 			|| ! self::is_renewal_unapplied( (int) $order->get_id(), $history )
 		) {
 			return $status;

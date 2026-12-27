@@ -46,13 +46,14 @@ namespace SpringDevs\Subscription\Tests\Unit {
 		 * @param bool   $paid     Whether the order is paid.
 		 * @param string $type     Relation type.
 		 * @param int    $order_id Order id.
+		 * @param string $method   Payment method of the processing order.
 		 *
 		 * @return string
 		 */
-		private function shown( string $status, bool $paid = true, string $type = 'renew', int $order_id = 200 ): string {
+		private function shown( string $status, bool $paid = true, string $type = 'renew', int $order_id = 200, string $method = 'stripe' ): string {
 			$GLOBALS['wp_posts'][10] = (object) [ 'post_status' => $status ];
 
-			$order = new class( $order_id, $paid ) {
+			$order = new class( $order_id, $paid, $method ) {
 				/**
 				 * Order id.
 				 *
@@ -68,14 +69,23 @@ namespace SpringDevs\Subscription\Tests\Unit {
 				private $paid;
 
 				/**
+				 * Payment method.
+				 *
+				 * @var string
+				 */
+				private $method;
+
+				/**
 				 * Remember the order's state.
 				 *
-				 * @param int  $id   Order id.
-				 * @param bool $paid Whether it is paid.
+				 * @param int    $id     Order id.
+				 * @param bool   $paid   Whether it is paid.
+				 * @param string $method Payment method.
 				 */
-				public function __construct( $id, $paid ) {
-					$this->id   = $id;
-					$this->paid = $paid;
+				public function __construct( $id, $paid, $method ) {
+					$this->id     = $id;
+					$this->paid   = $paid;
+					$this->method = $method;
 				}
 
 				/**
@@ -94,6 +104,33 @@ namespace SpringDevs\Subscription\Tests\Unit {
 				 */
 				public function is_paid() {
 					return $this->paid;
+				}
+
+				/**
+				 * Order status.
+				 *
+				 * @return string
+				 */
+				public function get_status() {
+					return $this->paid ? 'processing' : 'pending';
+				}
+
+				/**
+				 * Payment method.
+				 *
+				 * @return string
+				 */
+				public function get_payment_method() {
+					return $this->method;
+				}
+
+				/**
+				 * Order total.
+				 *
+				 * @return string
+				 */
+				public function get_total() {
+					return '10.00';
 				}
 			};
 
@@ -119,6 +156,13 @@ namespace SpringDevs\Subscription\Tests\Unit {
 		 */
 		public function test_unpaid_renewal_keeps_the_real_status(): void {
 			$this->assertSame( 'expired', $this->shown( 'expired', false ) );
+		}
+
+		/**
+		 * An offline renewal still processing leaves its subscription pending.
+		 */
+		public function test_offline_renewal_in_processing_keeps_the_real_status(): void {
+			$this->assertSame( 'pending', $this->shown( 'pending', true, 'renew', 200, 'cod' ) );
 		}
 
 		/**
@@ -175,6 +219,15 @@ namespace SpringDevs\Subscription\Tests\Unit {
 				 */
 				public function is_paid() {
 					return true;
+				}
+
+				/**
+				 * Order status.
+				 *
+				 * @return string
+				 */
+				public function get_status() {
+					return 'completed';
 				}
 			};
 			$GLOBALS['wpdb']           = new class() {
