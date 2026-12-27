@@ -516,8 +516,13 @@ class Cart {
 				// Plan items were validated against the plan by the resolver at
 				// add-to-cart; their `subscription` snapshot intentionally differs
 				// from the product's classic meta, so skip the classic re-check
-				// (which would otherwise drop them from the cart).
+				// (which would otherwise drop them from the cart). A plan the
+				// product no longer offers is removed instead.
 				if ( ! empty( $value['subscrpt_plan_id'] ) ) {
+					if ( ! PlanCheckout::is_offered( $value['product_id'] ?? 0 ) ) {
+						wc_add_notice( __( 'An item which is no longer available was removed from your cart.', 'subscription' ), 'error' );
+						WC()->cart->remove_cart_item( $key );
+					}
 					continue;
 				}
 
