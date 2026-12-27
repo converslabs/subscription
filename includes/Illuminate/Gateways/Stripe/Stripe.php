@@ -180,6 +180,46 @@ class Stripe extends \WC_Stripe_Payment_Gateway {
 	}
 
 	/**
+	 * The customer's default saved payment method, when a renewal should use it
+	 * instead of the one on the order it renews.
+	 *
+	 * Making a saved card default under My Account → Payment methods stores it as
+	 * the customer's default WooCommerce token. It is used only when it is for the
+	 * order's own gateway and Stripe confirms it is attached to the order's Stripe
+	 * customer, so a renewal never charges a method another customer owns.
+	 *
+	 * @param \WC_Order $order Order the renewal is created from.
+	 *
+	 * @return string PaymentMethod id, or '' to keep the order's own source.
+	 */
+	public static function customer_default_source( $order ) {
+		$user_id     = (int) $order->get_customer_id();
+		$customer_id = (string) $order->get_meta( '_stripe_customer_id' );
+
+		if ( ! $user_id || '' === $customer_id || ! class_exists( 'WC_Payment_Tokens' ) || ! class_exists( 'WC_Stripe_API' ) ) {
+			return '';
+		}
+
+		$token = \WC_Payment_Tokens::get_customer_default_token( $user_id );
+		if ( ! $token || $token->get_gateway_id() !== $order->get_payment_method() ) {
+			return '';
+		}
+
+		$payment_method_id = (string) $token->get_token();
+		if ( 0 !== strpos( $payment_method_id, 'pm_' ) || (string) $order->get_meta( '_stripe_source_id' ) === $payment_method_id ) {
+			return '';
+		}
+
+		$payment_method = \WC_Stripe_API::retrieve( 'payment_methods/' . rawurlencode( $payment_method_id ) );
+		if ( ! empty( $payment_method->error ) || empty( $payment_method->customer ) || $customer_id !== $payment_method->customer ) {
+			subscrpt_write_log( "Stripe: default payment method {$payment_method_id} is not attached to customer {$customer_id}; keeping the source on order #{$order->get_id()}" );
+			return '';
+		}
+
+		return $payment_method_id;
+	}
+
+	/**
 	 * Resolve a SEPA Direct Debit PaymentMethod for a customer that originally paid with Bancontact.
 	 *
 	 * Bancontact is single-use. After the initial charge Stripe automatically creates a sepa_debit
