@@ -3,10 +3,10 @@ Contributors: converswp, shamsbd71, aushamim, parvezvai, jakariaistauk
 Tags: woocommerce subscriptions, subscriptions, recurring payments, stripe, payments
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.6.2
+Stable tag: 2.6.4
 Requires PHP: 7.4
 WC requires at least: 6.0
-WC tested up to: 11.3
+WC tested up to: 11.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -335,6 +335,16 @@ Learn more: [WPSubscription Pro](https://wpsubscription.co/?utm_source=wporg&utm
 13. Subscription Health (Pro)
 
 == Changelog ==
+
+= 2.6.4 - Dec 21, 2026 =
+-   Fix: The subscription records screen is now limited to store managers.
+-   Fix: The My Account subscription title shows only the subscription number.
+-   Fix: A product's plans stop selling as soon as its subscription toggle is turned off.
+
+= 2.6.3 - Dec 17, 2026 =
+-   New: The subscrpt_subscription_list_toolbar action adds controls to the subscription list toolbar.
+-   Fix: Subscriptions renew from any paid order, not only a completed one.
+-   Fix: WooCommerce Subscriptions products stay in the cart while a store migrates.
 
 = 2.6.2 - Dec 13, 2026 =
 -   Fix: Recurring coupon discount inflated when prices include tax.

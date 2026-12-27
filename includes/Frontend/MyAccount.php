@@ -292,11 +292,12 @@ class MyAccount {
 	 * @return string
 	 */
 	public function change_single_subscription_title( string $title ): string {
-		$subs_id = get_query_var( $this->view_subscriptions_endpoint, 0 );
+		// The query var is public, so it can hold anything a request sends: keep only the id.
+		$subs_id = absint( get_query_var( $this->view_subscriptions_endpoint, 0 ) );
 
 		/* translators: %s: Subscription ID */
 		$title = sprintf( __( 'Subscription #%s', 'subscription' ), $subs_id );
-		return $title;
+		return esc_html( $title );
 	}
 
 	/**

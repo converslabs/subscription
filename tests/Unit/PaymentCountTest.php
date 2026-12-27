@@ -71,9 +71,10 @@ class PaymentCountTest extends TestCase {
 	 * @param int    $order_id Order id.
 	 * @param string $status   Order status.
 	 * @param string $type     Relation type.
+	 * @param string $method   Payment method.
 	 */
-	private function order( int $order_id, string $status, string $type = 'renew' ): void {
-		$GLOBALS['wc_orders'][ $order_id ] = new class( $status ) {
+	private function order( int $order_id, string $status, string $type = 'renew', string $method = 'stripe' ): void {
+		$GLOBALS['wc_orders'][ $order_id ] = new class( $status, $method ) {
 			/**
 			 * Order status.
 			 *
@@ -82,12 +83,39 @@ class PaymentCountTest extends TestCase {
 			private $status;
 
 			/**
-			 * Remember the status.
+			 * Payment method.
+			 *
+			 * @var string
+			 */
+			private $method;
+
+			/**
+			 * Remember the status and payment method.
 			 *
 			 * @param string $status Order status.
+			 * @param string $method Payment method.
 			 */
-			public function __construct( string $status ) {
+			public function __construct( string $status, string $method ) {
 				$this->status = $status;
+				$this->method = $method;
+			}
+
+			/**
+			 * Payment method.
+			 *
+			 * @return string
+			 */
+			public function get_payment_method() {
+				return $this->method;
+			}
+
+			/**
+			 * Order total.
+			 *
+			 * @return string
+			 */
+			public function get_total() {
+				return '10.00';
 			}
 
 			/**
@@ -136,6 +164,17 @@ class PaymentCountTest extends TestCase {
 		$this->order( 3, 'completed', 'early-renew' );
 
 		$this->assertSame( 3, subscrpt_count_payments_made( self::SUB_ID ) );
+	}
+
+	/**
+	 * An offline order counts once it is completed, not while it is processing.
+	 */
+	public function test_offline_order_counts_once_completed(): void {
+		$this->order( 1, 'completed', 'new', 'cod' );
+		$this->order( 2, 'processing', 'renew', 'cod' );
+
+		$this->assertSame( 1, subscrpt_count_payments_made( self::SUB_ID ) );
+		$this->assertSame( 1, subscrpt_count_all_payment_attempts( self::SUB_ID )['total'] );
 	}
 
 	/**

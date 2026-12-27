@@ -4,6 +4,7 @@
  *
  * @var string $email_heading Email Heading.
  * @var int $id Subscription id.
+ * @var string $customer_name Customer display name, may be empty.
  * @var string $product_name Product name.
  * @var int $qty Subscription Quantity.
  * @var string $amount Subscription Amount with price format.
@@ -19,6 +20,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 echo esc_html( '= ' . $email_heading . " =\n\n" );
+
+if ( ! empty( $customer_name ) ) {
+	/* translators: %s: Customer display name. */
+	echo esc_html( sprintf( __( 'Hi %s,', 'subscription' ), $customer_name ) ) . "\n\n";
+} else {
+	echo esc_html__( 'Hi there,', 'subscription' ) . "\n\n";
+}
 
 // translators: <b></b> tag.
 $opening_paragraph = __( 'Your subscription is %1$s Cancelled! %2$s', 'subscription' );

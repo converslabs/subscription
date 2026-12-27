@@ -134,7 +134,7 @@ class RoleManagement {
 		$allowed     = ! $role_object || ! $role_object->has_cap( 'edit_posts' );
 
 		if ( ! $allowed ) {
-			$offline_methods = [ 'cod', 'bacs', 'cheque' ];
+			$offline_methods = Helper::get_offline_payment_methods();
 
 			foreach ( Helper::get_related_orders( $subscription_id ) as $history ) {
 				$order = wc_get_order( $history->order_id );
