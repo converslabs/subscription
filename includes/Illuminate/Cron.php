@@ -61,6 +61,9 @@ class Cron {
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook name kept for backward compatibility; renaming it would break existing listeners.
 		do_action( 'before_subscription_update_cron' );
 
+		// Before the expiry check: an empty next payment date counts as due there.
+		RenewalIntervalRepair::maybe_run();
+
 		$this->update_subscription_statusses();
 
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook name kept for backward compatibility; renaming it would break existing listeners.

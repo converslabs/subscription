@@ -1183,8 +1183,9 @@ class Helper {
 		$qty                = $order_item->get_quantity();
 
 		// Subtract tax from per-unit subscription price if prices include tax. WC_Order will calculate tax on line total.
-		if ( wc_prices_include_tax() ) {
-			$product            = ( $order_item instanceof \WC_Order_Item_Product ) ? $order_item->get_product() : null;
+		// An untaxed product's price holds no tax, and none is added back.
+		$product = $order_item->get_product();
+		if ( wc_prices_include_tax() && ( ! $product || $product->is_taxable() ) ) {
 			$tax_class          = $product ? $product->get_tax_class() : '';
 			$tax_rates          = \WC_Tax::get_rates( $tax_class );
 			$taxes              = \WC_Tax::calc_inclusive_tax( $subscription_price, $tax_rates );
