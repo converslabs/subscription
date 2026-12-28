@@ -173,12 +173,8 @@ class RenewalIntervalRepair {
 			return;
 		}
 
-		$price   = (float) get_post_meta( $subscription_id, '_subscrpt_price', true );
-		$product = $item->get_product();
-		if ( wc_prices_include_tax() && ( ! $product || $product->is_taxable() ) ) {
-			$tax_rates = \WC_Tax::get_rates( $product ? $product->get_tax_class() : '' );
-			$price    -= array_sum( \WC_Tax::calc_inclusive_tax( $price, $tax_rates ) );
-		}
+		$price = (float) get_post_meta( $subscription_id, '_subscrpt_price', true );
+		$price = Helper::get_renewal_net_price( $price, $item->get_product(), $order );
 
 		$expected = $price * $item->get_quantity();
 		$actual   = (float) $item->get_subtotal();
