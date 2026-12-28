@@ -166,6 +166,10 @@ class Paypal extends \WC_Payment_Gateway {
 		// Keep PayPal as the payment method on renewal orders.
 		add_filter( 'subscrpt_before_saving_renewal_order', [ $this, 'copy_payment_method_to_renewal' ], 10, 3 );
 
+		// Pause billing while a cancellation is pending, and start it again if the customer stays.
+		add_action( 'subscrpt_subscription_pending_cancellation', [ $this, 'suspend_on_pending_cancellation' ] );
+		add_action( 'subscrpt_subscription_resumed', [ $this, 'activate_on_resume' ] );
+
 		// Cancel subscription.
 		add_action( 'subscrpt_subscription_expired', [ $this, 'handle_subscription_cancellation' ] );
 		add_action( 'subscrpt_subscription_cancelled', [ $this, 'handle_subscription_cancellation' ] );
@@ -1766,6 +1770,86 @@ class Paypal extends \WC_Payment_Gateway {
 			$subscription_id,
 			/* translators: %s: PayPal subscription ID. */
 			sprintf( __( 'PayPal billing could not be cancelled. Cancel subscription %s in PayPal so the customer is not charged again.', 'subscription' ), $agreement_id )
+		);
+	}
+
+	/**
+	 * Pause PayPal billing when a cancellation becomes pending.
+	 *
+	 * PayPal charges on the day the term ends, so waiting for the final cancellation
+	 * is too late. Suspending, unlike cancelling, can be undone if the customer stays.
+	 *
+	 * @param int $subscription_id Subscription ID.
+	 */
+	public function suspend_on_pending_cancellation( $subscription_id ) {
+		$subscription_id = (int) $subscription_id;
+
+		// A cancellation that is due at once is already final here.
+		if ( 'pe_cancelled' !== get_post_status( $subscription_id ) || in_array( $this->get_paypal_status( $subscription_id ), [ 'suspended', 'cancelled', 'expired' ], true ) ) {
+			return;
+		}
+
+		$agreement_id = $this->get_agreement_id( $subscription_id );
+		if ( '' === $agreement_id ) {
+			return;
+		}
+
+		if ( $this->send_agreement_action( $agreement_id, 'suspend', 'Customer requested cancellation.' ) ) {
+			$this->set_paypal_status( $subscription_id, 'suspended' );
+			subscrpt_write_log( "Subscription #{$subscription_id} suspended in PayPal." );
+			return;
+		}
+
+		subscrpt_write_log( "Failed to suspend subscription #{$subscription_id} in PayPal." );
+		$this->add_billing_note(
+			$subscription_id,
+			/* translators: %s: PayPal subscription ID. */
+			sprintf( __( 'PayPal billing could not be paused. Suspend subscription %s in PayPal so the customer is not charged again.', 'subscription' ), $agreement_id )
+		);
+	}
+
+	/**
+	 * Start PayPal billing again when a cancelled subscription is resumed.
+	 *
+	 * @param int $subscription_id Subscription ID.
+	 */
+	public function activate_on_resume( $subscription_id ) {
+		$subscription_id = (int) $subscription_id;
+		$agreement_id    = $this->get_agreement_id( $subscription_id );
+		if ( '' === $agreement_id ) {
+			return;
+		}
+
+		// The recorded status may be behind PayPal, and skipping this wrongly would leave the subscription unbilled.
+		$paypal_subscription = $this->get_paypal_subscription( $agreement_id );
+		$paypal_status       = (string) ( $paypal_subscription->status ?? '' );
+
+		if ( 'ACTIVE' === $paypal_status ) {
+			$this->set_paypal_status( $subscription_id, 'active' );
+			return;
+		}
+
+		if ( in_array( $paypal_status, [ 'CANCELLED', 'EXPIRED' ], true ) ) {
+			$this->set_paypal_status( $subscription_id, strtolower( $paypal_status ) );
+			$this->add_billing_note(
+				$subscription_id,
+				/* translators: %s: PayPal subscription ID. */
+				sprintf( __( 'PayPal subscription %s has ended and cannot be restarted. PayPal will not charge the next renewal.', 'subscription' ), $agreement_id )
+			);
+			return;
+		}
+
+		if ( $this->send_agreement_action( $agreement_id, 'activate', 'Customer resumed the subscription.' ) ) {
+			$this->set_paypal_status( $subscription_id, 'active' );
+			subscrpt_write_log( "Subscription #{$subscription_id} activated again in PayPal." );
+			return;
+		}
+
+		subscrpt_write_log( "Failed to activate subscription #{$subscription_id} in PayPal." );
+		$this->add_billing_note(
+			$subscription_id,
+			/* translators: %s: PayPal subscription ID. */
+			sprintf( __( 'PayPal billing could not be started again. Activate subscription %s in PayPal to charge the next renewal.', 'subscription' ), $agreement_id )
 		);
 	}
 
