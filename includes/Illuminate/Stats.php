@@ -77,11 +77,12 @@ class Stats {
 	 * treated as monthly; a zero cycle returns 0 to avoid division by zero.
 	 *
 	 * @param float  $amount   Raw recurring price.
-	 * @param string $period   Billing period: day|week|month|year.
+	 * @param string $period   Billing period: day|week|month|year, or its plural as subscriptions store it.
 	 * @param int    $interval Billing interval (the "every N").
 	 * @return float Monthly-normalized amount.
 	 */
 	public static function normalize_mrr( $amount, $period, $interval ) {
+		$period          = Helper::get_typos( 1, (string) $period );
 		$months_per_unit = isset( self::MONTHS_PER_UNIT[ $period ] ) ? self::MONTHS_PER_UNIT[ $period ] : 1.0;
 		$cycle_in_months = $interval * $months_per_unit;
 
