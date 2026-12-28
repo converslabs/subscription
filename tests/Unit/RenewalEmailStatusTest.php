@@ -159,10 +159,12 @@ namespace SpringDevs\Subscription\Tests\Unit {
 		}
 
 		/**
-		 * An offline renewal still processing leaves its subscription pending.
+		 * An offline renewal still processing leaves its subscription as it was.
 		 */
 		public function test_offline_renewal_in_processing_keeps_the_real_status(): void {
 			$this->assertSame( 'pending', $this->shown( 'pending', true, 'renew', 200, 'cod' ) );
+			$this->assertSame( 'expired', $this->shown( 'expired', true, 'renew', 200, 'cod' ) );
+			$this->assertSame( 'active', $this->shown( 'expired', true, 'renew', 200, 'bacs' ) );
 		}
 
 		/**

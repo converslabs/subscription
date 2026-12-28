@@ -496,8 +496,7 @@ function subscrpt_count_payments_made( $subscription_id ) {
 			$order = wc_get_order( $relation->order_id );
 			if ( $order ) {
 				// Check if order was paid/successful
-				// On-hold is awaiting payment (bank transfer, cheque), and so is an offline order still processing, so neither is an installment.
-				if ( ! Helper::is_awaiting_offline_payment( $order ) && ( $order->is_paid() || in_array( $order->get_status(), array( 'completed', 'processing' ) ) ) ) {
+				if ( Helper::is_payment_made( $order ) ) {
 					++$successful_count;
 				}
 			}
@@ -880,8 +879,7 @@ function subscrpt_count_all_payment_attempts( $subscription_id ) {
 		if ( in_array( $relation->type, $payment_types ) ) {
 			$order = wc_get_order( $relation->order_id );
 			if ( $order ) {
-				// On-hold is awaiting payment (bank transfer, cheque), and so is an offline order still processing, so neither is an installment.
-				if ( ! Helper::is_awaiting_offline_payment( $order ) && ( $order->is_paid() || in_array( $order->get_status(), array( 'completed', 'processing' ) ) ) ) {
+				if ( Helper::is_payment_made( $order ) ) {
 					++$successful_count;
 				} elseif ( in_array( $order->get_status(), array( 'failed', 'cancelled' ) ) ) {
 					++$failed_count;

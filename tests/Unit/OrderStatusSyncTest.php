@@ -35,11 +35,12 @@ class OrderStatusSyncTest extends TestCase {
 	 * @param int    $order_id Order id.
 	 * @param string $status   Order status.
 	 * @param string $type     Relation type.
+	 * @param string $method   Payment method.
 	 *
 	 * @return bool
 	 */
-	private function keeps( $order_id, $status, $type ) {
-		$order = new class( $order_id, $status ) {
+	private function keeps( $order_id, $status, $type, $method = 'stripe' ) {
+		$order = new class( $order_id, $status, $method ) {
 			/**
 			 * Order id.
 			 *
@@ -55,14 +56,50 @@ class OrderStatusSyncTest extends TestCase {
 			private $status;
 
 			/**
-			 * Set the id and status.
+			 * Payment method.
+			 *
+			 * @var string
+			 */
+			private $method;
+
+			/**
+			 * Set the id, status and payment method.
 			 *
 			 * @param int    $id     Order id.
 			 * @param string $status Order status.
+			 * @param string $method Payment method.
 			 */
-			public function __construct( $id, $status ) {
+			public function __construct( $id, $status, $method ) {
 				$this->id     = $id;
 				$this->status = $status;
+				$this->method = $method;
+			}
+
+			/**
+			 * Order status.
+			 *
+			 * @return string
+			 */
+			public function get_status() {
+				return $this->status;
+			}
+
+			/**
+			 * Payment method.
+			 *
+			 * @return string
+			 */
+			public function get_payment_method() {
+				return $this->method;
+			}
+
+			/**
+			 * Order total.
+			 *
+			 * @return string
+			 */
+			public function get_total() {
+				return '10.00';
 			}
 
 			/**
@@ -104,6 +141,16 @@ class OrderStatusSyncTest extends TestCase {
 	 */
 	public function test_failed_renewal_keeps_the_status(): void {
 		$this->assertTrue( $this->keeps( 500, 'failed', 'renew' ) );
+	}
+
+	/**
+	 * A cash on delivery renewal changes nothing until it is completed.
+	 */
+	public function test_unpaid_offline_renewal_keeps_the_status(): void {
+		$this->assertTrue( $this->keeps( 500, 'processing', 'renew', 'cod' ) );
+		$this->assertFalse( $this->keeps( 500, 'completed', 'renew', 'cod' ) );
+		$this->assertFalse( $this->keeps( 500, 'processing', 'renew', 'bacs' ) );
+		$this->assertFalse( $this->keeps( 500, 'processing', 'new', 'cod' ) );
 	}
 
 	/**

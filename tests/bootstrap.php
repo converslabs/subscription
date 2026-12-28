@@ -49,6 +49,13 @@ namespace {
 		}
 	}
 
+	if ( ! function_exists( 'update_option' ) ) {
+		function update_option( $key, $value ) {
+			$GLOBALS['wp_options'][ $key ] = $value;
+			return true;
+		}
+	}
+
 	if ( ! function_exists( 'add_filter' ) ) {
 		function add_filter( $tag, $callback, $priority = 10, $accepted_args = 1 ) {
 			$GLOBALS['wp_hooks_registry'][ $tag ][ $priority ][] = [ $callback, $accepted_args ];
