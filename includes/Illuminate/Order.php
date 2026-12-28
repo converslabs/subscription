@@ -165,6 +165,10 @@ class Order {
 		$anchor = (int) get_post_meta( $subscription_id, '_subscrpt_next_date', true );
 
 		if ( $anchor <= 0 ) {
+			if ( $renewal_order_id ) {
+				update_post_meta( $subscription_id, '_subscrpt_next_date_set_by_order', $renewal_order_id );
+			}
+
 			return sdevs_wp_strtotime( $recurr_timing, $now );
 		}
 
@@ -337,6 +341,7 @@ class Order {
 
 				// Skip no-op transitions so the note and side effects don't duplicate.
 				if ( $current_status === $target_status ) {
+					$this->renew_active_subscription( $order, $history, $target_status );
 					continue;
 				}
 
@@ -351,10 +356,8 @@ class Order {
 				$this->maybe_trigger_auto_complete_trial_order( $order_id, $subscription_id );
 
 				// Increment renewal count for completed renewal orders (wps-pro)
-				if ( 'renew' === $history->type && 'active' === $post_status && function_exists( 'subscrpt_pro_activated' ) && subscrpt_pro_activated() ) {
-					if ( class_exists( '\\SpringDevs\\SubscriptionPro\\Illuminate\\LimitChecker' ) ) {
-						\SpringDevs\SubscriptionPro\Illuminate\LimitChecker::increment_renewal_count( $history->subscription_id );
-					}
+				if ( 'renew' === $history->type && 'active' === $post_status ) {
+					$this->increment_renewal_count( (int) $history->subscription_id );
 				}
 
 				// Add enhanced split payment activity logging
@@ -364,6 +367,57 @@ class Order {
 			} else {
 				do_action( 'subscrpt_order_status_changed', $order, $history );
 			}
+		}
+	}
+
+	/**
+	 * Move the next payment date when a renewal is paid on a subscription that is still active.
+	 *
+	 * A gateway that bills on its own schedule, such as PayPal, can charge before the
+	 * subscription expires. Its status then stays the same, so nothing is activated and the
+	 * paid period has to be added here, once per renewal order.
+	 *
+	 * @param \WC_Order $order         Order whose status changed.
+	 * @param object    $history       Relation row linking the order to the subscription.
+	 * @param string    $target_status Status the order gives the subscription.
+	 *
+	 * @return void
+	 */
+	private function renew_active_subscription( $order, $history, $target_status ) {
+		$subscription_id = (int) $history->subscription_id;
+
+		if ( 'active' !== $target_status || 'renew' !== $history->type || ! $order->is_paid() ) {
+			return;
+		}
+
+		// An older order the subscription has moved on from pays for no new period.
+		if ( (int) get_post_meta( $subscription_id, '_subscrpt_order_id', true ) !== $order->get_id() ) {
+			return;
+		}
+
+		if ( (int) get_post_meta( $subscription_id, '_subscrpt_next_date_set_by_order', true ) === $order->get_id() ) {
+			return;
+		}
+
+		$this->generate_dates_for_subscription( $subscription_id );
+		$this->increment_renewal_count( $subscription_id );
+		$this->add_split_payment_activity_note( $subscription_id, $history->type, $target_status, $order );
+	}
+
+	/**
+	 * Count a paid renewal (wps-pro).
+	 *
+	 * @param int $subscription_id Subscription ID.
+	 *
+	 * @return void
+	 */
+	private function increment_renewal_count( $subscription_id ) {
+		if ( ! function_exists( 'subscrpt_pro_activated' ) || ! subscrpt_pro_activated() ) {
+			return;
+		}
+
+		if ( class_exists( '\\SpringDevs\\SubscriptionPro\\Illuminate\\LimitChecker' ) ) {
+			\SpringDevs\SubscriptionPro\Illuminate\LimitChecker::increment_renewal_count( $subscription_id );
 		}
 	}
 
