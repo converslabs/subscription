@@ -66,13 +66,8 @@ class AutoRenewal {
 			}
 		}
 
-		$price = (float) $product->get_price();
-
 		// Remove included tax, as the renewal callers do; WC_Order adds it back on the line total.
-		if ( wc_prices_include_tax() && $product->is_taxable() ) {
-			$tax_rates = \WC_Tax::get_rates( $product->get_tax_class() );
-			$price    -= array_sum( \WC_Tax::calc_inclusive_tax( $price, $tax_rates ) );
-		}
+		$price = Helper::get_renewal_net_price( (float) $product->get_price(), $product, $order_item->get_order() );
 
 		$product_args = array(
 			'name'     => $product->get_name(),

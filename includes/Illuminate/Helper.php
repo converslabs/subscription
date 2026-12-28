@@ -1191,14 +1191,7 @@ class Helper {
 		$qty                = $order_item->get_quantity();
 
 		// Subtract tax from per-unit subscription price if prices include tax. WC_Order will calculate tax on line total.
-		// An untaxed product's price holds no tax, and none is added back.
-		$product = $order_item->get_product();
-		if ( wc_prices_include_tax() && ( ! $product || $product->is_taxable() ) ) {
-			$tax_class          = $product ? $product->get_tax_class() : '';
-			$tax_rates          = \WC_Tax::get_rates( $tax_class );
-			$taxes              = \WC_Tax::calc_inclusive_tax( $subscription_price, $tax_rates );
-			$subscription_price = $subscription_price - array_sum( $taxes );
-		}
+		$subscription_price = self::get_renewal_net_price( $subscription_price, $order_item->get_product(), $old_order );
 
 		$line_total   = $subscription_price * $qty;
 		$product_args = array(
@@ -1252,6 +1245,59 @@ class Helper {
 		}
 
 		return $new_order;
+	}
+
+	/**
+	 * A renewal price without the tax it includes, as an order line stores it.
+	 *
+	 * Follows WooCommerce's rule for a price entered with tax. By default the store's base rate is taken out, so the
+	 * net price is the same everywhere. A store that returns false from `woocommerce_adjust_non_base_location_prices`
+	 * keeps the price with tax the same everywhere, so the rate the renewal will be taxed at is taken out instead.
+	 *
+	 * @param float             $price   Price per unit, as entered in the store.
+	 * @param \WC_Product|false $product Product; one that no longer exists counts as taxed at the standard rate.
+	 * @param \WC_Order|false   $order   Order the renewal is made from.
+	 *
+	 * @return float
+	 */
+	public static function get_renewal_net_price( float $price, $product, $order ): float {
+		// An untaxed product's price holds no tax, and none is added back.
+		if ( ! wc_prices_include_tax() || ( $product && ! $product->is_taxable() ) ) {
+			return $price;
+		}
+
+		$tax_class = $product ? $product->get_tax_class() : '';
+
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook, not ours to rename.
+		$tax_rates = apply_filters( 'woocommerce_adjust_non_base_location_prices', true )
+			? \WC_Tax::get_base_tax_rates( $tax_class )
+			: self::get_renewal_tax_rates( $tax_class, $order );
+
+		return $price - array_sum( \WC_Tax::calc_inclusive_tax( $price, $tax_rates ) );
+	}
+
+	/**
+	 * Tax rates a renewal made from an order will be charged.
+	 *
+	 * The customer session is not used: renewals run from cron, webhooks and the admin, where there is none.
+	 *
+	 * @param string          $tax_class Tax class.
+	 * @param \WC_Order|false $order     Order the renewal is made from.
+	 *
+	 * @return array
+	 */
+	public static function get_renewal_tax_rates( string $tax_class, $order ): array {
+		// WC_Order::get_taxable_location() is there from WooCommerce 7.6.
+		if ( ! $order instanceof \WC_Order || ! method_exists( $order, 'get_taxable_location' ) ) {
+			return \WC_Tax::get_base_tax_rates( $tax_class );
+		}
+
+		// An unsaved order given the renewal's addresses has the location the renewal will have. The old order may not:
+		// its own address can be empty, or its tax can come from a local pickup that renewals do not carry.
+		$renewal = new \WC_Order();
+		self::clone_order_metadata( $renewal, $order );
+
+		return \WC_Tax::find_rates( array_merge( $renewal->get_taxable_location(), array( 'tax_class' => $tax_class ) ) );
 	}
 
 	/**

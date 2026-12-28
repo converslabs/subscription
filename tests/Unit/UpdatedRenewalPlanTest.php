@@ -15,7 +15,7 @@ namespace {
 	if ( ! class_exists( 'WC_Tax' ) ) {
 		// phpcs:ignore Generic.Files.OneObjectStructurePerFile.MultipleFound -- Test double.
 		class WC_Tax {
-			public static function get_rates( $tax_class = '' ) {
+			public static function get_base_tax_rates( $tax_class = '' ) {
 				return [ 1 => [ 'rate' => 10 ] ];
 			}
 
@@ -196,6 +196,13 @@ namespace SpringDevs\Subscription\Tests\Unit {
 				 */
 				public function get_id() {
 					return $this->id;
+				}
+
+				/**
+				 * The order is gone.
+				 */
+				public function get_order() {
+					return false;
 				}
 
 				/**
