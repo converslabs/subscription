@@ -133,11 +133,19 @@ class OfflinePaymentTest extends TestCase {
 	}
 
 	/**
-	 * Each offline method waits while processing.
+	 * Cash on delivery is processing from checkout, before it is paid.
 	 */
-	public function test_processing_offline_order_is_pending(): void {
-		foreach ( [ 'cod', 'bacs', 'cheque' ] as $method ) {
-			$this->assertSame( 'pending', $this->mapped_status( $this->order( 'processing', $method ) ), $method );
+	public function test_processing_cod_order_is_pending(): void {
+		$this->assertSame( 'pending', $this->mapped_status( $this->order( 'processing', 'cod' ) ) );
+	}
+
+	/**
+	 * Bank transfer and cheque wait on hold; a store moves them to processing once paid.
+	 */
+	public function test_bank_transfer_and_cheque_activate_when_processing(): void {
+		foreach ( [ 'bacs', 'cheque' ] as $method ) {
+			$this->assertSame( 'pending', $this->mapped_status( $this->order( 'on-hold', $method ) ), $method );
+			$this->assertSame( 'active', $this->mapped_status( $this->order( 'processing', $method ) ), $method );
 		}
 	}
 
@@ -171,6 +179,6 @@ class OfflinePaymentTest extends TestCase {
 		$GLOBALS['wp_filter_returns']['subscrpt_offline_payment_methods'] = [ 'invoice' ];
 
 		$this->assertTrue( Helper::is_awaiting_offline_payment( $this->order( 'processing', 'invoice' ) ) );
-		$this->assertFalse( Helper::is_awaiting_offline_payment( $this->order( 'processing', 'bacs' ) ) );
+		$this->assertFalse( Helper::is_awaiting_offline_payment( $this->order( 'processing', 'cod' ) ) );
 	}
 }

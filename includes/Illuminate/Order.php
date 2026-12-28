@@ -291,7 +291,7 @@ class Order {
 				break;
 
 			default:
-				// Cash on delivery and the like are processing before the money arrives; completing the order confirms it.
+				// Cash on delivery is processing before the money arrives; completing the order confirms it.
 				$post_status = Helper::is_awaiting_offline_payment( $order ) ? 'pending' : 'active';
 				break;
 		}
@@ -371,7 +371,8 @@ class Order {
 	 * Whether an unpaid order leaves its subscription's status alone.
 	 *
 	 * A failed renewal is a missed payment, not a cancellation: the subscription keeps its status, and with it
-	 * its grace period. An older order the subscription has since moved on from says nothing about it any more.
+	 * its grace period. An offline renewal still processing is not paid yet, so it changes nothing either.
+	 * An older order the subscription has since moved on from says nothing about it any more.
 	 * A refund still cancels, whichever order it is on.
 	 *
 	 * @param \WC_Order $order   Order whose status changed.
@@ -380,7 +381,7 @@ class Order {
 	 * @return bool
 	 */
 	private function keeps_subscription_status( $order, $history ) {
-		if ( 'renew' === $history->type && $order->has_status( 'failed' ) ) {
+		if ( 'renew' === $history->type && ( $order->has_status( 'failed' ) || Helper::is_awaiting_offline_payment( $order ) ) ) {
 			return true;
 		}
 

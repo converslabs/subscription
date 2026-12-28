@@ -22,6 +22,14 @@ use SpringDevs\Subscription\Illuminate\Subscription\Subscription;
  * @package SpringDevs\Subscription\Illuminate
  */
 class Helper {
+
+	/**
+	 * Option holding when the site started waiting for offline orders to be completed.
+	 *
+	 * @var string
+	 */
+	const OFFLINE_PAYMENT_START_OPTION = 'subscrpt_offline_payment_start';
+
 	/**
 	 * Get type's singular or plural from time_per.
 	 *
@@ -1823,19 +1831,22 @@ class Helper {
 	}
 
 	/**
-	 * Payment methods whose money is collected outside the store.
+	 * Payment methods whose orders are processing before their money arrives.
+	 *
+	 * Bank transfer and cheque are not among them: their orders wait on hold, and a store moves them to processing
+	 * once the money is in.
 	 *
 	 * @return string[]
 	 */
 	public static function get_offline_payment_methods(): array {
 		/**
-		 * Filters the payment methods whose money is collected outside the store.
+		 * Filters the payment methods whose orders are processing before their money arrives.
 		 *
 		 * An order paid with one of these counts as paid once it is completed, not while it is processing.
 		 *
 		 * @param string[] $methods Payment method IDs.
 		 */
-		return (array) apply_filters( 'subscrpt_offline_payment_methods', array( 'cod', 'bacs', 'cheque' ) );
+		return (array) apply_filters( 'subscrpt_offline_payment_methods', array( 'cod' ) );
 	}
 
 	/**
@@ -1852,6 +1863,38 @@ class Helper {
 		return 'processing' === $order->get_status()
 			&& in_array( $order->get_payment_method(), self::get_offline_payment_methods(), true )
 			&& (float) $order->get_total() > 0;
+	}
+
+	/**
+	 * Remember when this site started waiting for offline orders to be completed, once.
+	 *
+	 * @return void
+	 */
+	public static function mark_offline_payment_start() {
+		if ( ! get_option( self::OFFLINE_PAYMENT_START_OPTION ) ) {
+			update_option( self::OFFLINE_PAYMENT_START_OPTION, time() );
+		}
+	}
+
+	/**
+	 * Whether an order counts as a payment made on its subscription.
+	 *
+	 * On-hold is awaiting payment (bank transfer, cheque), and so is an offline order still processing. An offline
+	 * order that got there before the site started waiting for completion was already counted, and stays counted.
+	 *
+	 * @param \WC_Order $order Order.
+	 *
+	 * @return bool
+	 */
+	public static function is_payment_made( $order ): bool {
+		if ( self::is_awaiting_offline_payment( $order ) ) {
+			// WooCommerce sets the paid date when an order becomes processing.
+			$date = $order->get_date_paid() ? $order->get_date_paid() : $order->get_date_created();
+
+			return $date && $date->getTimestamp() < (int) get_option( self::OFFLINE_PAYMENT_START_OPTION );
+		}
+
+		return $order->is_paid() || in_array( $order->get_status(), array( 'completed', 'processing' ), true );
 	}
 
 	/**
