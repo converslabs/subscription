@@ -330,7 +330,8 @@ class Subscriptions {
 		$order_id = get_post_meta( $post_id, '_subscrpt_order_id', true );
 		if ( 'active' === $action ) {
 			$order = wc_get_order( $order_id );
-			if ( $order ) {
+			// A cancelled or refunded order was not paid, and completing it would count as a sale.
+			if ( $order && ! $order->has_status( array( 'cancelled', 'refunded' ) ) ) {
 				$order->update_status( 'completed' );
 			}
 			Action::status( $action, $post_id );
