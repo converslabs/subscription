@@ -154,11 +154,17 @@ class Paypal extends \WC_Payment_Gateway {
 		// WooCommerce webhook.
 		add_action( 'woocommerce_api_' . $this->id, [ $this, 'process_webhook' ] );
 
+		// WooCommerce and the blocks integration each create a gateway. Only the first follows
+		// the subscription, so PayPal is asked once per change.
+		if ( self::$instance !== $this ) {
+			return;
+		}
+
 		// Do not expire a subscription PayPal is still billing.
 		add_filter( 'subscrpt_should_expire_subscription', [ $this, 'maybe_hold_expiry' ], 10, 2 );
 
 		// Keep PayPal as the payment method on renewal orders.
-		add_filter( 'subscrpt_before_saving_renewal_order', [ $this, 'copy_payment_method_to_renewal' ], 10, 2 );
+		add_filter( 'subscrpt_before_saving_renewal_order', [ $this, 'copy_payment_method_to_renewal' ], 10, 3 );
 
 		// Cancel subscription.
 		add_action( 'subscrpt_subscription_expired', [ $this, 'handle_subscription_cancellation' ] );
@@ -396,6 +402,7 @@ class Paypal extends \WC_Payment_Gateway {
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		$paypal_payment_approved = false;
+		$paypal_billing_active   = false;
 
 		$stored_subscription_id = $order->get_meta( $this->get_meta_key( 'subscription_id' ), true );
 
@@ -431,6 +438,7 @@ class Paypal extends \WC_Payment_Gateway {
 
 			if ( $paypal_subscription_data && in_array( $paypal_subscription_data->status ?? '', [ 'ACTIVE', 'APPROVED' ], true ) ) {
 				$paypal_payment_approved = true;
+				$paypal_billing_active   = true;
 
 				if ( $paypal_subscription_id !== $stored_subscription_id ) {
 					$order->update_meta_data( $this->get_meta_key( 'subscription_id' ), $paypal_subscription_id );
@@ -477,6 +485,11 @@ class Paypal extends \WC_Payment_Gateway {
 						(int) $subscription->subscription_id,
 						(int) $order_id
 					);
+
+					// The order activated the subscription, so the activation webhook may find nothing left to change.
+					if ( $paypal_billing_active ) {
+						$this->set_paypal_status( (int) $subscription->subscription_id, 'active' );
+					}
 				}
 			}
 		}
@@ -1255,14 +1268,23 @@ class Paypal extends \WC_Payment_Gateway {
 	 * a payment method, and the subscription then points at it, so without this every
 	 * PayPal check that reads the subscription's order fails from the first renewal on.
 	 *
-	 * @param WC_Order $new_order Renewal order.
-	 * @param WC_Order $old_order Order the renewal is created from.
+	 * An order renewed before the method was copied has none; the subscription's PayPal
+	 * agreement then says how it is paid.
+	 *
+	 * @param WC_Order $new_order       Renewal order.
+	 * @param WC_Order $old_order       Order the renewal is created from.
+	 * @param int      $subscription_id Subscription ID.
 	 * @return WC_Order
 	 */
-	public function copy_payment_method_to_renewal( $new_order, $old_order ) {
-		if ( $new_order instanceof WC_Order && $old_order instanceof WC_Order && $old_order->get_payment_method() === $this->id ) {
+	public function copy_payment_method_to_renewal( $new_order, $old_order, $subscription_id = 0 ) {
+		if ( ! $new_order instanceof WC_Order || ! $old_order instanceof WC_Order ) {
+			return $new_order;
+		}
+
+		$old_method = (string) $old_order->get_payment_method();
+		if ( $old_method === $this->id || ( '' === $old_method && $subscription_id && '' !== $this->get_agreement_id( (int) $subscription_id ) ) ) {
 			$new_order->set_payment_method( $this->id );
-			$new_order->set_payment_method_title( $old_order->get_payment_method_title() );
+			$new_order->set_payment_method_title( $old_order->get_payment_method_title() ? $old_order->get_payment_method_title() : $this->title );
 		}
 
 		return $new_order;
@@ -1272,25 +1294,110 @@ class Paypal extends \WC_Payment_Gateway {
 	 * Keep a PayPal-managed subscription from expiring while PayPal is still billing it.
 	 *
 	 * Hooked to `subscrpt_should_expire_subscription`. PayPal may bill later than the
-	 * WPSubscription due date, so an active PayPal subscription gets a three day grace.
+	 * WPSubscription due date, so a subscription PayPal bills gets a three day grace.
+	 * No recorded status counts as billing: stores have subscriptions whose activation
+	 * was never recorded.
 	 *
 	 * @param bool $should_expire   Whether the cron should expire the subscription.
 	 * @param int  $subscription_id Subscription ID.
 	 */
 	public function maybe_hold_expiry( $should_expire, $subscription_id ) {
-		$order = $should_expire ? wc_get_order( (int) get_post_meta( $subscription_id, '_subscrpt_order_id', true ) ) : null;
-		if ( ! $order || $order->get_payment_method() !== $this->id ) {
+		if ( ! $should_expire ) {
 			return $should_expire;
 		}
 
-		$status = get_post_meta( $subscription_id, $this->get_meta_key( 'paypal_subs_status' ), true );
-		$next   = (int) get_post_meta( $subscription_id, '_subscrpt_next_date', true );
-
-		if ( 'active' === $status && $next > 0 && time() < $next + ( 3 * DAY_IN_SECONDS ) ) {
-			return false;
+		$next = (int) get_post_meta( $subscription_id, '_subscrpt_next_date', true );
+		if ( $next <= 0 || time() >= $next + ( 3 * DAY_IN_SECONDS ) ) {
+			return $should_expire;
 		}
 
-		return $should_expire;
+		if ( ! in_array( $this->get_paypal_status( (int) $subscription_id ), [ '', 'active' ], true ) ) {
+			return $should_expire;
+		}
+
+		return '' === $this->get_agreement_id( (int) $subscription_id );
+	}
+
+	/**
+	 * PayPal status last recorded on a subscription.
+	 *
+	 * @param int $subscription_id Subscription ID.
+	 * @return string active, suspended, cancelled, expired, or '' when never recorded.
+	 */
+	private function get_paypal_status( int $subscription_id ): string {
+		return (string) get_post_meta( $subscription_id, $this->get_meta_key( 'paypal_subs_status' ), true );
+	}
+
+	/**
+	 * Record a subscription's PayPal status.
+	 *
+	 * @param int    $subscription_id Subscription ID.
+	 * @param string $status          active, suspended, cancelled or expired.
+	 */
+	private function set_paypal_status( int $subscription_id, string $status ): void {
+		update_post_meta( $subscription_id, $this->get_meta_key( 'paypal_subs_status' ), $status );
+	}
+
+	/**
+	 * PayPal subscription that bills a subscription.
+	 *
+	 * The current order may be a renewal that carries neither the id nor a payment method,
+	 * so its other orders are searched too, newest first. A paid order's id is preferred:
+	 * an unpaid one may come from an abandoned checkout. A paid order with another gateway
+	 * ends the search, because the customer has moved away from PayPal.
+	 *
+	 * @param int $subscription_id Subscription ID.
+	 * @return string PayPal subscription ID, or '' when PayPal does not bill it.
+	 */
+	private function get_agreement_id( int $subscription_id ): string {
+		$order_ids = [ (int) get_post_meta( $subscription_id, '_subscrpt_order_id', true ) ];
+		foreach ( Helper::get_related_orders( $subscription_id ) as $row ) {
+			$order_ids[] = (int) $row->order_id;
+		}
+
+		$unpaid_order_agreement = '';
+		foreach ( array_unique( array_filter( $order_ids ) ) as $order_id ) {
+			$order = wc_get_order( $order_id );
+			if ( ! $order instanceof WC_Order ) {
+				continue;
+			}
+
+			$method = (string) $order->get_payment_method();
+			if ( '' !== $method && $method !== $this->id ) {
+				if ( $order->is_paid() ) {
+					return '';
+				}
+				continue;
+			}
+
+			$agreement_id = (string) $order->get_meta( $this->get_meta_key( 'subscription_id' ) );
+
+			// OLD key migration.
+			// If no data check if the data exists with the old key. And update if necessary.
+			// ? Dev note: Remove after JAN 1, 2026.
+			if ( '' === $agreement_id ) {
+				$agreement_id = (string) $order->get_meta( '_wp_subs_paypal_subscription_id', true );
+
+				if ( '' !== $agreement_id ) {
+					$order->update_meta_data( $this->get_meta_key( 'subscription_id' ), $agreement_id );
+					$order->save();
+				}
+			}
+
+			if ( '' === $agreement_id ) {
+				continue;
+			}
+
+			if ( $order->is_paid() ) {
+				return $agreement_id;
+			}
+
+			if ( '' === $unpaid_order_agreement ) {
+				$unpaid_order_agreement = $agreement_id;
+			}
+		}
+
+		return $unpaid_order_agreement;
 	}
 
 	/**
@@ -1548,10 +1655,15 @@ class Paypal extends \WC_Payment_Gateway {
 
 		switch ( $event ) {
 			case 'BILLING.SUBSCRIPTION.ACTIVATED':
-				if ( ! in_array( get_post_status( $subscription_id ), [ 'active' ], true ) ) {
-					Action::status( 'active', $subscription_id );
+				$post_status = get_post_status( $subscription_id );
 
-					update_post_meta( $subscription_id, $this->get_meta_key( 'paypal_subs_status' ), 'active' );
+				// Only the customer or the store takes back a cancellation, not a late webhook.
+				if ( 'pe_cancelled' !== $post_status ) {
+					$this->set_paypal_status( (int) $subscription_id, 'active' );
+				}
+
+				if ( ! in_array( $post_status, [ 'active', 'pe_cancelled' ], true ) ) {
+					Action::status( 'active', $subscription_id );
 
 					$log_message = __( 'Subscription activated by PayPal webhook.', 'subscription' );
 					subscrpt_write_log( $log_message );
@@ -1564,11 +1676,26 @@ class Paypal extends \WC_Payment_Gateway {
 				wp_die( esc_html( $log_message ), '200 success', array( 'response' => 200 ) );
 				break;
 
+			case 'BILLING.SUBSCRIPTION.SUSPENDED':
+				// Access lasts until the paid term ends, so only the PayPal status changes. A webhook that
+				// arrives after billing started again is out of date.
+				$paypal_subscription = 'pe_cancelled' === get_post_status( $subscription_id ) ? null : $this->get_paypal_subscription( (string) $paypal_subscription_id );
+				if ( 'ACTIVE' !== ( $paypal_subscription->status ?? '' ) ) {
+					$this->set_paypal_status( (int) $subscription_id, 'suspended' );
+				}
+
+				// translators: %s: alert name.
+				$log_message = sprintf( __( 'Subscription webhook received [%s]. PayPal status recorded.', 'subscription' ), $event );
+				subscrpt_write_log( $log_message );
+				wp_die( esc_html( $log_message ), '200 success', array( 'response' => 200 ) );
+				break;
+
 			case 'BILLING.SUBSCRIPTION.EXPIRED':
+				// Recorded first: ending the subscription must not cancel what PayPal already ended.
+				$this->set_paypal_status( (int) $subscription_id, 'expired' );
+
 				if ( in_array( get_post_status( $subscription_id ), [ 'active', 'pe_cancelled' ], true ) ) {
 					Action::status( 'expired', $subscription_id );
-
-					update_post_meta( $subscription_id, $this->get_meta_key( 'paypal_subs_status' ), 'expired' );
 
 					$log_message = __( 'Subscription expired by PayPal webhook.', 'subscription' );
 					subscrpt_write_log( $log_message );
@@ -1582,10 +1709,11 @@ class Paypal extends \WC_Payment_Gateway {
 				break;
 
 			case 'BILLING.SUBSCRIPTION.CANCELLED':
-				if ( ! in_array( get_post_status( $subscription_id ), [ 'cancelled', 'expired' ], true ) ) {
-					Action::status( 'cancelled', $subscription_id );
+				$this->set_paypal_status( (int) $subscription_id, 'cancelled' );
 
-					update_post_meta( $subscription_id, $this->get_meta_key( 'paypal_subs_status' ), 'cancelled' );
+				// A pending cancellation keeps the term the customer paid for and ends on its own date.
+				if ( ! in_array( get_post_status( $subscription_id ), [ 'cancelled', 'expired', 'pe_cancelled' ], true ) ) {
+					Action::status( 'cancelled', $subscription_id );
 
 					$log_message = __( 'Subscription cancelled by PayPal webhook.', 'subscription' );
 					subscrpt_write_log( $log_message );
@@ -1617,93 +1745,52 @@ class Paypal extends \WC_Payment_Gateway {
 	 * @param int $subscription_id Subscription ID.
 	 */
 	public function handle_subscription_cancellation( int $subscription_id ) {
-		$order_id = get_post_meta( $subscription_id, '_subscrpt_order_id', true );
-		$order    = wc_get_order( $order_id );
-
-		// Without its order the gateway is unknown, so there is nothing to cancel in PayPal.
-		if ( ! $order ) {
-			subscrpt_write_log( "Order #{$order_id} not found. Skipping PayPal cancellation for subscription #{$subscription_id}." );
+		// PayPal has already stopped for good.
+		if ( in_array( $this->get_paypal_status( $subscription_id ), [ 'cancelled', 'expired' ], true ) ) {
 			return;
 		}
 
-		// Get order payment method
-		$payment_method = $order->get_payment_method();
-
-		// Get paypal subscription status from subscription meta.
-		$paypal_subs_status = get_post_meta( $subscription_id, $this->get_meta_key( 'paypal_subs_status' ), true );
-
-		// Only process if the payment method is PayPal and the subscription is not already cancelled.
-		if ( ( $this->id !== $payment_method ) || ( ! empty( $paypal_subs_status ) && $paypal_subs_status === 'cancelled' ) ) {
+		$agreement_id = $this->get_agreement_id( $subscription_id );
+		if ( '' === $agreement_id ) {
 			return;
 		}
 
-		// Get paypal subscription ID from order meta.
-		$paypal_subscription_id = $order->get_meta( $this->get_meta_key( 'subscription_id' ) );
-
-		if ( empty( $paypal_subscription_id ) ) {
-			subscrpt_write_log( 'PayPal subscription ID not found in order meta. Attempting to get from order history.' );
-
-			global $wpdb;
-			$table_name      = $wpdb->prefix . 'subscrpt_order_relation';
-			$order_histories = $wpdb->get_results( // phpcs:ignore
-				$wpdb->prepare(
-					'SELECT * FROM %i WHERE subscription_id=%d ORDER BY order_id DESC',
-					[ $table_name, $subscription_id ]
-				)
-			);
-
-			foreach ( $order_histories as $history ) {
-				// Get order ID from history.
-				$order_id = $history->order_id ?? null;
-				$order    = wc_get_order( $order_id );
-				if ( ! $order ) {
-					continue;
-				}
-
-				// Get PayPal subscription ID from order meta.
-				$tmp_paypal_subs_id = $order->get_meta( $this->get_meta_key( 'subscription_id' ) );
-
-				// OLD key migration.
-				// If no data check if the data exists with the old key. And update if necessary.
-				// ? Dev note: Remove after JAN 1, 2026.
-				if ( empty( $tmp_paypal_subs_id ) ) {
-					$tmp_paypal_subs_id = $order->get_meta( '_wp_subs_paypal_subscription_id', true );
-
-					if ( ! empty( $tmp_paypal_subs_id ) ) {
-						$order->update_meta_data( $this->get_meta_key( 'subscription_id' ), $tmp_paypal_subs_id );
-						$order->save();
-					}
-				}
-
-				if ( ! empty( $tmp_paypal_subs_id ) ) {
-					$paypal_subscription_id = $tmp_paypal_subs_id;
-					break;
-				}
-			}
-		}
-
-		// Get PayPal Access Token.
-		$access_token = $this->get_paypal_access_token();
-		if ( ! $access_token ) {
-			subscrpt_write_log( 'Access token not found. Retrying.' );
-
-			$access_token = $this->get_paypal_access_token();
-
-			if ( ! $access_token ) {
-				subscrpt_write_log( 'Access token not found.' );
-				subscrpt_write_log( "Failed to cancel subscription #{$subscription_id} in PayPal." );
-				return;
-			}
-		}
-
-		// Cancel subscription in PayPal.
-		$result = $this->cancel_paypal_subscription( $paypal_subscription_id, $access_token, 'Customer requested cancellation.' );
-		if ( $result ) {
-			update_post_meta( $subscription_id, $this->get_meta_key( 'paypal_subs_status' ), 'cancelled' );
-
+		if ( $this->send_agreement_action( $agreement_id, 'cancel', 'Customer requested cancellation.' ) ) {
+			$this->set_paypal_status( $subscription_id, 'cancelled' );
 			subscrpt_write_log( "Subscription #{$subscription_id} cancelled successfully in PayPal." );
-		} else {
-			subscrpt_write_log( "Failed to cancel subscription #{$subscription_id} in PayPal." );
+			return;
+		}
+
+		subscrpt_write_log( "Failed to cancel subscription #{$subscription_id} in PayPal." );
+		$this->add_billing_note(
+			$subscription_id,
+			/* translators: %s: PayPal subscription ID. */
+			sprintf( __( 'PayPal billing could not be cancelled. Cancel subscription %s in PayPal so the customer is not charged again.', 'subscription' ), $agreement_id )
+		);
+	}
+
+	/**
+	 * Tell the store, on the subscription and its order, that PayPal needs attention.
+	 *
+	 * @param int    $subscription_id Subscription ID.
+	 * @param string $note            Note.
+	 */
+	private function add_billing_note( int $subscription_id, string $note ): void {
+		$comment_id = wp_insert_comment(
+			[
+				'comment_author'  => 'Subscription for WooCommerce',
+				'comment_content' => $note,
+				'comment_post_ID' => $subscription_id,
+				'comment_type'    => 'order_note',
+			]
+		);
+		update_comment_meta( $comment_id, '_subscrpt_activity', 'PayPal Billing' );
+		update_comment_meta( $comment_id, '_subscrpt_activity_type', 'paypal_billing' );
+
+		// The subscription's activities are only listed with Pro; every store can read its order.
+		$order = wc_get_order( (int) get_post_meta( $subscription_id, '_subscrpt_order_id', true ) );
+		if ( $order instanceof WC_Order ) {
+			$order->add_order_note( $note );
 		}
 	}
 
@@ -2742,47 +2829,49 @@ class Paypal extends \WC_Payment_Gateway {
 	}
 
 	/**
-	 * Cancel PayPal subscription.
+	 * Cancel, suspend or activate a PayPal subscription.
 	 *
-	 * @param string $subscription_id PayPal Subscription ID.
-	 * @param string $access_token    PayPal Access Token.
-	 * @param string $reason          Reason for cancellation.
+	 * @param string $agreement_id PayPal subscription ID.
+	 * @param string $action       cancel, suspend or activate.
+	 * @param string $reason       Reason shown in PayPal.
+	 * @return bool Whether PayPal confirmed it.
 	 */
-	private function cancel_paypal_subscription( string $subscription_id, string $access_token, string $reason = 'admin cancel' ): bool {
-		// Prepare the body for the API request.
-		$body = [
-			'reason' => $reason,
-		];
+	private function send_agreement_action( string $agreement_id, string $action, string $reason ): bool {
+		$access_token = $this->get_paypal_access_token();
+		if ( ! $access_token ) {
+			subscrpt_write_log( 'Access token not found. Retrying.' );
 
-		try {
-			$url = $this->api_endpoint . "/v1/billing/subscriptions/$subscription_id/cancel";
+			$access_token = $this->get_paypal_access_token();
+			if ( ! $access_token ) {
+				subscrpt_write_log( 'Access token not found.' );
+				return false;
+			}
+		}
 
-			$args = [
-				'method'  => 'POST',
+		$response = wp_remote_post(
+			$this->api_endpoint . "/v1/billing/subscriptions/$agreement_id/$action",
+			[
+				'timeout' => 20,
 				'headers' => [
 					'Authorization' => 'Bearer ' . $access_token,
 					'Content-Type'  => 'application/json',
 				],
-				'body'    => wp_json_encode( $body ),
-			];
+				'body'    => wp_json_encode( [ 'reason' => $reason ] ),
+			]
+		);
 
-			$response      = wp_remote_post( $url, $args );
-			$response_data = json_decode( wp_remote_retrieve_body( $response ) );
-
-			if ( ! empty( $response_data->message ?? null ) ) {
-				$log_message = 'Error cancelling PayPal subscription: ' . ( $response_data->message ?? 'Unknown error' );
-				subscrpt_write_log( $log_message );
-				subscrpt_write_debug_log( $log_message . ' ' . wp_json_encode( $response_data ) );
-				return false;
-			}
-
+		// A timeout or an empty error response has no message, so only the status code confirms it.
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		if ( $code >= 200 && $code < 300 ) {
 			return true;
-		} catch ( Exception $e ) {
-			$log_message = 'Error cancelling PayPal subscription: ' . $e->getMessage();
-			subscrpt_write_log( $log_message );
-			subscrpt_write_debug_log( $log_message );
-			return false;
 		}
+
+		$response_data = json_decode( wp_remote_retrieve_body( $response ) );
+		$log_message   = "PayPal subscription {$agreement_id} {$action} failed [{$code}]: " . $this->get_paypal_error_message( $response, is_object( $response_data ) ? $response_data : null );
+		subscrpt_write_log( $log_message );
+		subscrpt_write_debug_log( $log_message );
+
+		return false;
 	}
 
 	/**
