@@ -7,6 +7,7 @@
 
 namespace SpringDevs\Subscription;
 
+use SpringDevs\Subscription\Illuminate\Helper;
 use SpringDevs\Subscription\Installer;
 
 // HPOS: This file uses direct SQL on postmeta for migration/upgrade tasks only.
@@ -19,9 +20,11 @@ use SpringDevs\Subscription\Installer;
 class Upgrade {
 
 	/**
-	 * Run the 1.1.0 data upgrade when the stored version is older.
+	 * Note when offline orders began to wait for completion, and run the 1.1.0 data upgrade when the stored version is older.
 	 */
 	public function run() {
+		Helper::mark_offline_payment_start();
+
 		if ( version_compare( '1.1.0', get_option( 'subscrpt_version' ), '>' ) ) {
 
 			// create histories table

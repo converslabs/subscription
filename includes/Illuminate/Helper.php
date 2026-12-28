@@ -22,6 +22,14 @@ use SpringDevs\Subscription\Illuminate\Subscription\Subscription;
  * @package SpringDevs\Subscription\Illuminate
  */
 class Helper {
+
+	/**
+	 * Option holding when the site started waiting for offline orders to be completed.
+	 *
+	 * @var string
+	 */
+	const OFFLINE_PAYMENT_START_OPTION = 'subscrpt_offline_payment_start';
+
 	/**
 	 * Get type's singular or plural from time_per.
 	 *
@@ -1183,8 +1191,9 @@ class Helper {
 		$qty                = $order_item->get_quantity();
 
 		// Subtract tax from per-unit subscription price if prices include tax. WC_Order will calculate tax on line total.
-		if ( wc_prices_include_tax() ) {
-			$product            = ( $order_item instanceof \WC_Order_Item_Product ) ? $order_item->get_product() : null;
+		// An untaxed product's price holds no tax, and none is added back.
+		$product = $order_item->get_product();
+		if ( wc_prices_include_tax() && ( ! $product || $product->is_taxable() ) ) {
 			$tax_class          = $product ? $product->get_tax_class() : '';
 			$tax_rates          = \WC_Tax::get_rates( $tax_class );
 			$taxes              = \WC_Tax::calc_inclusive_tax( $subscription_price, $tax_rates );
@@ -1475,7 +1484,15 @@ class Helper {
 
 		if ( $stripe_enabled ) {
 			$new_order->update_meta_data( '_stripe_customer_id', $old_order->get_meta( '_stripe_customer_id' ) );
-			$new_order->update_meta_data( '_stripe_source_id', $old_order->get_meta( '_stripe_source_id' ) );
+			// The card the customer made default in My Account wins over the one on the last order.
+			$source_id      = $old_order->get_meta( '_stripe_source_id' );
+			$default_source = Stripe::customer_default_source( $old_order );
+			if ( '' !== $default_source ) {
+				$source_id = $default_source;
+				subscrpt_write_log( "Stripe: renewal order #{$new_order->get_id()} charges the customer's default payment method {$default_source}, not the one on order #{$old_order->get_id()}" );
+			}
+
+			$new_order->update_meta_data( '_stripe_source_id', $source_id );
 			$new_order->set_payment_method( $old_order->get_payment_method() );
 			$new_order->set_payment_method_title( $old_order->get_payment_method_title() );
 
@@ -1814,6 +1831,73 @@ class Helper {
 	}
 
 	/**
+	 * Payment methods whose orders are processing before their money arrives.
+	 *
+	 * Bank transfer and cheque are not among them: their orders wait on hold, and a store moves them to processing
+	 * once the money is in.
+	 *
+	 * @return string[]
+	 */
+	public static function get_offline_payment_methods(): array {
+		/**
+		 * Filters the payment methods whose orders are processing before their money arrives.
+		 *
+		 * An order paid with one of these counts as paid once it is completed, not while it is processing.
+		 *
+		 * @param string[] $methods Payment method IDs.
+		 */
+		return (array) apply_filters( 'subscrpt_offline_payment_methods', array( 'cod' ) );
+	}
+
+	/**
+	 * Whether an order is processing while its offline payment is still to be confirmed.
+	 *
+	 * WooCommerce counts processing as paid, but a cash on delivery order gets there at checkout.
+	 * Completing the order confirms the payment. An order with nothing to pay is not waiting for any.
+	 *
+	 * @param \WC_Order $order Order.
+	 *
+	 * @return bool
+	 */
+	public static function is_awaiting_offline_payment( $order ): bool {
+		return 'processing' === $order->get_status()
+			&& in_array( $order->get_payment_method(), self::get_offline_payment_methods(), true )
+			&& (float) $order->get_total() > 0;
+	}
+
+	/**
+	 * Remember when this site started waiting for offline orders to be completed, once.
+	 *
+	 * @return void
+	 */
+	public static function mark_offline_payment_start() {
+		if ( ! get_option( self::OFFLINE_PAYMENT_START_OPTION ) ) {
+			update_option( self::OFFLINE_PAYMENT_START_OPTION, time() );
+		}
+	}
+
+	/**
+	 * Whether an order counts as a payment made on its subscription.
+	 *
+	 * On-hold is awaiting payment (bank transfer, cheque), and so is an offline order still processing. An offline
+	 * order that got there before the site started waiting for completion was already counted, and stays counted.
+	 *
+	 * @param \WC_Order $order Order.
+	 *
+	 * @return bool
+	 */
+	public static function is_payment_made( $order ): bool {
+		if ( self::is_awaiting_offline_payment( $order ) ) {
+			// WooCommerce sets the paid date when an order becomes processing.
+			$date = $order->get_date_paid() ? $order->get_date_paid() : $order->get_date_created();
+
+			return $date && $date->getTimestamp() < (int) get_option( self::OFFLINE_PAYMENT_START_OPTION );
+		}
+
+		return $order->is_paid() || in_array( $order->get_status(), array( 'completed', 'processing' ), true );
+	}
+
+	/**
 	 * The order a renewal is made from, if it is paid.
 	 *
 	 * Paid as WooCommerce defines it (wc_get_is_paid_statuses(): processing and completed by default), not only
@@ -1988,6 +2072,32 @@ class Helper {
 
 		// Set delivery info to new order.
 		self::set_delivery_info_to_order( $new_order, $order_meta );
+	}
+
+	/**
+	 * Colours for an email's button, from the accent colour set in WooCommerce > Settings > Emails.
+	 *
+	 * WooCommerce's settings page previews an unsaved colour through a transient,
+	 * so the preview reads that first, as WooCommerce's own email styles do.
+	 *
+	 * @return array{background:string,text:string}
+	 */
+	public static function get_email_button_colors(): array {
+		$accent = get_option( 'woocommerce_email_base_color' );
+
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook, not ours to rename.
+		if ( apply_filters( 'woocommerce_is_email_preview', false ) ) {
+			$preview = get_transient( 'woocommerce_email_base_color' );
+			$accent  = $preview ? $preview : $accent;
+		}
+
+		$accent = sanitize_hex_color( (string) $accent );
+		$accent = $accent ? $accent : '#7f54b3';
+
+		return array(
+			'background' => $accent,
+			'text'       => wc_light_or_dark( $accent, '#202020', '#ffffff' ),
+		);
 	}
 }
 

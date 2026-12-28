@@ -3,7 +3,7 @@ Contributors: converswp, shamsbd71, aushamim, parvezvai, jakariaistauk
 Tags: woocommerce subscriptions, subscriptions, recurring payments, stripe, payments
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.6.4
+Stable tag: 2.6.5
 Requires PHP: 7.4
 WC requires at least: 6.0
 WC tested up to: 11.4
@@ -335,6 +335,19 @@ Learn more: [WPSubscription Pro](https://wpsubscription.co/?utm_source=wporg&utm
 13. Subscription Health (Pro)
 
 == Changelog ==
+
+= 2.6.5 - Dec 28, 2026 =
+-   Fix: A failed renewal payment no longer cancels the subscription.
+-   Fix: A paid renewal left in Processing now reactivates its subscription.
+-   Security: A subscription paid by cash on delivery starts once its order is completed.
+-   Fix: Stripe renewals charge the customer's default saved card.
+-   Fix: Completing an order no longer revives a subscription in Pending Cancellation.
+-   Fix: A plan's free trial is no longer charged at checkout.
+-   Fix: The "updated" renewal price mode uses the plan's own price and billing interval.
+-   Fix: Renewal amounts in stores whose prices include tax.
+-   Fix: Renewal emails show the right subscription status.
+-   Fix: Subscription emails use WooCommerce's accent colour and greet the customer.
+-   Fix: Related Orders shows each order type's proper name.
 
 = 2.6.4 - Dec 21, 2026 =
 -   Fix: The subscription records screen is now limited to store managers.

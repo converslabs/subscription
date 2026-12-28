@@ -291,7 +291,8 @@ class Order {
 				break;
 
 			default:
-				$post_status = 'active';
+				// Cash on delivery is processing before the money arrives; completing the order confirms it.
+				$post_status = Helper::is_awaiting_offline_payment( $order ) ? 'pending' : 'active';
 				break;
 		}
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook name kept for backward compatibility; renaming it would break existing listeners.
@@ -306,13 +307,21 @@ class Order {
 			if ( 'new' === $history->type || 'renew' === $history->type ) {
 				$subscription_id = $history->subscription_id;
 
-				// Renewals ignore the intermediate `processing` state for renewal orders.
-				if ( 'renew' === $history->type && 'processing' === $order->get_status() ) {
+				// A processing renewal is paid: it activates the subscription and moves its next date, as a completed
+				// one does. Completing it later is a no-op below, and the date is not moved twice
+				// (`_subscrpt_next_date_set_by_order`).
+
+				if ( $this->keeps_subscription_status( $order, $history ) ) {
 					continue;
 				}
 
 				// Capture the status before the max-payments check below may flip it.
 				$current_status = get_post_status( $subscription_id );
+
+				// A pending cancellation runs until its time: only the explicit resume action revives it.
+				if ( 'pe_cancelled' === $current_status && 'active' === $post_status ) {
+					continue;
+				}
 
 				// Split payment: complete instead of re-activate after the final installment.
 				// A recurring subscription at its billing length stays active until it expires.
@@ -356,6 +365,33 @@ class Order {
 				do_action( 'subscrpt_order_status_changed', $order, $history );
 			}
 		}
+	}
+
+	/**
+	 * Whether an unpaid order leaves its subscription's status alone.
+	 *
+	 * A failed renewal is a missed payment, not a cancellation: the subscription keeps its status, and with it
+	 * its grace period. An offline renewal still processing is not paid yet, so it changes nothing either.
+	 * An older order the subscription has since moved on from says nothing about it any more.
+	 * A refund still cancels, whichever order it is on.
+	 *
+	 * @param \WC_Order $order   Order whose status changed.
+	 * @param object    $history Relation row linking the order to the subscription.
+	 *
+	 * @return bool
+	 */
+	private function keeps_subscription_status( $order, $history ) {
+		if ( 'renew' === $history->type && ( $order->has_status( 'failed' ) || Helper::is_awaiting_offline_payment( $order ) ) ) {
+			return true;
+		}
+
+		if ( ! $order->has_status( array( 'pending', 'on-hold', 'failed', 'cancelled' ) ) ) {
+			return false;
+		}
+
+		$current_order_id = (int) get_post_meta( $history->subscription_id, '_subscrpt_order_id', true );
+
+		return $current_order_id && $current_order_id !== $order->get_id();
 	}
 
 	/**

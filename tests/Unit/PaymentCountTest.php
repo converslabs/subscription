@@ -8,6 +8,7 @@
 namespace SpringDevs\Subscription\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
+use SpringDevs\Subscription\Illuminate\Helper;
 
 /**
  * Only orders that were paid count as installments.
@@ -23,7 +24,8 @@ class PaymentCountTest extends TestCase {
 	 * Start with no orders and no relations.
 	 */
 	protected function setUp(): void {
-		$GLOBALS['wc_orders'] = [];
+		$GLOBALS['wc_orders']  = [];
+		$GLOBALS['wp_options'] = [];
 
 		$GLOBALS['wpdb'] = new class() {
 			/**
@@ -71,9 +73,11 @@ class PaymentCountTest extends TestCase {
 	 * @param int    $order_id Order id.
 	 * @param string $status   Order status.
 	 * @param string $type     Relation type.
+	 * @param string $method   Payment method.
+	 * @param int    $paid_at  When the order became paid or processing.
 	 */
-	private function order( int $order_id, string $status, string $type = 'renew' ): void {
-		$GLOBALS['wc_orders'][ $order_id ] = new class( $status ) {
+	private function order( int $order_id, string $status, string $type = 'renew', string $method = 'stripe', int $paid_at = 2000 ): void {
+		$GLOBALS['wc_orders'][ $order_id ] = new class( $status, $method, $paid_at ) {
 			/**
 			 * Order status.
 			 *
@@ -82,12 +86,57 @@ class PaymentCountTest extends TestCase {
 			private $status;
 
 			/**
-			 * Remember the status.
+			 * Payment method.
 			 *
-			 * @param string $status Order status.
+			 * @var string
 			 */
-			public function __construct( string $status ) {
-				$this->status = $status;
+			private $method;
+
+			/**
+			 * When the order became paid or processing.
+			 *
+			 * @var int
+			 */
+			private $paid_at;
+
+			/**
+			 * Remember the status, payment method and paid time.
+			 *
+			 * @param string $status  Order status.
+			 * @param string $method  Payment method.
+			 * @param int    $paid_at Paid time.
+			 */
+			public function __construct( string $status, string $method, int $paid_at ) {
+				$this->status  = $status;
+				$this->method  = $method;
+				$this->paid_at = $paid_at;
+			}
+
+			/**
+			 * Paid date.
+			 *
+			 * @return \DateTime
+			 */
+			public function get_date_paid() {
+				return new \DateTime( '@' . $this->paid_at );
+			}
+
+			/**
+			 * Payment method.
+			 *
+			 * @return string
+			 */
+			public function get_payment_method() {
+				return $this->method;
+			}
+
+			/**
+			 * Order total.
+			 *
+			 * @return string
+			 */
+			public function get_total() {
+				return '10.00';
 			}
 
 			/**
@@ -136,6 +185,53 @@ class PaymentCountTest extends TestCase {
 		$this->order( 3, 'completed', 'early-renew' );
 
 		$this->assertSame( 3, subscrpt_count_payments_made( self::SUB_ID ) );
+	}
+
+	/**
+	 * An offline order counts once it is completed, not while it is processing.
+	 */
+	public function test_offline_order_counts_once_completed(): void {
+		$this->order( 1, 'completed', 'new', 'cod' );
+		$this->order( 2, 'processing', 'renew', 'cod' );
+
+		$this->assertSame( 1, subscrpt_count_payments_made( self::SUB_ID ) );
+		$this->assertSame( 1, subscrpt_count_all_payment_attempts( self::SUB_ID )['total'] );
+	}
+
+	/**
+	 * Bank transfer and cheque orders are moved to processing once paid.
+	 */
+	public function test_processing_bank_transfer_and_cheque_count(): void {
+		$this->order( 1, 'processing', 'new', 'bacs' );
+		$this->order( 2, 'processing', 'renew', 'cheque' );
+
+		$this->assertSame( 2, subscrpt_count_payments_made( self::SUB_ID ) );
+	}
+
+	/**
+	 * Installments counted before the site began to wait for completion stay counted.
+	 */
+	public function test_earlier_offline_orders_stay_counted(): void {
+		$GLOBALS['wp_options'][ Helper::OFFLINE_PAYMENT_START_OPTION ] = 1500;
+
+		$this->order( 1, 'processing', 'new', 'cod', 1000 );
+		$this->order( 2, 'processing', 'renew', 'cod', 1499 );
+		$this->order( 3, 'processing', 'renew', 'cod', 1500 );
+
+		$this->assertSame( 2, subscrpt_count_payments_made( self::SUB_ID ) );
+		$this->assertSame( 2, subscrpt_count_all_payment_attempts( self::SUB_ID )['successful'] );
+	}
+
+	/**
+	 * The start is recorded once and never moves.
+	 */
+	public function test_start_is_recorded_once(): void {
+		Helper::mark_offline_payment_start();
+		$this->assertEqualsWithDelta( time(), $GLOBALS['wp_options'][ Helper::OFFLINE_PAYMENT_START_OPTION ], 5 );
+
+		$GLOBALS['wp_options'][ Helper::OFFLINE_PAYMENT_START_OPTION ] = 1500;
+		Helper::mark_offline_payment_start();
+		$this->assertSame( 1500, $GLOBALS['wp_options'][ Helper::OFFLINE_PAYMENT_START_OPTION ] );
 	}
 
 	/**
